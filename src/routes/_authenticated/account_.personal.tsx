@@ -38,13 +38,16 @@ const schema = z.object({
   preferred_language: z.string(),
 });
 
+type Form = { first_name: string; last_name: string; username: string; city: string; birth_date: string; gender: string; bio: string; country: string; preferred_language: string };
+const EMPTY: Form = { first_name: "", last_name: "", username: "", city: "", birth_date: "", gender: "", bio: "", country: "", preferred_language: "" };
+
 const input = "w-full rounded-2xl border border-border bg-background px-4 py-3 text-base outline-none transition focus:border-primary";
 
 function Personal() {
   const { t, setLang } = useI18n();
   const { data: p } = useProfile();
   const qc = useQueryClient();
-  const [f, setF] = useState<Record<string, string>>({});
+  const [f, setF] = useState<Form>(EMPTY);
   const [vis, setVis] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
 
@@ -59,11 +62,11 @@ function Personal() {
   }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!p) return <Loader2 className="mx-auto mt-24 size-6 animate-spin text-primary" />;
-  const set = (k: string) => (e: { target: { value: string } }) => setF((o) => ({ ...o, [k]: e.target.value }));
+  const set = (k: keyof Form) => (e: { target: { value: string } }) => setF((o) => ({ ...o, [k]: e.target.value }));
 
   async function save() {
     const r = schema.safeParse(f);
-    if (!r.success) return toast.error(r.error.issues[0].message);
+    if (!r.success) { toast.error(r.error.issues[0]?.message ?? "Check the form"); return; }
     const v = r.data;
     setBusy(true);
     try {

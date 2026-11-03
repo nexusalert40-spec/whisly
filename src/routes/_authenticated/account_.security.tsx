@@ -66,7 +66,7 @@ function Security() {
 
   const changePassword = () => run("pw", async () => {
     const r = passwordSchema.safeParse(pw.a);
-    if (!r.success) throw new Error(r.error.issues[0].message);
+    if (!r.success) throw new Error(r.error.issues[0]?.message ?? "Invalid");
     if (pw.a !== pw.b) throw new Error("Passwords don't match");
     const { error } = await supabase.auth.updateUser({ password: pw.a });
     if (error) throw error;
@@ -76,7 +76,7 @@ function Security() {
 
   const changeEmail = () => run("email", async () => {
     const r = z.string().trim().email("Enter a valid email").safeParse(email);
-    if (!r.success) throw new Error(r.error.issues[0].message);
+    if (!r.success) throw new Error(r.error.issues[0]?.message ?? "Invalid");
     const { error } = await supabase.auth.updateUser({ email: r.data }, { emailRedirectTo: `${window.location.origin}/auth` });
     if (error) throw error;
     setEmail("");
