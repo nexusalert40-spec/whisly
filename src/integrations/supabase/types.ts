@@ -201,41 +201,77 @@ export type Database = {
         Row: {
           account_level: string
           avatar_url: string | null
+          bio: string
+          birth_date: string | null
+          city: string | null
           country: string | null
           created_at: string
           credits: number
           email: string | null
           first_name: string
+          gender: string | null
           id: string
           last_name: string
           name: string
+          preferred_language: string | null
+          show_bio: boolean
+          show_birth_date: boolean
+          show_city: boolean
+          show_country: boolean
+          show_gender: boolean
+          show_support_activity: boolean
           subscription_expiry_date: string | null
+          username: string | null
         }
         Insert: {
           account_level?: string
           avatar_url?: string | null
+          bio?: string
+          birth_date?: string | null
+          city?: string | null
           country?: string | null
           created_at?: string
           credits?: number
           email?: string | null
           first_name?: string
+          gender?: string | null
           id: string
           last_name?: string
           name?: string
+          preferred_language?: string | null
+          show_bio?: boolean
+          show_birth_date?: boolean
+          show_city?: boolean
+          show_country?: boolean
+          show_gender?: boolean
+          show_support_activity?: boolean
           subscription_expiry_date?: string | null
+          username?: string | null
         }
         Update: {
           account_level?: string
           avatar_url?: string | null
+          bio?: string
+          birth_date?: string | null
+          city?: string | null
           country?: string | null
           created_at?: string
           credits?: number
           email?: string | null
           first_name?: string
+          gender?: string | null
           id?: string
           last_name?: string
           name?: string
+          preferred_language?: string | null
+          show_bio?: boolean
+          show_birth_date?: boolean
+          show_city?: boolean
+          show_country?: boolean
+          show_gender?: boolean
+          show_support_activity?: boolean
           subscription_expiry_date?: string | null
+          username?: string | null
         }
         Relationships: []
       }
@@ -405,6 +441,7 @@ export type Database = {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
       }
+      username_available: { Args: { _username: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
