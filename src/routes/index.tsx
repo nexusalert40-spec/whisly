@@ -6,7 +6,8 @@ import heroImg from "@/assets/hero-friends.jpg";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
 
-const TITLE = "Whisly — Every voice has a story";
+const TITLE = "Whisly — Every Voice Has a Story";
+const OG_IMAGE = "https://whisly.lovable.app/og-image.jpg";
 const DESC =
   "Whisly is a social audio network: record a real story in your own voice (up to 5 minutes), publish it to your country's feed, and listen, like, save and message other members.";
 
@@ -19,9 +20,32 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://whisly.lovable.app/" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Whisly logo — Every Voice Has a Story" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: "https://whisly.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify([
+          { "@context": "https://schema.org", "@type": "WebSite", name: "Whisly", url: "https://whisly.lovable.app/" },
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Whisly",
+            url: "https://whisly.lovable.app/",
+            logo: "https://whisly.lovable.app/logo.png",
+            email: "nexusalert40@gmail.com",
+          },
+        ]),
+      },
+    ],
   }),
   component: Landing,
 });

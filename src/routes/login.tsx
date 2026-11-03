@@ -67,7 +67,7 @@ function Login() {
 
       <form onSubmit={submit} className="relative z-10 mt-12 rounded-4xl bg-card px-6 py-8 shadow-soft">
         <div className="flex flex-col items-center text-center">
-          <LogoMark className="h-14" />
+          <LogoMark className="h-14" />{/* official icon */}
           <h1 className="mt-4 text-3xl font-bold">Welcome back!</h1>
           <p className="mt-1 text-muted-foreground">Log in to your Whisly account</p>
         </div>
