@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Mail, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { LogoMark } from "@/components/whisly/Logo";
+import { Logo } from "@/components/whisly/Logo";
 import { GoogleIcon } from "@/components/whisly/fields";
 import { signInWithGoogle } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,9 +54,8 @@ function Welcome() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(3rem+env(safe-area-inset-top))]">
       <div className="flex flex-col items-center text-center">
-        <LogoMark className="h-24" />
-        <h1 className="mt-4 text-6xl font-extrabold tracking-tight text-foreground">Whisly</h1>
-        <p dir="ltr" className="mt-3 text-xl text-foreground/80">Your voice. Your story.</p>
+        <h1 aria-label="Whisly"><Logo size="lg" stacked /></h1>
+        <p dir="ltr" className="mt-4 text-lg text-muted-foreground">Every Voice Has a Story.</p>
         <p className="mt-4 text-base leading-relaxed text-foreground/80">{t("homeLead")}</p>
       </div>
 

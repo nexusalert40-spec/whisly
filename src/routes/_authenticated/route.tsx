@@ -1,5 +1,6 @@
 import { createFileRoute, Navigate, Outlet, redirect, useLocation } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
+import { Logo } from "@/components/whisly/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/hooks/use-profile";
 import { useEffect } from "react";
@@ -25,8 +26,9 @@ function AuthedLayout() {
   }, [profile?.country, applyCountry]);
   if (isLoading)
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-primary" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background">
+        <Logo size="lg" stacked />
+        <Loader2 className="size-6 animate-spin text-muted-foreground" />
       </div>
     );
   // Google sign-ups don't carry a country — ask for it before anything else.
