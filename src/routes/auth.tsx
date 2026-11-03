@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Mail, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { LogoMark } from "@/components/whisly/Logo";
+import { Logo } from "@/components/whisly/Logo";
 import { GoogleIcon } from "@/components/whisly/fields";
 import { signInWithGoogle } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
