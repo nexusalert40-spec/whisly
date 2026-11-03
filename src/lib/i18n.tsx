@@ -19,6 +19,23 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]["code"];
 
 const en = {
+  acMyProfile: "My Profile", acPersonal: "Personal Information", acRecordings: "My Recordings", acMessages: "My Messages", acNotifications: "Notifications",
+  acActivity: "My Activity & Insights", acWallet: "My Whisly Wallet", acPaymentMethods: "Payment Methods", acWithdrawals: "Withdrawal Requests", acSaved: "Saved Stories",
+  acSupport: "My Support Activity", acFollowers: "Followers & Following", acPrivacy: "Privacy & Security", acSettings: "Settings", acDelete: "Delete My Account",
+  acAdmin: "Admin dashboard", acNext: "Next update", acAccount: "My account", acUsernameTaken: "That username is taken", acMemberSince: "Member since",
+  acUsername: "Username", acEmail: "Email address", acChange: "Change", acCountry: "Country", acCity: "City", acOptional: "optional", acBirth: "Date of birth",
+  acGender: "Gender", acFemale: "Female", acMale: "Male", acOther: "Other", acPreferNot: "Prefer not to say", acAuto: "Automatic (from my country)", acBio: "Biography",
+  acVisibility: "What others can see", acVisibilityNote: "Your email, date of birth and payment details are never shown to other people unless you switch them on here (email is never shown).",
+  acShowCountry: "Show my country", acShowCity: "Show my city", acShowBio: "Show my biography", acShowBirth: "Show my date of birth", acShowGender: "Show my gender", acShowSupport: "Show stories I support",
+  acEmailVerification: "Email verification", acVerified: "Your email is verified", acResendVerify: "Send verification email", acChangeEmail: "Change email",
+  acChangeEmailNote: "We'll send a confirmation link to the new address. Your email changes only after you click it.", acEmailSent: "Check your inbox for the link",
+  acChangePassword: "Change password", acNewPassword: "New password", acConfirmPassword: "Confirm new password", acPasswordChanged: "Password changed",
+  acSessions: "Signed-in devices", acSessionsNote: "Signs you out on every phone, tablet and computer, including this one.", acLogoutAll: "Log out from all devices",
+  acExport: "Download my data", acExportNote: "Get a file with your profile, stories, messages, notifications and payment records.",
+  acDel1: "Your profile, photo and personal information are deleted.", acDel2: "Your published stories and their audio are deleted.",
+  acDel3: "Messages you sent and received are deleted for both sides.", acDel4: "Unused credits are lost and cannot be refunded or withdrawn after deletion.",
+  acDel5: "Payment records are kept as required by law for accounting and fraud prevention, without your profile.",
+  acTypeDelete: "Type DELETE to confirm", acDeleteForever: "Permanently delete my account", acDeleted: "Your account was deleted",
   contactEditor: "Contact Editor",
   legalTitle: "Privacy Policy & Terms of Use",
   legalUpdated: "Last updated: October 30, 2026",

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Coins, Crown, Headphones, Heart, Loader2, LogOut, Mic } from "lucide-react";
+import { ArrowLeft, Settings, Coins, Crown, Headphones, Heart, Loader2, LogOut, Mic } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
 import { BottomNav } from "@/components/whisly/BottomNav";
@@ -77,6 +77,9 @@ function Profile() {
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <LanguageSwitcher />
+          <Link to="/account" aria-label={t("acAccount")} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary">
+            <Settings className="size-4" /> <span className="hidden sm:inline">{t("acAccount")}</span>
+          </Link>
           <button onClick={signOut} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary">
             <LogOut className="size-4 rtl:rotate-180" /> <span className="hidden sm:inline">{t("signOut")}</span>
           </button>
