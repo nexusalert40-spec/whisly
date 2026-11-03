@@ -36,6 +36,7 @@ function pickMime() {
 function RecordPage() {
   const { data: profile } = useProfile();
   const { t } = useI18n();
+  const tr = t;
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [title, setTitle] = useState("");
@@ -120,6 +121,7 @@ function RecordPage() {
     const t = title.trim();
     if (t.length < 2 || t.length > 120) { toast.error("Give your story a title (2–120 characters)"); return; }
     if (seconds < 2) { toast.error("Recording is too short"); return; }
+    if (!window.confirm(tr("publishConfirm"))) return;
     setPublishing(true);
     try {
       const ext = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
@@ -252,6 +254,7 @@ function RecordPage() {
       >
         {publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />} Publish
       </button>
+      <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{t("publishNotice")}</p>
     </main>
   );
 }
