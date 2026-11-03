@@ -121,7 +121,7 @@ function Personal() {
             <Link to="/account/security" className="shrink-0 text-sm font-semibold text-primary">{t("acChange")}</Link>
           </div>
         </Field>
-        <Field label={t("acCountry")}><CountrySelect value={f.country ?? ""} onChange={(v: string) => setF((o) => ({ ...o, country: v }))} /></Field>
+        <CountrySelect value={f.country ?? ""} onChange={(v: string) => setF((o) => ({ ...o, country: v }))} />
         <Field label={`${t("acCity")} · ${t("acOptional")}`}><input className={input} value={f.city ?? ""} onChange={set("city")} maxLength={80} /></Field>
         <Field label={`${t("acBirth")} · ${t("acOptional")}`}><input type="date" className={input} value={f.birth_date ?? ""} onChange={set("birth_date")} /></Field>
         <Field label={`${t("acGender")} · ${t("acOptional")}`}>
