@@ -1,44 +1,36 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-/** Gradient waveform "W" mark used across Whisly screens. */
+/** Fluid Whisly mark: two soft, overlapping sound ribbons inside a rounded tile. */
 export function LogoMark({ className }: { className?: string }) {
   const id = useId().replace(/:/g, "");
-  const bars = [
-    { x: 4, h: 6 },
-    { x: 14, h: 16 },
-    { x: 24, h: 30 },
-    { x: 96, h: 30 },
-    { x: 106, h: 16 },
-    { x: 116, h: 6 },
-  ];
   return (
-    <svg viewBox="0 0 120 60" className={cn("h-10 w-auto", className)} aria-hidden="true">
+    <svg viewBox="0 0 48 48" className={cn("h-10 w-auto", className)} aria-hidden="true">
       <defs>
-        <linearGradient id={`g${id}`} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="var(--brand-pink)" />
-          <stop offset="0.55" stopColor="var(--brand-violet)" />
-          <stop offset="1" stopColor="var(--brand-blue)" />
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7653C8" />
+          <stop offset="0.5" stopColor="#E84B83" />
+          <stop offset="1" stopColor="#F47B45" />
         </linearGradient>
       </defs>
-      {bars.map((b) => (
-        <rect
-          key={b.x}
-          x={b.x - 2.5}
-          y={30 - b.h / 2}
-          width="5"
-          height={b.h}
-          rx="2.5"
-          fill={`url(#g${id})`}
-        />
-      ))}
+      <rect width="48" height="48" rx="14" fill={`url(#g${id})`} />
       <path
-        d="M36 10 L48 50 L60 18 L72 50 L84 10"
+        d="M9 25c3.5 0 3.5-9 7-9s3.5 16 7 16 3.5-16 7-16 3.5 9 7 9h2"
         fill="none"
-        stroke={`url(#g${id})`}
-        strokeWidth="9"
+        stroke="var(--primary-foreground)"
+        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
+      >
+        <animate attributeName="stroke-dasharray" values="0 80;80 0;80 0" dur="2.4s" repeatCount="1" fill="freeze" />
+      </path>
+      <path
+        d="M9 25c3.5 0 3.5-5 7-5s3.5 8 7 8 3.5-8 7-8 3.5 5 7 5h2"
+        fill="none"
+        stroke="var(--primary-foreground)"
+        strokeOpacity="0.45"
+        strokeWidth="1.6"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -46,21 +38,21 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <LogoMark className={size === "sm" ? "h-7" : "h-9"} />
+    <div className={cn("flex items-center gap-2.5", className)}>
+      <LogoMark className={size === "sm" ? "h-8" : "h-9"} />
       <span
         className={cn(
-          "font-bold tracking-tight text-foreground",
-          size === "sm" ? "text-2xl" : "text-3xl",
+          "font-light tracking-[0.02em] text-foreground",
+          size === "sm" ? "text-[1.6rem]" : "text-[1.85rem]",
         )}
       >
-        Whisly
+        whisly
       </span>
     </div>
   );
 }
 
-/** Soft lavender waves at the bottom of auth screens. */
+/** Soft waves at the bottom of auth screens. */
 export function WaveFooter() {
   return (
     <svg
