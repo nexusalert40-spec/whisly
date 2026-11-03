@@ -19,8 +19,8 @@ export const Route = createFileRoute("/legal")({
   component: LegalPage,
 });
 
-const TERMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
-const PRIVACY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+const TERMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] as const;
+const PRIVACY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
 function LegalPage() {
   const { t } = useI18n();
