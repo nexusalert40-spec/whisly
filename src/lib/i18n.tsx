@@ -25,7 +25,7 @@ const en = {
   acAdmin: "Admin dashboard", acNext: "Next update", acAccount: "My account", acUsernameTaken: "That username is taken", acMemberSince: "Member since",
   acUsername: "Username", acEmail: "Email address", acChange: "Change", acCountry: "Country", acCity: "City", acOptional: "optional", acBirth: "Date of birth",
   acGender: "Gender", acFemale: "Female", acMale: "Male", acOther: "Other", acPreferNot: "Prefer not to say", acAuto: "Automatic (from my country)", acBio: "Biography",
-  acVisibility: "What others can see", acVisibilityNote: "Your email, date of birth and payment details are never shown to other people unless you switch them on here (email is never shown).",
+  acVisibility: "What others can see", acVisibilityNote: "Choose what other people can see on your profile. Your email address and payment details are never shown.",
   acShowCountry: "Show my country", acShowCity: "Show my city", acShowBio: "Show my biography", acShowBirth: "Show my date of birth", acShowGender: "Show my gender", acShowSupport: "Show stories I support",
   acEmailVerification: "Email verification", acVerified: "Your email is verified", acResendVerify: "Send verification email", acChangeEmail: "Change email",
   acChangeEmailNote: "We'll send a confirmation link to the new address. Your email changes only after you click it.", acEmailSent: "Check your inbox for the link",
