@@ -49,7 +49,7 @@ function LegalPage() {
           </section>)}
         </div>
       </article>
-      <article className="mt-10 border-t border-border pt-8">
+      <article id="privacy" className="mt-10 scroll-mt-6 border-t border-border pt-8">
         <h2 className="mb-7 text-2xl font-bold">{t("legalPrivacy")}</h2>
         <div className="space-y-7">
           {PRIVACY.map((n) => <section key={n}>
