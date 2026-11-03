@@ -57,6 +57,13 @@
       "when": 1793475478321,
       "tag": "0007_avatar_read",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793743469776,
+      "tag": "0008_account_personal_info",
+      "breakpoints": true
     }
   ]
 }
