@@ -8,7 +8,7 @@ import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
 
 const TITLE = "Whisly — Every Voice Has a Story";
-const OG_IMAGE = "https://whisly.lovable.app/og-image.jpg";
+const OG_IMAGE = "https://www.whisly.online/og-image.jpg";
 const DESC =
   "Whisly is a social audio network: record a real story in your own voice (up to 3 minutes), publish it to your country's feed, and listen, like, save and message other members.";
 
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://whisly.lovable.app/" },
+      { property: "og:url", content: "https://www.whisly.online/" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -30,18 +30,18 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://whisly.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify([
-          { "@context": "https://schema.org", "@type": "WebSite", name: "Whisly", url: "https://whisly.lovable.app/" },
+          { "@context": "https://schema.org", "@type": "WebSite", name: "Whisly", url: "https://www.whisly.online/" },
           {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Whisly",
-            url: "https://whisly.lovable.app/",
-            logo: "https://whisly.lovable.app/logo.png",
+            url: "https://www.whisly.online/",
+            logo: "https://www.whisly.online/logo.png",
             email: "nexusalert40@gmail.com",
           },
         ]),

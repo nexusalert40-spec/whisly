@@ -14,7 +14,9 @@ export const Route = createFileRoute("/legal")({
       { property: "og:description", content: "Whisly's legal terms, privacy policy, and acceptance options." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://www.whisly.online/legal" },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/legal" }],
   }),
   component: LegalPage,
 });

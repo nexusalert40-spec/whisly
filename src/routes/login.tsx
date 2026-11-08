@@ -16,7 +16,9 @@ export const Route = createFileRoute("/login")({
       { property: "og:description", content: "Log in to your Whisly account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://www.whisly.online/login" },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/login" }],
   }),
   component: Login,
 });
