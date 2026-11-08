@@ -11,6 +11,7 @@ import { useProfile } from "@/hooks/use-profile";
 import { MAX_RECORDING_SECONDS } from "@/lib/plans";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/record")({
   head: () => ({
@@ -19,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/record")({
       { name: "description", content: "Record a voice story up to five minutes long." },
       { property: "og:title", content: "Create your voice — Whisly" },
       { property: "og:description", content: "Record a voice story up to five minutes long." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: RecordPage,
@@ -179,7 +182,7 @@ function RecordPage() {
 
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         {CATS.map((c) => (
-          <button
+          <Button
             key={c}
             onClick={() => setCategory(c)}
             className={cn(
@@ -188,20 +191,20 @@ function RecordPage() {
             )}
           >
             {t(c)}
-          </button>
+          </Button>
         ))}
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-4">
         <Bars values={LEFT} active={recording} className="bg-brand-pink/60" />
-        <button
+        <Button
           onClick={phase === "idle" ? start : recording ? stop : undefined}
           aria-label={recording ? "Stop recording" : "Start recording"}
           className="relative flex size-36 items-center justify-center rounded-full bg-accent/60"
         >
           <span className={cn("absolute inset-3 rounded-full bg-gradient-orb shadow-glow", recording && "animate-pulse")} />
           <Mic className="relative size-14 text-primary-foreground" />
-        </button>
+        </Button>
         <Bars values={[...LEFT].reverse()} active={recording} className="bg-brand-blue/60" />
       </div>
       <p className="mt-3 text-center font-medium text-muted-foreground">
@@ -209,7 +212,7 @@ function RecordPage() {
       </p>
 
       <div className="mt-5 flex items-center justify-center gap-3 text-xl font-semibold">
-        <Clock className="size-6" /> {fmt(seconds).padStart(5, "0")} / 05:00
+        <Clock className="size-6" /> <span>{fmt(seconds).padStart(5, "0")} / 05:00</span>
       </div>
       <div className="relative mx-2 mt-4 h-2 rounded-full bg-accent">
         <div className="h-2 rounded-full bg-gradient-cta" style={{ width: `${pct}%` }} />
@@ -219,41 +222,42 @@ function RecordPage() {
       <audio ref={audio} src={url} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} />
 
       <div className="mx-auto mt-6 max-w-xs space-y-3">
-        <button
+        <Button
           onClick={recording ? stop : start}
           disabled={phase === "recorded"}
           className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-gradient-cta text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50"
         >
-          {recording ? <><Square className="size-6" fill="currentColor" /> Stop</> : <><Mic className="size-6" /> Record</>}
-        </button>
-        <button
+          <span aria-hidden="true">{recording ? <Square className="size-6" fill="currentColor" /> : <Mic className="size-6" />}</span>
+          <span>{recording ? "Stop" : "Record"}</span>
+        </Button>
+        <Button
           onClick={togglePlay}
           disabled={!url}
           className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-secondary text-xl font-semibold text-secondary-foreground disabled:opacity-50"
         >
-          {playing ? <Pause className="size-6" fill="currentColor" /> : <Play className="size-6" fill="currentColor" />}
-          {playing ? "Pause" : "Play"}
-        </button>
+          <span aria-hidden="true">{playing ? <Pause className="size-6" fill="currentColor" /> : <Play className="size-6" fill="currentColor" />}</span>
+          <span>{playing ? "Pause" : "Play"}</span>
+        </Button>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <button onClick={reset} disabled={phase !== "recorded"} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
-          <Trash2 className="size-6" /> Delete
-        </button>
-        <button
+        <Button onClick={reset} disabled={phase !== "recorded"} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
+          <Trash2 className="size-6" /> <span>Delete</span>
+        </Button>
+        <Button
           onClick={() => { reset(); setTimeout(start, 50); }}
           disabled={phase !== "recorded"}
           className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50"
         >
-          <RotateCw className="size-6" /> Re-record
-        </button>
+          <RotateCw className="size-6" /> <span>Re-record</span>
+        </Button>
       </div>
-      <button
+      <Button
         onClick={publish}
         disabled={phase !== "recorded" || publishing}
         className="mt-4 flex h-15 w-full items-center justify-center gap-3 rounded-full bg-gradient-brand text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50"
       >
-        {publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />} Publish
-      </button>
+        <span aria-hidden="true">{publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />}</span> <span>Publish</span>
+      </Button>
       <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{t("publishNotice")}</p>
     </main>
   );
