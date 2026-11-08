@@ -56,8 +56,22 @@ function RecordPage() {
   const timer = useRef<number | null>(null);
   const startedAt = useRef(0);
   const audio = useRef<HTMLAudioElement>(null);
+  const mounted = useRef(false);
+  const starting = useRef(false);
 
-  useEffect(() => () => cleanup(), []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      const recorder = rec.current;
+      if (recorder) {
+        recorder.ondataavailable = null;
+        recorder.onstop = null;
+        if (recorder.state !== "inactive") recorder.stop();
+      }
+      cleanup();
+    };
+  }, []);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
 
   function cleanup() {
@@ -67,11 +81,16 @@ function RecordPage() {
   }
 
   async function start() {
+    if (!mounted.current || starting.current || rec.current?.state === "recording") return;
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
       { toast.error("Recording isn't supported in this browser"); return; }
     }
+    starting.current = true;
+    let acquired: MediaStream | undefined;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      acquired = stream;
+      if (!mounted.current) { stream.getTracks().forEach((track) => track.stop()); return; }
       const mime = pickMime();
       const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
       chunks.current = [];
@@ -98,7 +117,10 @@ function RecordPage() {
         }
       }, 250);
     } catch {
+      acquired?.getTracks().forEach((track) => track.stop());
       toast.error("Microphone access was denied");
+    } finally {
+      starting.current = false;
     }
   }
 
@@ -179,7 +201,7 @@ function RecordPage() {
           maxLength={120}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Give your story a title"
-          className="flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+          className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
         />
       </label>
 
@@ -243,12 +265,12 @@ function RecordPage() {
         </Button>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <Button onClick={reset} disabled={phase !== "recorded"} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
+        <Button onClick={reset} disabled={phase !== "recorded" || publishing} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
           <Trash2 className="size-6" /> <span>Delete</span>
         </Button>
         <Button
           onClick={() => { reset(); setTimeout(start, 50); }}
-          disabled={phase !== "recorded"}
+          disabled={phase !== "recorded" || publishing}
           className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50"
         >
           <RotateCw className="size-6" /> <span>Re-record</span>

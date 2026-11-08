@@ -93,6 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Whisly is a voice-story app: record real moments in your own voice and listen to stories from people in your country." },
       { name: "keywords", content: "voice stories, audio stories, share your story, voice recording app, storytelling community, listen to stories, Whisly" },
       { name: "google-site-verification", content: "C5NIXmexTgdzFBnqZy9Q_3kU6JG6MvYebZdVjGihAt4" },
+      { name: "google-adsense-account", content: "ca-pub-6664238068715238" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Whisly" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -111,13 +112,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-    ],
-    scripts: [
-      {
-        async: true,
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6664238068715238",
-        crossOrigin: "anonymous",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -148,6 +142,14 @@ function RootComponent() {
   useEffect(() => {
     initInstallPrompt();
     registerAppServiceWorker();
+    // Auto ads mutate the DOM; load only after React's first commit.
+    if (!document.querySelector('script[src*="pagead/js/adsbygoogle.js"]')) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6664238068715238";
+      script.crossOrigin = "anonymous";
+      document.head.appendChild(script);
+    }
   }, []);
 
   // Single auth listener: refresh routes + cached data on identity changes.

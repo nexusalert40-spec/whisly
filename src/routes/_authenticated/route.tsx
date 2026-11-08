@@ -9,6 +9,7 @@ import { useI18n } from "@/lib/i18n";
 // Signed-in area. Session lives in browser storage, so this gate runs client-side only.
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
+  head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }),
   beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
     if (!data.user) throw redirect({ to: "/auth" });
