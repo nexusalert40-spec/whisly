@@ -6,7 +6,7 @@ import { ArrowLeft, Bitcoin, Coins, Copy, CreditCard, Wallet } from "lucide-reac
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
 import { PayPalCheckout } from "@/components/whisly/PayPalCheckout";
-import { GooglePayButton } from "@/components/whisly/GooglePayButton";
+import { Button } from "@/components/ui/button";
 import { GradientButton } from "@/components/whisly/fields";
 import { useProfile } from "@/hooks/use-profile";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/_authenticated/credits")({
   head: () => ({
     meta: [
       { title: "Buy credits — Whisly" },
-      { name: "description", content: "Buy Whisly credits with PayPal, Google Pay or crypto." },
+      { name: "description", content: "View Whisly credit packs and available PayPal or crypto payment options." },
       { property: "og:title", content: "Buy credits — Whisly" },
-      { property: "og:description", content: "Buy Whisly credits with PayPal, Google Pay or crypto." },
+      { property: "og:description", content: "View Whisly credit packs and available PayPal or crypto payment options." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -37,7 +37,6 @@ function Credits() {
   const [pack, setPack] = useState<PackId>("pack_550");
   const [method, setMethod] = useState<Method>("paypal");
   const createOrder = useServerFn(createCreditsOrder);
-  const p = CREDIT_PACKS[pack];
 
   const methods: { id: Method; label: string; icon: typeof Wallet }[] = [
     { id: "paypal", label: t("payPaypal"), icon: Wallet },
@@ -67,15 +66,15 @@ function Credits() {
 
       <div className="mt-5 grid grid-cols-3 gap-2 rounded-full bg-secondary p-1">
         {methods.map((m) => (
-          <button key={m.id} onClick={() => setMethod(m.id)} className={cn("flex items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-semibold", method === m.id ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}>
+          <Button key={m.id} variant="ghost" disabled={m.id === "gpay"} title={m.id === "gpay" ? t("googlePayUnavailable") : undefined} onClick={() => setMethod(m.id)} className={cn("flex items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-semibold", method === m.id ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}>
             <m.icon className="size-4" /> {m.label}
-          </button>
+          </Button>
         ))}
       </div>
 
       <section className="mt-5">
         {method === "paypal" && <PayPalCheckout key={pack} createOrder={() => createOrder({ data: { packId: pack } })} />}
-        {method === "gpay" && <GooglePayButton amount={p.price} label={`Whisly ${p.credits} credits`} />}
+        <p className="mb-3 text-xs text-muted-foreground">{t("googlePayUnavailable")}</p>
         {method === "crypto" && <CryptoFlow pack={pack} />}
       </section>
     </main>

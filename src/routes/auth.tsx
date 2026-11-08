@@ -16,6 +16,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Sign in or create your Whisly account with Google or email." },
       { property: "og:title", content: "Sign in to Whisly" },
       { property: "og:description", content: "Sign in or create your Whisly account with Google or email." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

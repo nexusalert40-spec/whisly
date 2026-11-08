@@ -14,6 +14,8 @@ export const Route = createFileRoute("/_authenticated/payment-return")({
       { name: "description", content: "Confirming your PayPal payment." },
       { property: "og:title", content: "Payment — Whisly" },
       { property: "og:description", content: "Confirming your PayPal payment." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PaymentReturn,
@@ -53,7 +55,7 @@ function PaymentReturn() {
           <CheckCircle2 className="size-16 text-primary" />
           <h1 className="mt-4 text-2xl font-bold">Thank you!</h1>
           <p className="mt-1 text-muted-foreground">
-            {kind === "upgrade" ? "Your membership has been extended." : "Your support was sent to the creator."}
+            {kind === "upgrade" ? "Your membership has been extended." : kind === "credits" ? "Credits were added to your balance." : "Your support was sent to the creator."}
           </p>
           <Link to={kind === "upgrade" ? "/profile" : "/feed"} className="mt-6 rounded-full bg-gradient-cta px-8 py-3 font-semibold text-primary-foreground">
             Continue
@@ -64,7 +66,7 @@ function PaymentReturn() {
         <>
           <XCircle className="size-16 text-destructive" />
           <h1 className="mt-4 text-2xl font-bold">Payment not completed</h1>
-          <p className="mt-1 text-muted-foreground">No money was taken. If it was, it will be applied automatically shortly.</p>
+          <p className="mt-1 text-muted-foreground">We could not confirm the payment. Check your payment provider’s receipt before trying again; contact us with the transaction reference if you were charged.</p>
           <Link to="/feed" className="mt-6 rounded-full bg-secondary px-8 py-3 font-semibold text-secondary-foreground">
             Back to feed
           </Link>

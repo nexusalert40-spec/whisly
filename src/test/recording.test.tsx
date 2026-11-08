@@ -15,6 +15,32 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("Recorder with browser-translated controls", () => {
+  it("stops the recorder and microphone without creating audio when leaving the page", async () => {
+    const stopTrack = vi.fn();
+    const stopRecorder = vi.fn();
+    const stream = { getTracks: () => [{ stop: stopTrack }] };
+    class FakeRecorder {
+      state = "inactive";
+      mimeType = "audio/webm";
+      stream = stream;
+      ondataavailable: ((event: { data: Blob }) => void) | null = null;
+      onstop: (() => void) | null = null;
+      static isTypeSupported() { return true; }
+      start() { this.state = "recording"; }
+      stop() { stopRecorder(); this.state = "inactive"; this.onstop?.(); }
+    }
+    vi.stubGlobal("MediaRecorder", FakeRecorder);
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia: vi.fn().mockResolvedValue(stream) } });
+    URL.createObjectURL = vi.fn();
+    const Component = Route.options.component;
+    if (!Component) throw new Error("Recorder component missing");
+    const view = render(<Component />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Start recording" })); });
+    view.unmount();
+    expect(stopRecorder).toHaveBeenCalledOnce();
+    expect(stopTrack).toHaveBeenCalledOnce();
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
   it("continues recording and finalizes audio after a translator replaces label text nodes", async () => {
     const stopTrack = vi.fn();
     const stream = { getTracks: () => [{ stop: stopTrack }] };

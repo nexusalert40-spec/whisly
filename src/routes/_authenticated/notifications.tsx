@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { ArrowLeft, Coins, Gift, Heart, Loader2, MessageCircle } from "lucide-react";
 import { BottomNav } from "@/components/whisly/BottomNav";
 import { useProfile } from "@/hooks/use-profile";
@@ -29,24 +31,28 @@ function Notifications() {
   const me = profile?.id;
   const qc = useQueryClient();
   useUnread(me);
-  const { data, isLoading } = useQuery({ queryKey: ["notifications", me], enabled: !!me, queryFn: () => loadNotifications(me!) });
+  const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["notifications", me], enabled: !!me, queryFn: () => me ? loadNotifications(me) : Promise.resolve([]) });
 
-  async function readAll() {
-    if (!me) return;
-    await markAllNotificationsRead(me);
-    void qc.invalidateQueries({ queryKey: ["notifications"] });
-    void qc.invalidateQueries({ queryKey: ["unread"] });
-  }
+  const readAll = useMutation({
+    mutationFn: async () => { if (me) await markAllNotificationsRead(me); },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["notifications"] });
+      void qc.invalidateQueries({ queryKey: ["unread"] });
+      toast.success(t("socialReadDone"));
+    },
+    onError: () => toast.error(t("socialReadError")),
+  });
 
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-4 pb-28 pt-5">
-      <header className="flex items-center gap-3">
+      <header className="flex flex-wrap items-center gap-3">
         <Link to="/feed" aria-label="Back" className="text-primary"><ArrowLeft className="size-7" /></Link>
         <h1 className="flex-1 text-2xl font-bold">{t("notifications")}</h1>
-        <button onClick={readAll} className="text-sm font-medium text-primary">{t("markAllRead")}</button>
+        <Button variant="ghost" disabled={readAll.isPending || !data?.some((n) => !n.read)} onClick={() => readAll.mutate()} className="text-sm font-medium text-primary">{t("markAllRead")}</Button>
       </header>
       <section className="mt-5 space-y-2">
         {isLoading && <Loader2 className="mx-auto size-7 animate-spin text-primary" />}
+        {isError && <div role="alert"><p>{t("socialLoadError")}</p><Button variant="outline" onClick={() => refetch()}>{t("retry")}</Button></div>}
         {data?.length === 0 && <p className="rounded-3xl bg-card p-8 text-center text-muted-foreground shadow-soft">{t("noNotifications")}</p>}
         {data?.map((n) => {
           const Icon = ICON[n.kind as keyof typeof ICON] ?? Heart;

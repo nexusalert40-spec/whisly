@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/upgrade")({
       { name: "description", content: "Extend your Whisly membership and unlock Premium." },
       { property: "og:title", content: "Upgrade — Whisly" },
       { property: "og:description", content: "Extend your Whisly membership and unlock Premium." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Upgrade,

@@ -11,7 +11,7 @@ import { useAvatarUrl } from "@/lib/avatar";
 import { useProfile } from "@/hooks/use-profile";
 import { countryLabel } from "@/lib/countries";
 import { useI18n } from "@/lib/i18n";
-import { deleteStory, loadStories } from "@/lib/stories";
+import { deleteStory, loadStories, toggleLike, toggleSave } from "@/lib/stories";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/profile")({
@@ -47,6 +47,16 @@ function Profile() {
       qc.invalidateQueries({ queryKey: ["feed"] });
     },
     onError: () => toast.error("Couldn't delete story"),
+  });
+  const like = useMutation({
+    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleLike(story, profile.id) : Promise.reject(new Error("Sign in required")),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["my-stories"] }); void qc.invalidateQueries({ queryKey: ["feed"] }); },
+    onError: () => toast.error("Couldn't update like"),
+  });
+  const save = useMutation({
+    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleSave(story, profile.id) : Promise.reject(new Error("Sign in required")),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["my-stories"] }); void qc.invalidateQueries({ queryKey: ["feed"] }); },
+    onError: () => toast.error("Couldn't update saved story"),
   });
 
   async function signOut() {
@@ -145,8 +155,8 @@ function Profile() {
             isOwner
             avatarSrc={avatarSrc}
             viewerId={profile?.id}
-            onLike={() => {}}
-            onSave={() => {}}
+            onLike={() => like.mutate(s)}
+            onSave={() => save.mutate(s)}
             onDelete={() => confirm(t("deleteConfirm")) && del.mutate(s.id)}
           />
         ))}

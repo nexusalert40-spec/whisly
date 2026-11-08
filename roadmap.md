@@ -1,10 +1,14 @@
 # Whisly Phase 2
+- [x] Nov 8 review: inspected all content pages, removed pre-launch wording, required explicit registration/onboarding agreement, fixed hydration, recorder cleanup, profile like/save and message/notification errors. Passed 19 tests and real recording → playback → publish → save/reload → delete/reload; saved unchanged profile; checked phone/desktop layouts.
+- [ ] Full payment/payout checks — blocked by provider credentials and withdrawal conversion/minimum/fee decisions.
+- [ ] Two-user messaging delivery/admin approval checks — no identified second test account or approved admin available; existing inbox/thread rendering checked.
+- [ ] Destructive account-security checks (password/email changes, logout-all, account deletion) — intentionally not executed against the real owner account; needs a dedicated test account.
 - [x] Legal terms/privacy page
 - [x] Languages, flags, categories, More menu, profile stats, ads, responsive layout
 - [x] Category search, real-time messaging + notification badges (Lovable Cloud realtime)
 - [x] Credits: buy packs (PayPal SDK / crypto manual verification), gift credits to creators, admin crypto review
 - [ ] PayPal live checkout — waiting on PayPal Client ID + Secret
-- [ ] Google Pay charging — waiting on a card processor + Google merchant ID (sheet works in TEST mode)
+- [ ] Google Pay charging — disabled in checkout until a card processor + Google merchant ID are available
 - [ ] First admin account — waiting on which email should be admin
 - [ ] First ad campaign — direction, image headline and all four final images approved; platform copy next; account connection declined, tracking and spend approval pending
 - [ ] Publish to whisly.lovable.app — re-publish requested 2026-11-02 15:07 UTC; confirm the deploy finished and the URL serves

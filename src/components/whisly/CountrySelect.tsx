@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Globe } from "lucide-react";
 import { countryFlag, countryOptions } from "@/lib/countries";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,9 @@ export function CountrySelect({
   onChange: (v: string) => void;
   error?: string | undefined;
 }) {
-  const options = useMemo(() => countryOptions(), []);
+  // Browser and worker Intl datasets differ; populate after hydration.
+  const [options, setOptions] = useState<ReturnType<typeof countryOptions>>([]);
+  useEffect(() => setOptions(countryOptions()), []);
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-semibold text-foreground">Country</span>
