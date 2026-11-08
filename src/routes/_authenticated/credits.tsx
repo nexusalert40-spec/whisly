@@ -6,6 +6,7 @@ import { ArrowLeft, Bitcoin, Coins, Copy, CreditCard, Wallet } from "lucide-reac
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
 import { PayPalCheckout } from "@/components/whisly/PayPalCheckout";
+import { PayPalMark, GooglePayMark } from "@/components/whisly/PaymentMarks";
 import { Button } from "@/components/ui/button";
 import { GradientButton } from "@/components/whisly/fields";
 import { useProfile } from "@/hooks/use-profile";
@@ -67,7 +68,7 @@ function Credits() {
       <div className="mt-5 grid grid-cols-3 gap-2 rounded-full bg-secondary p-1">
         {methods.map((m) => (
           <Button key={m.id} variant="ghost" disabled={m.id === "gpay"} title={m.id === "gpay" ? t("googlePayUnavailable") : undefined} onClick={() => setMethod(m.id)} className={cn("flex items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-semibold", method === m.id ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}>
-            <m.icon className="size-4" /> {m.label}
+            {m.id === "paypal" ? <PayPalMark /> : m.id === "gpay" ? <GooglePayMark /> : <><m.icon className="size-4" /> {m.label}</>}
           </Button>
         ))}
       </div>
