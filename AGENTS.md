@@ -26,3 +26,4 @@
 - Recording elapsed time uses a monotonic clock, not callback counts, and its numeric timer opts out of browser translation to keep updates visible.
 - Load DOM-mutating AdSense after hydration and retain its account verification meta in the head to avoid auto-ad hydration failures.
 - Email registration and first-time country onboarding require explicit legal acknowledgement and store its version/time in auth metadata; this is an acknowledgement, not an authorization role.
+- Public audio previews may use only separately approved public samples, never protected member audio; store waitlist requests use an explicitly disclosed email link until store listings are available.
