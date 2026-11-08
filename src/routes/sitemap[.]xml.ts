@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const BASE_URL = "https://whisly.lovable.app";
+const BASE_URL = "https://www.whisly.online";
 // Public, indexable pages only. Signed-in app pages and /auth (noindex) are excluded.
 const PATHS = ["/", "/signup", "/login", "/legal"];
 
