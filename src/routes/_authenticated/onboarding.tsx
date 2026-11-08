@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { User } from "lucide-react";
@@ -10,6 +10,8 @@ import { isCountryCode } from "@/lib/countries";
 import { useProfile } from "@/hooks/use-profile";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
+import { Checkbox } from "@/components/ui/checkbox";
+import { LEGAL_UPDATED, requireLegalAcceptance } from "@/lib/legal";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
   head: () => ({
@@ -18,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
       { name: "description", content: "Tell us where you're from to see stories near you." },
       { property: "og:title", content: "Complete your profile — Whisly" },
       { property: "og:description", content: "Tell us where you're from to see stories near you." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Onboarding,
@@ -25,7 +29,8 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
 
 function Onboarding() {
   const { data: profile } = useProfile();
-  const { applyCountry } = useI18n();
+  const { applyCountry, t } = useI18n();
+  const [accepted, setAccepted] = useState(false);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -42,9 +47,12 @@ function Onboarding() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    try { requireLegalAcceptance(accepted); } catch { toast.error(t("legalRequired")); return; }
     if (!isCountryCode(country)) { setError("Choose your country"); return; }
     if (!profile) return;
     setLoading(true);
+    const consent = await supabase.auth.updateUser({ data: { legal_version: LEGAL_UPDATED, legal_accepted_at: new Date().toISOString() } });
+    if (consent.error) { setLoading(false); toast.error(consent.error.message); return; }
     const { error } = await supabase
       .from("profiles")
       .update({ country, name: name.trim().slice(0, 100) })
@@ -63,7 +71,11 @@ function Onboarding() {
         <p className="text-muted-foreground">Your feed shows stories from your country.</p>
         <Field label="Full name" icon={<User />} value={name} onChange={(e) => setName(e.target.value)} />
         <CountrySelect value={country} onChange={(c) => { setCountry(c); applyCountry(c, true); }} error={error} />
-        <GradientButton type="submit" loading={loading}>Continue</GradientButton>
+        <div className="flex items-start gap-3">
+          <Checkbox id="onboarding-agreement" checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} />
+          <label htmlFor="onboarding-agreement" className="text-sm leading-5">{t("legalConsent")} <Link to="/legal" className="text-primary underline">{t("legalTitle")}</Link></label>
+        </div>
+        <GradientButton type="submit" loading={loading} disabled={!accepted}>Continue</GradientButton>
       </form>
       <WaveFooter />
     </main>

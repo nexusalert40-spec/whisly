@@ -8,6 +8,8 @@ import { CountrySelect } from "@/components/whisly/CountrySelect";
 import { signupSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
+import { Checkbox } from "@/components/ui/checkbox";
+import { LEGAL_UPDATED, requireLegalAcceptance } from "@/lib/legal";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -29,11 +31,13 @@ function Signup() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    try { requireLegalAcceptance(accepted); } catch { toast.error(t("legalRequired")); return; }
     const parsed = signupSchema.safeParse(form);
     if (!parsed.success) {
       setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])));
@@ -46,7 +50,7 @@ function Signup() {
       password: parsed.data.password,
       options: {
         emailRedirectTo: window.location.origin,
-        data: { full_name: parsed.data.name, country: parsed.data.country },
+        data: { full_name: parsed.data.name, country: parsed.data.country, legal_version: LEGAL_UPDATED, legal_accepted_at: new Date().toISOString() },
       },
     });
     setLoading(false);
@@ -96,7 +100,11 @@ function Signup() {
             <Field label="Password" icon={<Lock />} password placeholder="Enter your password" autoComplete="new-password" value={form.password} onChange={set("password")} error={errors["password"]} />
             <Field label="Confirm password" icon={<Lock />} password placeholder="Confirm your password" autoComplete="new-password" value={form.confirm} onChange={set("confirm")} error={errors["confirm"]} />
           </div>
-          <GradientButton type="submit" loading={loading} className="mt-6">
+          <div className="mt-5 flex items-start gap-3">
+            <Checkbox id="signup-agreement" checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} />
+            <label htmlFor="signup-agreement" className="text-sm leading-5">{t("legalConsent")} <Link to="/legal" className="text-primary underline">{t("legalTitle")}</Link></label>
+          </div>
+          <GradientButton type="submit" loading={loading} disabled={!accepted} className="mt-6">
             Register
           </GradientButton>
           <div className="mt-5 flex items-center gap-4 px-6 text-sm font-semibold text-muted-foreground">
