@@ -9,7 +9,7 @@ import cafeImg from "@/assets/cafe-talk.jpg";
 const TITLE = "Whisly — Every Voice Has a Story";
 const OG_IMAGE = "https://whisly.lovable.app/og-image.jpg";
 const DESC =
-  "Whisly is a social audio network: record a real story in your own voice (up to 5 minutes), publish it to your country's feed, and listen, like, save and message other members.";
+  "Whisly is a social audio network: record a real story in your own voice (up to 3 minutes), publish it to your country's feed, and listen, like, save and message other members.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
 });
 
 const STEPS = [
-  { icon: Mic, title: "Record", body: "Tap the microphone and tell a real moment from your life — up to five minutes. Until you publish, it stays private on your device." },
+  { icon: Mic, title: "Record", body: "Tap the microphone and tell a real moment from your life — up to three minutes. Until you publish, it stays private on your device." },
   { icon: Send, title: "Publish", body: "Add a title and a category. Publishing makes your story available to signed-in members in your country. You can delete it any time." },
   { icon: Headphones, title: "Listen & connect", body: "Like, save and gift credits to stories that move you, and message storytellers privately." },
 ];

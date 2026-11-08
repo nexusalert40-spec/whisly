@@ -23,3 +23,4 @@
 - `/` is a public SEO landing page; the Google/email sign-in screen lives at `/auth` (noindex) and the signed-in gate redirects there, because crawlers cannot log in. `/sitemap.xml` lists public pages explicitly.
 - Account deletion runs only in the `deleteMyAccount` server function (own account, typed DELETE confirmation): it removes storage folders, messages, notifications and the auth user (cascading profile/stories) but keeps `payments`/`crypto_payments` rows for financial record retention.
 - Recorder controls keep changing icons and labels in separate stable wrappers so browser translation cannot invalidate React's sibling placement during recording and playback.
+- Recording elapsed time uses a monotonic clock, not callback counts, and its numeric timer opts out of browser translation to keep updates visible.

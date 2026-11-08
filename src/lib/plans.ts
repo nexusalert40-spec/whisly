@@ -12,7 +12,7 @@ export const SUPPORT_MIN = 1;
 export const SUPPORT_MAX = 100;
 export const SUPPORT_PRESETS = [1, 3, 5, 10];
 
-export const MAX_RECORDING_SECONDS = 300;
+export const MAX_RECORDING_SECONDS = 180;
 
 /** Normalise a support amount to 2 decimals, or null if out of range. */
 export function normaliseSupportAmount(n: number): string | null {

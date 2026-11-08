@@ -12,14 +12,15 @@ import { MAX_RECORDING_SECONDS } from "@/lib/plans";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { recordingSeconds } from "@/lib/recording-clock";
 
 export const Route = createFileRoute("/_authenticated/record")({
   head: () => ({
     meta: [
       { title: "Create your voice — Whisly" },
-      { name: "description", content: "Record a voice story up to five minutes long." },
+      { name: "description", content: "Record a voice story up to three minutes long." },
       { property: "og:title", content: "Create your voice — Whisly" },
-      { property: "og:description", content: "Record a voice story up to five minutes long." },
+      { property: "og:description", content: "Record a voice story up to three minutes long." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -53,6 +54,7 @@ function RecordPage() {
   const rec = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const timer = useRef<number | null>(null);
+  const startedAt = useRef(0);
   const audio = useRef<HTMLAudioElement>(null);
 
   useEffect(() => () => cleanup(), []);
@@ -75,6 +77,7 @@ function RecordPage() {
       chunks.current = [];
       r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
       r.onstop = () => {
+        setSeconds(recordingSeconds(startedAt.current, performance.now()));
         const b = new Blob(chunks.current, { type: r.mimeType || "audio/webm" });
         setBlob(b);
         setUrl(URL.createObjectURL(b));
@@ -83,17 +86,17 @@ function RecordPage() {
       };
       rec.current = r;
       r.start(250);
+      startedAt.current = performance.now();
       setSeconds(0);
       setPhase("recording");
       timer.current = window.setInterval(() => {
-        setSeconds((s) => {
-          if (s + 1 >= MAX_RECORDING_SECONDS) {
-            rec.current?.state === "recording" && rec.current.stop();
-            toast("Reached the 5:00 limit");
-          }
-          return Math.min(s + 1, MAX_RECORDING_SECONDS);
-        });
-      }, 1000);
+        const elapsed = recordingSeconds(startedAt.current, performance.now());
+        setSeconds(elapsed);
+        if (elapsed >= MAX_RECORDING_SECONDS && r.state === "recording") {
+          r.stop();
+          toast(t("recordLimitReached"));
+        }
+      }, 250);
     } catch {
       toast.error("Microphone access was denied");
     }
@@ -212,7 +215,7 @@ function RecordPage() {
       </p>
 
       <div className="mt-5 flex items-center justify-center gap-3 text-xl font-semibold">
-        <Clock className="size-6" /> <span>{fmt(seconds).padStart(5, "0")} / 05:00</span>
+        <Clock className="size-6" /> <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label="Recording duration">{fmt(seconds).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
       </div>
       <div className="relative mx-2 mt-4 h-2 rounded-full bg-accent">
         <div className="h-2 rounded-full bg-gradient-cta" style={{ width: `${pct}%` }} />

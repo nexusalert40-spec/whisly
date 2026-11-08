@@ -19,6 +19,7 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]["code"];
 
 const en = {
+  recordLimitReached: "Reached the 3:00 recording limit",
   acMyProfile: "My Profile", acPersonal: "Personal Information", acRecordings: "My Recordings", acMessages: "My Messages", acNotifications: "Notifications",
   acActivity: "My Activity & Insights", acWallet: "My Whisly Wallet", acPaymentMethods: "Payment Methods", acWithdrawals: "Withdrawal Requests", acSaved: "Saved Stories",
   acSupport: "My Support Activity", acFollowers: "Followers & Following", acPrivacy: "Privacy & Security", acSettings: "Settings", acDelete: "Delete My Account",
@@ -56,7 +57,7 @@ const en = {
   terms3Title: "3. Account security",
   terms3Body: "Keep your password and sign-in credentials confidential. You are responsible for activity you authorize on your account. Notify us promptly of suspected unauthorized access. Do not share or sell accounts, circumvent access controls, or access another user's account. We may restrict compromised accounts while investigating. You remain free to use any account recovery methods the service provides.",
   terms4Title: "4. The service and feature availability",
-  terms4Body: "Whisly lets users record, publish, and listen to voice stories. Recordings are limited to five minutes, and the feed is scoped to the country in your profile. Features may vary by location, account, device, or release. Current features include voice stories, a country feed, likes, saves, credits, notifications, and private messaging. Internet, device, and mobile-data charges are your responsibility. User stories are personal expression, not professional medical, legal, financial, or emergency advice.",
+  terms4Body: "Whisly lets users record, publish, and listen to voice stories. New recordings are limited to three minutes, and the feed is scoped to the country in your profile. Features may vary by location, account, device, or release. Current features include voice stories, a country feed, likes, saves, credits, notifications, and private messaging. Internet, device, and mobile-data charges are your responsibility. User stories are personal expression, not professional medical, legal, financial, or emergency advice.",
   terms5Title: "5. Community conduct and prohibited content",
   terms5Body: "Do not publish illegal content, threats, harassment, hate speech, sexual exploitation, material involving abuse of children, encouragement of violence or self-harm, scams, spam, or content that infringes others' rights. Do not disclose private information, record people without the consent required by law, impersonate others, manipulate engagement, distribute malware, scrape restricted data, or disrupt the service. Respect other users' dignity and privacy. In an emergency, contact local emergency services rather than relying on Whisly.",
   terms6Title: "6. Your content and permissions",
