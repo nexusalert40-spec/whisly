@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Download, Mail, Share } from "lucide-react";
+import { Download, Globe, Mail, Share } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { canPromptInstall, isIOS, isStandalone, onInstallChange, promptInstall } from "@/lib/pwa";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,9 @@ export function DownloadApp() {
         <h2 className="text-lg font-medium">{t("appGet")}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("appWeb")}</p>
         <Button asChild className="mt-5 min-h-12 h-auto w-full whitespace-normal py-3">
+          <Link to="/signup"><Globe aria-hidden="true" /><span>{t("appStartWeb")}</span></Link>
+        </Button>
+        <Button asChild variant="outline" className="mt-4 min-h-12 h-auto w-full whitespace-normal py-3">
           <a href={`mailto:nexusalert40@gmail.com?subject=${encodeURIComponent("Whisly app waitlist")}&body=${encodeURIComponent("Please notify me by email when Whisly is available on Google Play or the App Store. I agree to receive an email about the store release.\n\nPreferred store and country (optional): ")}`}>
             <Mail aria-hidden="true" /><span>{t("appWaitlist")}</span>
           </a>

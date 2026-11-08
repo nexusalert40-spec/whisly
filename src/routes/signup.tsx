@@ -20,7 +20,9 @@ export const Route = createFileRoute("/signup")({
       { property: "og:description", content: "Join the Whisly community and share your voice." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://www.whisly.online/signup" },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/signup" }],
   }),
   component: Signup,
 });
