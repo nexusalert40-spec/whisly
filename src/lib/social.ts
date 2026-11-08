@@ -50,8 +50,10 @@ export async function sendMessage(me: string, peer: string, body: string) {
 }
 
 export async function markThreadRead(me: string, peer: string) {
-  await supabase.from("messages").update({ read_at: new Date().toISOString() }).eq("recipient_id", me).eq("sender_id", peer).is("read_at", null);
-  await supabase.from("notifications").update({ read: true }).eq("user_id", me).eq("kind", "message").eq("actor_id", peer).eq("read", false);
+  const messages = await supabase.from("messages").update({ read_at: new Date().toISOString() }).eq("recipient_id", me).eq("sender_id", peer).is("read_at", null);
+  if (messages.error) throw messages.error;
+  const notifications = await supabase.from("notifications").update({ read: true }).eq("user_id", me).eq("kind", "message").eq("actor_id", peer).eq("read", false);
+  if (notifications.error) throw notifications.error;
 }
 
 export async function loadNotifications(me: string) {
@@ -62,7 +64,8 @@ export async function loadNotifications(me: string) {
 }
 
 export async function markAllNotificationsRead(me: string) {
-  await supabase.from("notifications").update({ read: true }).eq("user_id", me).eq("read", false);
+  const { error } = await supabase.from("notifications").update({ read: true }).eq("user_id", me).eq("read", false);
+  if (error) throw error;
 }
 
 async function unreadCounts(me: string) {
@@ -70,6 +73,8 @@ async function unreadCounts(me: string) {
     supabase.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", me).eq("read", false).neq("kind", "message"),
     supabase.from("messages").select("id", { count: "exact", head: true }).eq("recipient_id", me).is("read_at", null),
   ]);
+  if (n.error) throw n.error;
+  if (m.error) throw m.error;
   return { notifications: n.count ?? 0, messages: m.count ?? 0 };
 }
 
@@ -98,5 +103,5 @@ export function useUnread(me: string | undefined) {
       void supabase.removeChannel(ch);
     };
   }, [me, qc]);
-  return useQuery({ queryKey: ["unread", me], enabled: !!me, queryFn: () => unreadCounts(me!) }).data ?? { notifications: 0, messages: 0 };
+  return useQuery({ queryKey: ["unread", me], enabled: !!me, queryFn: () => me ? unreadCounts(me) : Promise.resolve({ notifications: 0, messages: 0 }) }).data ?? { notifications: 0, messages: 0 };
 }
