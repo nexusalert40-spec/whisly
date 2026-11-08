@@ -19,9 +19,9 @@ export const Route = createFileRoute("/_authenticated/credits")({
   head: () => ({
     meta: [
       { title: "Buy credits — Whisly" },
-      { name: "description", content: "Buy Whisly credits with PayPal, Google Pay or crypto." },
+      { name: "description", content: "View Whisly credit packs and available PayPal or crypto payment options." },
       { property: "og:title", content: "Buy credits — Whisly" },
-      { property: "og:description", content: "Buy Whisly credits with PayPal, Google Pay or crypto." },
+      { property: "og:description", content: "View Whisly credit packs and available PayPal or crypto payment options." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -37,7 +37,6 @@ function Credits() {
   const [pack, setPack] = useState<PackId>("pack_550");
   const [method, setMethod] = useState<Method>("paypal");
   const createOrder = useServerFn(createCreditsOrder);
-  const p = CREDIT_PACKS[pack];
 
   const methods: { id: Method; label: string; icon: typeof Wallet }[] = [
     { id: "paypal", label: t("payPaypal"), icon: Wallet },

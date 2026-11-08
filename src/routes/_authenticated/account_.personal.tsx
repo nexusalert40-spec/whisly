@@ -44,7 +44,7 @@ const EMPTY: Form = { first_name: "", last_name: "", username: "", city: "", bir
 const input = "w-full rounded-2xl border border-border bg-background px-4 py-3 text-base outline-none transition focus:border-primary";
 
 function Personal() {
-  const { t, setLang } = useI18n();
+  const { t, setLang, applyCountry } = useI18n();
   const { data: p } = useProfile();
   const qc = useQueryClient();
   const [f, setF] = useState<Form>(EMPTY);
@@ -85,6 +85,7 @@ function Personal() {
       if (error) throw new Error(error.code === "23505" ? t("acUsernameTaken") : error.message);
       qc.setQueryData(profileQuery.queryKey, (old: any) => (old ? { ...old, ...patch } : old));
       if (v.preferred_language) setLang(v.preferred_language as Lang);
+      else applyCountry(v.country, true);
       toast.success(t("profileSaved"));
     } catch (e) {
       toast.error((e as Error).message);
