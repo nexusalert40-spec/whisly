@@ -1,4 +1,5 @@
 # Whisly Phase 2
+- [ ] Nov 8 review: audit all pages and user agreement, remove trial-site wording, test available flows and fix concrete errors without affecting existing accounts/content.
 - [x] Legal terms/privacy page
 - [x] Languages, flags, categories, More menu, profile stats, ads, responsive layout
 - [x] Category search, real-time messaging + notification badges (Lovable Cloud realtime)
