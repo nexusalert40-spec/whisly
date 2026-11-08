@@ -41,7 +41,7 @@ describe("Recorder with browser-translated controls", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Recorder component missing");
     render(<Component />);
-    const label = screen.getByRole("button", { name: "Record", exact: true }).querySelector("span:last-child");
+    const label = screen.getByRole("button", { name: /^Record$/ }).querySelector("span:last-child");
     if (!label?.firstChild) throw new Error("Record label missing");
     const translated = document.createElement("font");
     translated.textContent = "تسجيل";
