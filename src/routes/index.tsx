@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bookmark, Gift, Globe, Headphones, Heart, Lock, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
+import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
 import heroImg from "@/assets/hero-friends.jpg";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
@@ -157,6 +158,8 @@ function Landing() {
             </ul>
           </div>
         </section>
+
+        <PrivacyFAQ />
 
         {/* Final CTA */}
         <section className="mx-auto max-w-6xl px-5 py-20">

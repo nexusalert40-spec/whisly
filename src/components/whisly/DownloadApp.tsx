@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
-import { Apple, Download, Play, Share } from "lucide-react";
+import { Download, Mail, Share } from "lucide-react";
 import { toast } from "sonner";
 import { canPromptInstall, isIOS, isStandalone, onInstallChange, promptInstall } from "@/lib/pwa";
-
-/**
- * Store links: fill these in once Whisly is live on the App Store / Google Play.
- * Until then the badges explain that the store app is coming and offer the web install.
- */
-const APP_STORE_URL = "";
-const PLAY_STORE_URL = "";
+import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n";
 
 export function DownloadApp() {
+  const { t } = useI18n();
   const [canInstall, setCanInstall] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [ios, setIos] = useState(false);
@@ -29,39 +25,27 @@ export function DownloadApp() {
     if (canInstall) {
       await promptInstall();
     } else if (ios) {
-      toast("Tap the Share button, then “Add to Home Screen”.");
+      toast(t("appInstallIOS"));
     } else {
-      toast("Open your browser menu and choose “Install app” or “Add to Home screen”.");
+      toast(t("appInstallBrowser"));
     }
   }
 
-  const store = (url: string, name: string) => () =>
-    url ? window.open(url, "_blank", "noopener") : toast(`Whisly on ${name} is coming soon — install the web app now.`);
-
-  const badge =
-    "flex h-14 min-w-0 flex-1 items-center gap-2 whitespace-nowrap rounded-2xl bg-foreground px-3 text-start text-background transition active:scale-[0.97]";
-
   return (
-    <section className="mt-10 rounded-4xl bg-gradient-brand p-[1.5px] shadow-glow">
-      <div className="rounded-[calc(var(--radius)+15px)] bg-card p-5">
-        <h2 className="text-lg font-bold">Get the Whisly app</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Listen and record faster, right from your home screen.</p>
-        <div className="mt-4 flex gap-3">
-          <button onClick={store(APP_STORE_URL, "the App Store")} className={badge}>
-            <Apple className="size-6 shrink-0" />
-            <span className="leading-tight"><span className="block text-[10px]">Download on the</span><span className="text-sm font-semibold">App Store</span></span>
-          </button>
-          <button onClick={store(PLAY_STORE_URL, "Google Play")} className={badge}>
-            <Play className="size-5 shrink-0 fill-current" />
-            <span className="leading-tight"><span className="block text-[10px] uppercase">Get it on</span><span className="text-sm font-semibold">Google Play</span></span>
-          </button>
-        </div>
-        <button
-          onClick={install}
-          className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-cta font-semibold text-primary-foreground transition active:scale-[0.98]"
-        >
-          {ios && !canInstall ? <Share className="size-5" /> : <Download className="size-5" />} Install app now
-        </button>
+    <section className="mt-10 border-t border-border pt-8 text-start">
+      <div>
+        <h2 className="text-lg font-medium">{t("appGet")}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("appWeb")}</p>
+        <Button asChild className="mt-5 min-h-12 h-auto w-full whitespace-normal py-3">
+          <a href={`mailto:nexusalert40@gmail.com?subject=${encodeURIComponent("Whisly app waitlist")}&body=${encodeURIComponent("Please notify me by email when Whisly is available on Google Play or the App Store. I agree to receive an email about the store release.\n\nPreferred store and country (optional): ")}`}>
+            <Mail aria-hidden="true" /><span>{t("appWaitlist")}</span>
+          </a>
+        </Button>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t("appWaitlistNote")}</p>
+        <Button variant="outline" onClick={install} className="mt-4 min-h-12 h-auto w-full whitespace-normal py-3">
+          <span aria-hidden="true">{ios && !canInstall ? <Share /> : <Download />}</span>
+          <span>{t("appInstall")}</span>
+        </Button>
       </div>
     </section>
   );
