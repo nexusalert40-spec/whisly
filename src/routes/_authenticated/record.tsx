@@ -50,6 +50,7 @@ function RecordPage() {
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string>();
   const [playing, setPlaying] = useState(false);
+  const [playPos, setPlayPos] = useState<number | null>(null);
   const [publishing, setPublishing] = useState(false);
   const rec = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
@@ -177,7 +178,8 @@ function RecordPage() {
   }
 
   const recording = phase === "recording";
-  const pct = (seconds / MAX_RECORDING_SECONDS) * 100;
+  const shown = playPos ?? seconds;
+  const pct = (shown / MAX_RECORDING_SECONDS) * 100;
 
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-10 pt-5">
@@ -237,14 +239,14 @@ function RecordPage() {
       </p>
 
       <div className="mt-5 flex items-center justify-center gap-3 text-xl font-semibold">
-        <Clock className="size-6" /> <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label="Recording duration">{fmt(seconds).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
+        <Clock className="size-6" /> <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label="Recording duration">{fmt(shown).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
       </div>
       <div className="relative mx-2 mt-4 h-2 rounded-full bg-accent">
         <div className="h-2 rounded-full bg-gradient-cta" style={{ width: `${pct}%` }} />
         <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" style={{ left: `${pct}%` }} />
       </div>
 
-      <audio ref={audio} src={url} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} />
+      <audio ref={audio} src={url} onTimeUpdate={(e) => setPlayPos(Math.floor(e.currentTarget.currentTime))} onEnded={() => { setPlaying(false); setPlayPos(null); }} onPause={() => setPlaying(false)} />
 
       <div className="mx-auto mt-6 max-w-xs space-y-3">
         <Button

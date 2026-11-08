@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ArrowLeft, Check, Crown } from "lucide-react";
 import { PayPalCheckout } from "@/components/whisly/PayPalCheckout";
+import { PayPalMark, GooglePayMark } from "@/components/whisly/PaymentMarks";
 import { Logo } from "@/components/whisly/Logo";
 import { createUpgradeOrder } from "@/lib/paypal.functions";
 import { PLANS, type PlanId } from "@/lib/plans";
@@ -64,7 +65,11 @@ function Upgrade() {
           </button>
         ))}
       </div>
-      <div className="mt-6">
+      <div className="mt-6 flex items-center justify-center gap-3" aria-label="Payment methods">
+        <span className="rounded-full bg-card px-4 py-2 shadow-soft"><PayPalMark /></span>
+        <span className="rounded-full bg-card px-4 py-2 opacity-60 shadow-soft" title="Google Pay is currently unavailable"><GooglePayMark /></span>
+      </div>
+      <div className="mt-4">
         <PayPalCheckout key={plan} createOrder={() => create({ data: { planId: plan } })} />
       </div>
       <p className="mt-3 text-center text-xs text-muted-foreground">
