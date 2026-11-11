@@ -7,6 +7,7 @@ import { Logo, WaveFooter } from "@/components/whisly/Logo";
 import { Field, GradientButton } from "@/components/whisly/fields";
 import { CountrySelect } from "@/components/whisly/CountrySelect";
 import { isCountryCode } from "@/lib/countries";
+import { detectCountry } from "@/lib/geo.functions";
 import { useProfile } from "@/hooks/use-profile";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
@@ -44,6 +45,22 @@ function Onboarding() {
       if (profile.country) setCountry(profile.country);
     }
   }, [profile]);
+
+  // Pre-select the country from the visitor's IP; the user can still change it.
+  useEffect(() => {
+    if (!profile || profile.country) return;
+    let alive = true;
+    detectCountry().then(({ country: c }) => {
+      if (!alive || !c || !isCountryCode(c)) return;
+      setCountry((cur) => {
+        if (cur) return cur;
+        applyCountry(c, true);
+        return c;
+      });
+    }).catch(() => {});
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile?.id]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();

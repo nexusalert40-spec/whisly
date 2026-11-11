@@ -7,6 +7,7 @@ import {
 import { Logo } from "@/components/whisly/Logo";
 import { BottomNav } from "@/components/whisly/BottomNav";
 import { AvatarImage } from "@/components/whisly/EditProfile";
+import { AccountStats } from "@/components/whisly/AccountStats";
 import { useProfile } from "@/hooks/use-profile";
 import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -79,7 +80,7 @@ function AccountMenu() {
         <Logo />
       </header>
 
-      <section className="mt-6 flex min-w-0 items-center gap-4 rounded-3xl bg-card p-4 shadow-soft">
+      <section className="mt-6 flex min-w-0 items-center gap-4 rounded-2xl bg-card p-4 shadow-soft">
         <AvatarImage path={profile?.avatar_url} className="size-14 shrink-0" />
         <div className="min-w-0">
           <p className="truncate text-lg font-bold">{profile?.name || "Whisly user"}</p>
@@ -89,8 +90,10 @@ function AccountMenu() {
         </div>
       </section>
 
+      {profile && <AccountStats userId={profile.id} credits={profile.credits ?? 0} />}
+
       {groups.map((g, i) => (
-        <ul key={i} className="mt-4 divide-y divide-border overflow-hidden rounded-3xl bg-card shadow-soft">
+        <ul key={i} className="mt-4 divide-y divide-border overflow-hidden rounded-2xl bg-card shadow-soft">
           {g.map((it) => {
             const inner = (
               <>
@@ -118,7 +121,7 @@ function AccountMenu() {
         </ul>
       ))}
 
-      <ul className="mt-4 divide-y divide-border overflow-hidden rounded-3xl bg-card shadow-soft">
+      <ul className="mt-4 divide-y divide-border overflow-hidden rounded-2xl bg-card shadow-soft">
         {isAdmin && (
           <li>
             <Link to="/admin" className="flex min-h-14 items-center gap-3 px-4 py-2 transition hover:bg-soft">

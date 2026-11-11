@@ -91,7 +91,7 @@
   --gradient-cta: linear-gradient(95deg, #E84B83, #F47B45);
   --gradient-orb: radial-gradient(circle at 25% 25%, #F47B45, #E84B83 50%, #7653C8);
   --gradient-plus: linear-gradient(135deg, #F47B45, #E84B83 55%, #7653C8);
-  --shadow-soft: 0 1px 2px rgb(38 33 43 / 0.04), 0 8px 24px -12px rgb(38 33 43 / 0.12);
+  --shadow-soft: 0 0 0 1px #ECE8ED, 0 1px 2px rgb(38 33 43 / 0.03);
   --shadow-glow: 0 10px 24px -10px rgb(232 75 131 / 0.45);
 
   --chart-1: oklch(0.646 0.222 41.116);
@@ -171,6 +171,11 @@
     font-size: max(16px, 1em); /* prevents iOS zoom on focus */
   }
   img { -webkit-user-drag: none; }
+  html { scroll-behavior: smooth; }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  main { animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  a, button { transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease; }
+  button:active:not(:disabled), a:active { transform: scale(0.97); }
 }
 
 @keyframes live-toast {
@@ -200,3 +205,7 @@
 @keyframes reel-in { 0% { opacity: 0; transform: translateY(16px); } 15%,85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
 @keyframes reel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .motion-anim { animation: none !important; } }
+
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { main { animation: none !important; } }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
