@@ -1,11 +1,8 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Mail, Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Mail } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
-import { GoogleIcon } from "@/components/whisly/fields";
-import { signInWithGoogle } from "@/lib/auth";
-import { supabase } from "@/integrations/supabase/client";
+import { GoogleButton } from "@/components/whisly/GoogleButton";
+import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 import { useI18n } from "@/lib/i18n";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
 
@@ -26,18 +23,9 @@ export const Route = createFileRoute("/auth")({
 
 function Welcome() {
   const { t } = useI18n();
-  const navigate = useNavigate();
-  const [busy, setBusy] = useState(false);
+  useRedirectIfSignedIn();
 
-  // Already signed in (or just back from Google) → go to the feed.
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/feed", replace: true });
-    });
-    const { data } = supabase.auth.onAuthStateChange((e, s) => {
-      if (e === "SIGNED_IN" && s) navigate({ to: "/feed", replace: true });
-    });
-    return () => data.subscription.unsubscribe();
+  return () => data.subscription.unsubscribe();
   }, [navigate]);
 
   async function google() {
@@ -62,14 +50,7 @@ function Welcome() {
       </div>
 
       <div className="mt-10 space-y-4">
-        <button
-          onClick={google}
-          disabled={busy}
-          className="flex h-15 w-full items-center justify-center gap-4 rounded-full bg-card text-lg font-medium text-foreground shadow-soft transition active:scale-[0.98] disabled:opacity-60"
-        >
-          {busy ? <Loader2 className="size-5 animate-spin" /> : <GoogleIcon />}
-          Continue with Google
-        </button>
+        <GoogleButton />
         <Link
           to="/login"
           className="flex h-15 w-full items-center justify-center gap-4 rounded-full bg-primary text-lg font-medium text-primary-foreground shadow-glow transition active:scale-[0.98]"

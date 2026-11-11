@@ -7,6 +7,8 @@ import { Field, GradientButton } from "@/components/whisly/fields";
 import { CountrySelect } from "@/components/whisly/CountrySelect";
 import { signupSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { GoogleButton } from "@/components/whisly/GoogleButton";
+import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 import { useI18n } from "@/lib/i18n";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LEGAL_UPDATED, requireLegalAcceptance } from "@/lib/legal";
@@ -29,6 +31,7 @@ export const Route = createFileRoute("/signup")({
 
 function Signup() {
   const { t, applyCountry } = useI18n();
+  useRedirectIfSignedIn();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "", country: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -47,11 +50,11 @@ function Signup() {
     }
     setErrors({});
     setLoading(true);
-    const { error } = await supabase.auth.signUp({
-      email: parsed.data.email,
+    const { data, error } = await supabase.auth.signUp({
+      email: parsed.data.email.toLowerCase(),
       password: parsed.data.password,
       options: {
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: `${window.location.origin}/auth`,
         data: { full_name: parsed.data.name, country: parsed.data.country, legal_version: LEGAL_UPDATED, legal_accepted_at: new Date().toISOString() },
       },
     });
@@ -60,10 +63,20 @@ function Signup() {
       toast.error(
         /pwned|leaked|weak/i.test(error.message)
           ? "This password is too common. Choose another one."
-          : error.message,
+          : /registered|exists/i.test(error.message)
+            ? "This email already has an account. Log in instead."
+            : /rate|many/i.test(error.message)
+              ? "Too many attempts. Wait a minute and try again."
+              : error.message,
       );
       return;
     }
+    // Existing email: the backend hides it by returning a user with no identities.
+    if (data.user && data.user.identities?.length === 0) {
+      toast.error("This email already has an account. Log in or use Continue with Google.");
+      return;
+    }
+    if (data.session) return; // signed in immediately; redirect hook forwards to the feed
     setSent(true);
   }
 
@@ -112,6 +125,7 @@ function Signup() {
           <div className="mt-5 flex items-center gap-4 px-6 text-sm font-semibold text-muted-foreground">
             <span className="h-px flex-1 bg-border" /> OR <span className="h-px flex-1 bg-border" />
           </div>
+          <div className="mt-4"><GoogleButton label="Sign up with Google" /></div>
           <p className="mt-4 text-center">
             Already have an account?{" "}
             <Link to="/login" className="font-semibold text-primary">
