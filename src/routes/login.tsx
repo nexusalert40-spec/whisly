@@ -6,6 +6,8 @@ import { Logo, LogoMark, WaveFooter } from "@/components/whisly/Logo";
 import { Field, GradientButton } from "@/components/whisly/fields";
 import { loginSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { GoogleButton } from "@/components/whisly/GoogleButton";
+import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -25,6 +27,8 @@ export const Route = createFileRoute("/login")({
 
 function Login() {
   const navigate = useNavigate();
+  useRedirectIfSignedIn();
+  const [unconfirmed, setUnconfirmed] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -38,13 +42,21 @@ function Login() {
     }
     setErrors({});
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword(parsed.data);
+    const { error } = await supabase.auth.signInWithPassword({ email: parsed.data.email.toLowerCase(), password: parsed.data.password });
     setLoading(false);
     if (error) {
-      toast.error(error.message.includes("confirm") ? "Please confirm your email first." : "Wrong email or password.");
+      const notConfirmed = /confirm/i.test(error.message);
+      setUnconfirmed(notConfirmed);
+      toast.error(notConfirmed ? "Please confirm your email first — check your inbox." : /rate|many/i.test(error.message) ? "Too many attempts. Wait a minute and try again." : "Wrong email or password. If you signed up with Google, use Continue with Google.");
       return;
     }
     navigate({ to: "/feed", replace: true });
+  }
+
+  async function resend() {
+    const { error } = await supabase.auth.resend({ type: "signup", email: form.email.trim().toLowerCase(), options: { emailRedirectTo: `${window.location.origin}/auth` } });
+    if (error) toast.error("Couldn't resend the email. Try again in a minute.");
+    else toast.success("Confirmation email sent again.");
   }
 
   async function forgot() {
@@ -100,6 +112,15 @@ function Login() {
         <GradientButton type="submit" loading={loading} className="mt-6">
           Log in
         </GradientButton>
+        {unconfirmed && (
+          <button type="button" onClick={resend} className="mx-auto mt-3 block text-sm font-semibold text-primary">
+            Resend confirmation email
+          </button>
+        )}
+        <div className="my-5 flex items-center gap-4 px-6 text-sm font-semibold text-muted-foreground">
+          <span className="h-px flex-1 bg-border" /> OR <span className="h-px flex-1 bg-border" />
+        </div>
+        <GoogleButton />
         <button type="button" onClick={forgot} className="mx-auto mt-5 block font-semibold text-primary">
           Forgot password?
         </button>
