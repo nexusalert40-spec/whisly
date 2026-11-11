@@ -4,6 +4,8 @@
  */
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { languageForCountry } from "./country-language";
+import { EXTRA } from "./i18n-extra";
+import { detectCountry } from "./geo.functions";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧" },
@@ -19,6 +21,58 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]["code"];
 
 const en = {
+  lpLogin: "Log in",
+  lpJoin: "Join",
+  lpKicker: "Listen. Share. Connect.",
+  lpH1: "Every Voice Has a Story.",
+  lpLead: "Whisly is a social audio network where people record short, true stories in their own voice and listen to others from their country.",
+  lpJoinWhisly: "Join Whisly",
+  lpExplore: "Explore Stories",
+  lpRealPeople: "Real People. Real Stories.",
+  lpWorld: "A World Connected Through Voices.",
+  lpCommunity: "Whisly is for anyone with something to say — a first love, a hard lesson, a moment of freedom. Each feed is shaped by the country on your profile, so the voices you hear feel close to home, in nine languages.",
+  lpF1: "A feed of stories from your own country",
+  lpF2: "Private messages and live notifications",
+  lpF3: "Drafts stay on your device until you choose to publish",
+  lpMatters: "Your Story Matters.",
+  lpRps: "Record, publish, share.",
+  lpS1T: "Record",
+  lpS1B: "Tap the microphone and tell a real moment from your life — up to three minutes. Until you publish, it stays private on your device.",
+  lpS2T: "Publish",
+  lpS2B: "Add a title and a category. Publishing makes your story available to signed-in members in your country. You can delete it any time.",
+  lpS3T: "Listen & connect",
+  lpS3B: "Like, save and gift credits to stories that move you, and message storytellers privately.",
+  lpDeserve: "Some Stories Deserve to Be Heard.",
+  lpAudioH: "Audio at the heart of every post.",
+  lpAudioB: "Every story card shows who is speaking, where they are, a live waveform and simple ways to respond: like, save, share, report, or send a gift of credits to the storyteller.",
+  lpIllu: "Illustration of the card layout — not a real member's story.",
+  lpFeel: "Listen by how you feel.",
+  lpFeelB: "Browse stories by category, or describe your mood and Whisly suggests stories that fit.",
+  lpBelongs: "Your voice belongs here.",
+  lpFree: "Create a free account and share your first story in minutes.",
+  lpFooter: "Every voice has a story. A social audio network for real people.",
+  lpJoinUs: "Join us",
+  lpAbout: "About",
+  lpContact: "Contact",
+  lpPrivacy: "Privacy Policy",
+  lpTerms: "Terms of Service",
+  lpStoryteller: "Storyteller",
+  lpYourCountry: "Your country",
+  lpSampleT: "The song my grandmother hummed",
+  lpSampleB: "A short memory about growing up.",
+  lpAlt1: "Two friends sharing a story over coffee",
+  lpAlt2: "A woman smiling while listening with headphones",
+  rlKicker: "Whisly in 20 seconds",
+  rlTitle: "What is Whisly?",
+  rlK1: "01 · Record",
+  rlL1: "Tell a true story in your own voice — up to 3 minutes.",
+  rlK2: "02 · Listen",
+  rlL2: "Hear real people from your country, in 9 languages.",
+  rlK3: "03 · Connect",
+  rlL3: "Like, message and send credit gifts to storytellers.",
+  rlK4: "Join free",
+  pause: "Pause",
+  play: "Play",
   appGet: "Get the Whisly app",
   appWeb: "Whisly is available in your browser. Store downloads are not available yet.",
   appWaitlist: "Join Waitlist",
@@ -217,8 +271,17 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = localStorage.getItem("whisly-lang") as Lang | null;
     const nav = navigator.language.slice(0, 2) as Lang;
-    const pick = saved ?? (LANGS.some((l) => l.code === nav) ? nav : "en");
-    setLangState(pick);
+    const isLang = (x: string | null): x is Lang => !!x && LANGS.some((l) => l.code === x);
+    if (isLang(saved)) { setLangState(saved); return; }
+    setLangState(isLang(nav) ? nav : "en");
+    // First visit: pick the language of the visitor's country (by IP). Not a manual choice.
+    detectCountry().then(({ country }) => {
+      if (!country || localStorage.getItem("whisly-lang")) return;
+      const l = languageForCountry(country);
+      localStorage.setItem("whisly-lang", l);
+      localStorage.setItem("whisly-lang-country", country);
+      setLangState(l);
+    }).catch(() => {});
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -240,7 +303,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("whisly-lang-manual");
     setLangState(l);
   }, []);
-  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? en[k], [lang]);
+  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? en[k], [lang]);
   return <I18nCtx.Provider value={{ lang, setLang, applyCountry, t }}>{children}</I18nCtx.Provider>;
 }
 

@@ -6,6 +6,7 @@ import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
 import { HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
+import { useI18n } from "@/lib/i18n";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
 
@@ -54,25 +55,26 @@ export const Route = createFileRoute("/")({
 });
 
 const STEPS = [
-  { icon: Mic, title: "Record", body: "Tap the microphone and tell a real moment from your life — up to three minutes. Until you publish, it stays private on your device." },
-  { icon: Send, title: "Publish", body: "Add a title and a category. Publishing makes your story available to signed-in members in your country. You can delete it any time." },
-  { icon: Headphones, title: "Listen & connect", body: "Like, save and gift credits to stories that move you, and message storytellers privately." },
-];
+  { icon: Mic, title: "lpS1T", body: "lpS1B" },
+  { icon: Send, title: "lpS2T", body: "lpS2B" },
+  { icon: Headphones, title: "lpS3T", body: "lpS3B" },
+] as const;
 
-const CATEGORIES = ["Love", "Life", "Friendship", "Family", "Freedom", "Negative behaviors", "Other"];
+const CATEGORIES = ["love", "life", "friendship", "family", "freedom", "negative", "other"] as const;
 
 const btnPrimary = "inline-flex h-12 items-center justify-center rounded-full bg-gradient-cta px-7 font-medium text-primary-foreground shadow-glow transition hover:brightness-105";
 const btnGhost = "inline-flex h-12 items-center justify-center rounded-full border border-border bg-card px-7 font-medium text-foreground transition hover:bg-secondary";
 
 function Landing() {
+  const { t } = useI18n();
   return (
     <div className="min-h-dvh bg-background pt-[env(safe-area-inset-top)]">
       <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Link to="/" aria-label="Whisly home"><Logo size="sm" /></Link>
           <nav className="flex items-center gap-1 text-sm">
-            <Link to="/auth" className="rounded-full px-4 py-2 font-medium text-foreground hover:bg-secondary">Log in</Link>
-            <Link to="/signup" className="rounded-full bg-foreground px-4 py-2 font-medium text-background">Join</Link>
+            <Link to="/auth" className="rounded-full px-4 py-2 font-medium text-foreground hover:bg-secondary">{t("lpLogin")}</Link>
+            <Link to="/signup" className="rounded-full bg-foreground px-4 py-2 font-medium text-background">{t("lpJoin")}</Link>
           </nav>
         </div>
       </header>
@@ -83,14 +85,14 @@ function Landing() {
           <HeroSlides />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-5 pb-10 text-background">
-            <p className="text-sm font-medium tracking-[0.2em] uppercase opacity-80">Listen. Share. Connect.</p>
-            <h1 className="mt-3 max-w-2xl text-4xl font-light leading-[1.1] sm:text-6xl">Every Voice Has a Story.</h1>
+            <p className="text-sm font-medium tracking-[0.2em] uppercase opacity-80">{t("lpKicker")}</p>
+            <h1 className="mt-3 max-w-2xl text-4xl font-light leading-[1.1] sm:text-6xl">{t("lpH1")}</h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg">
-              Whisly is a social audio network where people record short, true stories in their own voice and listen to others from their country.
+              {t("lpLead")}
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link to="/signup" className={btnPrimary}>Join Whisly</Link>
-              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-background/40 bg-background/10 px-7 font-medium backdrop-blur transition hover:bg-background/20">Explore Stories</Link>
+              <Link to="/signup" className={btnPrimary}>{t("lpJoinWhisly")}</Link>
+              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-background/40 bg-background/10 px-7 font-medium backdrop-blur transition hover:bg-background/20">{t("lpExplore")}</Link>
             </div>
           </div>
         </section>
@@ -100,19 +102,19 @@ function Landing() {
         {/* Community */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-3">
-            <img src={cafeImg} alt="Two friends sharing a story over coffee" loading="lazy" width={896} height={1120} className="aspect-[4/5] w-full rounded-2xl object-cover" />
-            <img src={listeningImg} alt="A woman smiling while listening with headphones" loading="lazy" width={896} height={1120} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={cafeImg} alt={t("lpAlt1")} loading="lazy" width={896} height={1120} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={listeningImg} alt={t("lpAlt2")} loading="lazy" width={896} height={1120} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover" />
           </div>
           <div>
-            <p className="text-sm font-medium text-primary">Real People. Real Stories.</p>
-            <h2 className="mt-2 text-3xl font-light leading-tight sm:text-4xl">A World Connected Through Voices.</h2>
+            <p className="text-sm font-medium text-primary">{t("lpRealPeople")}</p>
+            <h2 className="mt-2 text-3xl font-light leading-tight sm:text-4xl">{t("lpWorld")}</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Whisly is for anyone with something to say — a first love, a hard lesson, a moment of freedom. Each feed is shaped by the country on your profile, so the voices you hear feel close to home, in nine languages.
+              {t("lpCommunity")}
             </p>
             <ul className="mt-6 space-y-3 text-sm">
-              <li className="flex gap-3"><Globe className="size-5 shrink-0 text-primary" /> A feed of stories from your own country</li>
-              <li className="flex gap-3"><MessageCircle className="size-5 shrink-0 text-primary" /> Private messages and live notifications</li>
-              <li className="flex gap-3"><Lock className="size-5 shrink-0 text-primary" /> Drafts stay on your device until you choose to publish</li>
+              <li className="flex gap-3"><Globe className="size-5 shrink-0 text-primary" /> {t("lpF1")}</li>
+              <li className="flex gap-3"><MessageCircle className="size-5 shrink-0 text-primary" /> {t("lpF2")}</li>
+              <li className="flex gap-3"><Lock className="size-5 shrink-0 text-primary" /> {t("lpF3")}</li>
             </ul>
           </div>
         </section>
@@ -120,8 +122,8 @@ function Landing() {
         {/* How it works */}
         <section className="border-y border-border bg-card">
           <div className="mx-auto max-w-6xl px-5 py-20">
-            <p className="text-sm font-medium text-primary">Your Story Matters.</p>
-            <h2 className="mt-2 text-3xl font-light sm:text-4xl">Record, publish, share.</h2>
+            <p className="text-sm font-medium text-primary">{t("lpMatters")}</p>
+            <h2 className="mt-2 text-3xl font-light sm:text-4xl">{t("lpRps")}</h2>
             <ol className="mt-10 grid gap-8 md:grid-cols-3">
               {STEPS.map(({ icon: Icon, title, body }, i) => (
                 <li key={title} className="border-t border-border pt-6">
@@ -129,8 +131,8 @@ function Landing() {
                     <span className="text-sm text-muted-foreground">0{i + 1}</span>
                     <Icon className="size-5 text-primary" />
                   </div>
-                  <h3 className="mt-3 text-lg font-medium">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
+                  <h3 className="mt-3 text-lg font-medium">{t(title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
                 </li>
               ))}
             </ol>
@@ -140,12 +142,12 @@ function Landing() {
         {/* Audio card preview */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div>
-            <p className="text-sm font-medium text-primary">Some Stories Deserve to Be Heard.</p>
-            <h2 className="mt-2 text-3xl font-light sm:text-4xl">Audio at the heart of every post.</h2>
+            <p className="text-sm font-medium text-primary">{t("lpDeserve")}</p>
+            <h2 className="mt-2 text-3xl font-light sm:text-4xl">{t("lpAudioH")}</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Every story card shows who is speaking, where they are, a live waveform and simple ways to respond: like, save, share, report, or send a gift of credits to the storyteller.
+              {t("lpAudioB")}
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">Illustration of the card layout — not a real member's story.</p>
+            <p className="mt-3 text-xs text-muted-foreground">{t("lpIllu")}</p>
           </div>
           <CardPreview />
         </section>
@@ -153,11 +155,11 @@ function Landing() {
         {/* Categories */}
         <section className="border-y border-border bg-card">
           <div className="mx-auto max-w-6xl px-5 py-16 text-center">
-            <h2 className="text-3xl font-light sm:text-4xl">Listen by how you feel.</h2>
-            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">Browse stories by category, or describe your mood and Whisly suggests stories that fit.</p>
+            <h2 className="text-3xl font-light sm:text-4xl">{t("lpFeel")}</h2>
+            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">{t("lpFeelB")}</p>
             <ul className="mt-8 flex flex-wrap justify-center gap-2">
               {CATEGORIES.map((c) => (
-                <li key={c} className="rounded-full border border-border px-4 py-2 text-sm">{c}</li>
+                <li key={c} className="rounded-full border border-border px-4 py-2 text-sm">{t(c)}</li>
               ))}
             </ul>
           </div>
@@ -168,11 +170,11 @@ function Landing() {
         {/* Final CTA */}
         <section className="mx-auto max-w-6xl px-5 py-20">
           <div className="rounded-3xl bg-gradient-brand px-6 py-14 text-center text-primary-foreground">
-            <h2 className="text-3xl font-light sm:text-4xl">Your voice belongs here.</h2>
-            <p className="mx-auto mt-3 max-w-md opacity-90">Create a free account and share your first story in minutes.</p>
+            <h2 className="text-3xl font-light sm:text-4xl">{t("lpBelongs")}</h2>
+            <p className="mx-auto mt-3 max-w-md opacity-90">{t("lpFree")}</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-card px-7 font-medium text-foreground">Join Whisly</Link>
-              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 font-medium">Log in</Link>
+              <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-card px-7 font-medium text-foreground">{t("lpJoinWhisly")}</Link>
+              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 font-medium">{t("lpLogin")}</Link>
             </div>
           </div>
           <div className="mx-auto mt-12 max-w-md"><DownloadApp /></div>
@@ -183,17 +185,17 @@ function Landing() {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <Logo size="sm" />
-            <p className="mt-2 max-w-xs text-sm text-muted-foreground">Every voice has a story. A social audio network for real people.</p>
-            <p className="mt-4 text-sm font-medium">Join us</p>
+            <p className="mt-2 max-w-xs text-sm text-muted-foreground">{t("lpFooter")}</p>
+            <p className="mt-4 text-sm font-medium">{t("lpJoinUs")}</p>
             <SocialLinks className="mt-2" />
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
-            <a href="#about" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-muted-foreground hover:text-foreground">About</a>
-            <a href="mailto:nexusalert40@gmail.com" className="text-muted-foreground hover:text-foreground">Contact</a>
-            <Link to="/legal" hash="privacy" className="text-muted-foreground hover:text-foreground">Privacy Policy</Link>
-            <Link to="/legal" className="text-muted-foreground hover:text-foreground">Terms of Service</Link>
-            <Link to="/auth" className="text-muted-foreground hover:text-foreground">Log in</Link>
-            <Link to="/signup" className="text-muted-foreground hover:text-foreground">Join</Link>
+            <a href="#about" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-muted-foreground hover:text-foreground">{t("lpAbout")}</a>
+            <a href="mailto:nexusalert40@gmail.com" className="text-muted-foreground hover:text-foreground">{t("lpContact")}</a>
+            <Link to="/legal" hash="privacy" className="text-muted-foreground hover:text-foreground">{t("lpPrivacy")}</Link>
+            <Link to="/legal" className="text-muted-foreground hover:text-foreground">{t("lpTerms")}</Link>
+            <Link to="/auth" className="text-muted-foreground hover:text-foreground">{t("lpLogin")}</Link>
+            <Link to="/signup" className="text-muted-foreground hover:text-foreground">{t("lpJoin")}</Link>
           </nav>
         </div>
         <p className="mx-auto mt-8 max-w-6xl px-5 text-xs text-muted-foreground">© {new Date().getFullYear()} Whisly</p>
@@ -203,19 +205,20 @@ function Landing() {
 }
 
 function CardPreview() {
+  const { t } = useI18n();
   const bars = [6, 12, 18, 10, 22, 28, 16, 24, 30, 20, 14, 26, 18, 10, 22, 16, 8, 14, 20, 12, 6, 10];
   return (
     <div aria-hidden="true" className="mx-auto w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-soft">
       <div className="flex items-center gap-3">
         <img src={listeningImg} alt="" loading="lazy" width={896} height={1120} className="size-10 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium">Storyteller</p>
-          <p className="text-xs text-muted-foreground">Your country · Family</p>
+          <p className="text-sm font-medium">{t("lpStoryteller")}</p>
+          <p className="text-xs text-muted-foreground">{t("lpYourCountry")} · {t("family")}</p>
         </div>
         <MoreHorizontal className="size-5 text-muted-foreground" />
       </div>
-      <p className="mt-4 font-medium">The song my grandmother hummed</p>
-      <p className="mt-1 text-sm text-muted-foreground">A short memory about growing up.</p>
+      <p className="mt-4 font-medium">{t("lpSampleT")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t("lpSampleB")}</p>
       <div className="mt-4 flex items-center gap-3 rounded-xl bg-secondary p-3">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-cta text-primary-foreground"><Pause className="size-4" fill="currentColor" /></span>
         <div className="flex h-8 flex-1 items-center gap-[3px]">
