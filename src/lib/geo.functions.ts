@@ -7,7 +7,7 @@ export const detectCountry = createServerFn({ method: "GET" }).handler(async () 
   const h = req.headers;
   const direct = (h.get("cf-ipcountry") || h.get("x-vercel-ip-country") || "").toUpperCase();
   if (/^[A-Z]{2}$/.test(direct) && direct !== "XX" && direct !== "T1") return { country: direct };
-  const ip = (h.get("cf-connecting-ip") || h.get("x-forwarded-for") || "").split(",")[0].trim();
+  const ip = (h.get("cf-connecting-ip") || h.get("x-forwarded-for") || "").split(",")[0]?.trim();
   if (!ip) return { country: null };
   try {
     const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country_code`);
