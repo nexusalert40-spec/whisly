@@ -46,17 +46,17 @@ function Profile() {
       qc.invalidateQueries({ queryKey: ["my-stories"] });
       qc.invalidateQueries({ queryKey: ["feed"] });
     },
-    onError: () => toast.error("Couldn't delete story"),
+    onError: () => toast.error(t("errDeleteStory")),
   });
   const like = useMutation({
-    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleLike(story, profile.id) : Promise.reject(new Error("Sign in required")),
+    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleLike(story, profile.id) : Promise.reject(new Error(t("signInRequired"))),
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["my-stories"] }); void qc.invalidateQueries({ queryKey: ["feed"] }); },
-    onError: () => toast.error("Couldn't update like"),
+    onError: () => toast.error(t("errLike")),
   });
   const save = useMutation({
-    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleSave(story, profile.id) : Promise.reject(new Error("Sign in required")),
+    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleSave(story, profile.id) : Promise.reject(new Error(t("signInRequired"))),
     onSuccess: () => { void qc.invalidateQueries({ queryKey: ["my-stories"] }); void qc.invalidateQueries({ queryKey: ["feed"] }); },
-    onError: () => toast.error("Couldn't update saved story"),
+    onError: () => toast.error(t("errSave")),
   });
 
   async function signOut() {
@@ -80,7 +80,7 @@ function Profile() {
     <main className="mx-auto min-h-screen max-w-4xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10">
       <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Link to="/feed" aria-label="Back" className="hidden rounded-full p-2 transition hover:bg-secondary lg:block">
+          <Link to="/feed" aria-label={t("back")} className="hidden rounded-full p-2 transition hover:bg-secondary lg:block">
             <ArrowLeft className="size-5 rtl:rotate-180" />
           </Link>
           <Logo />

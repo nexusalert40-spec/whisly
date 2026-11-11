@@ -74,7 +74,7 @@ function AccountMenu() {
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10">
       <header className="flex items-center gap-2">
-        <Link to="/profile" aria-label="Back" className="rounded-full p-2 transition hover:bg-secondary">
+        <Link to="/profile" aria-label={t("back")} className="rounded-full p-2 transition hover:bg-secondary">
           <ArrowLeft className="size-5 rtl:rotate-180" />
         </Link>
         <Logo />

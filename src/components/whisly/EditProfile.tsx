@@ -66,7 +66,7 @@ export function EditProfile({ profile }: { profile: P }) {
     const f = nameSchema.safeParse(first);
     const l = nameSchema.safeParse(last);
     if (!f.success || !l.success || !f.data) {
-      toast.error(!f.data ? "Enter your first name" : "Max 50 characters");
+      toast.error(!f.data ? t("errFirstName") : "Max 50 characters");
       return;
     }
     setBusy(true);
@@ -75,7 +75,7 @@ export function EditProfile({ profile }: { profile: P }) {
       toast.success(t("profileSaved"));
       setOpen(false);
     } catch {
-      toast.error("Couldn't save profile");
+      toast.error(t("errProfile"));
     } finally {
       setBusy(false);
     }

@@ -72,7 +72,7 @@ function Feed() {
     onMutate: (s) => patch(s.id, (x) => ({ ...x, liked: !x.liked, likes_count: x.likes_count + (x.liked ? -1 : 1) })),
     onError: (_e, s) => {
       patch(s.id, () => s);
-      toast.error("Couldn't update like");
+      toast.error(t("errLike"));
     },
   });
   const save = useMutation({
@@ -80,13 +80,13 @@ function Feed() {
     onMutate: (s) => patch(s.id, (x) => ({ ...x, saved: !x.saved })),
     onError: (_e, s) => {
       patch(s.id, () => s);
-      toast.error("Couldn't save story");
+      toast.error(t("errSave"));
     },
   });
   const del = useMutation({
     mutationFn: deleteStory,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["feed"] }),
-    onError: () => toast.error("Couldn't delete story"),
+    onError: () => toast.error(t("errDeleteStory")),
   });
 
   const iconBtn = "rounded-full p-1.5 transition hover:bg-secondary hover:text-primary";

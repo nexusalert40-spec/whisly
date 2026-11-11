@@ -17,7 +17,7 @@ export function PayPalCheckout({ createOrder, onDone }: { createOrder: () => Pro
 
   if (isLoading) return <div className="flex justify-center py-4"><Loader2 className="size-6 animate-spin text-primary" /></div>;
   if (!data?.clientId)
-    return <p className="rounded-2xl bg-secondary p-4 text-center text-sm text-muted-foreground">PayPal isn't connected yet — the PayPal keys still need to be added.</p>;
+    return <p className="rounded-2xl bg-secondary p-4 text-center text-sm text-muted-foreground">{t("payPalNotConnected")}</p>;
 
   return (
     <PayPalScriptProvider options={{ clientId: data.clientId, currency: "USD", intent: "capture" }}>
@@ -27,14 +27,14 @@ export function PayPalCheckout({ createOrder, onDone }: { createOrder: () => Pro
         onApprove={async (d) => {
           try {
             await capture({ data: { orderId: d.orderID } });
-            toast.success("Payment complete!");
+            toast.success(t("payDone"));
             await qc.invalidateQueries({ queryKey: ["profile"] });
             onDone?.();
           } catch (e) {
             toast.error(e instanceof Error ? e.message : "Payment failed");
           }
         }}
-        onError={() => toast.error("PayPal checkout failed")}
+        onError={() => toast.error(t("payPalFail"))}
       />
     </PayPalScriptProvider>
   );

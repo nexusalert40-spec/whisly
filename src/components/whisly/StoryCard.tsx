@@ -82,7 +82,7 @@ export function StoryCard({
       toast.success(t("reported"));
       setReporting(false);
     } catch {
-      toast.error("Couldn't send report");
+      toast.error(t("errReport"));
     } finally {
       setBusy(false);
     }
@@ -110,7 +110,7 @@ export function StoryCard({
           </p>
         </div>
         {isOwner && onDelete && (
-          <button onClick={onDelete} aria-label="Delete story" className="rounded-full p-2 text-muted-foreground transition hover:bg-secondary hover:text-destructive">
+          <button onClick={onDelete} aria-label={t("deleteStory")} className="rounded-full p-2 text-muted-foreground transition hover:bg-secondary hover:text-destructive">
             <Trash2 className="size-5" />
           </button>
         )}

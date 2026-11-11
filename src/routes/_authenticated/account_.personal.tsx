@@ -66,7 +66,7 @@ function Personal() {
 
   async function save() {
     const r = schema.safeParse(f);
-    if (!r.success) { toast.error(r.error.issues[0]?.message ?? "Check the form"); return; }
+    if (!r.success) { toast.error(r.error.issues[0]?.message ?? t("errForm")); return; }
     const v = r.data;
     setBusy(true);
     try {
@@ -102,7 +102,7 @@ function Personal() {
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-4 pb-16 pt-5 sm:px-6">
       <header className="flex items-center gap-2">
-        <Link to="/account" aria-label="Back" className="rounded-full p-2 transition hover:bg-secondary"><ArrowLeft className="size-5 rtl:rotate-180" /></Link>
+        <Link to="/account" aria-label={t("back")} className="rounded-full p-2 transition hover:bg-secondary"><ArrowLeft className="size-5 rtl:rotate-180" /></Link>
         <Logo />
       </header>
       <h1 className="mt-6 text-2xl font-bold">{t("acPersonal")}</h1>

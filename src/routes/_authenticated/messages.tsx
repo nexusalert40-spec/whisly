@@ -45,7 +45,7 @@ function Inbox({ me }: { me: string }) {
   return (
     <>
       <header className="flex items-center gap-3">
-        <Link to="/feed" aria-label="Back" className="text-primary"><ArrowLeft className="size-7" /></Link>
+        <Link to="/feed" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
         <h1 className="text-2xl font-bold">{t("inbox")}</h1>
       </header>
       <section className="mt-5 space-y-2">
@@ -99,7 +99,7 @@ function Thread({ me, peer }: { me: string; peer: string }) {
   return (
     <div className="flex h-[calc(100vh-8rem)] flex-col">
       <header className="flex items-center gap-3 border-b pb-3">
-        <button onClick={() => nav({ to: "/messages", search: {} })} aria-label="Back" className="text-primary"><ArrowLeft className="size-7" /></button>
+        <button onClick={() => nav({ to: "/messages", search: {} })} aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></button>
         <span className="flex size-10 items-center justify-center rounded-full bg-accent"><UserRound className="size-5" /></span>
         <h1 className="min-w-0 break-words text-lg font-bold">{name}</h1>
       </header>
