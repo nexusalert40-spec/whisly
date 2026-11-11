@@ -27,3 +27,4 @@
 - Load DOM-mutating AdSense after hydration and retain its account verification meta in the head to avoid auto-ad hydration failures.
 - Email registration and first-time country onboarding require explicit legal acknowledgement and store its version/time in auth metadata; this is an acknowledgement, not an authorization role.
 - Public audio previews may use only separately approved public samples, never protected member audio; store waitlist requests use an explicitly disclosed email link until store listings are available.
+- First-visit language comes from the visitor's IP country (detectCountry) until the user picks one manually; later-added translations live in `src/lib/i18n-extra.ts` and are merged as a fallback before English.
