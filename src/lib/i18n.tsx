@@ -4,6 +4,8 @@
  */
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { languageForCountry } from "./country-language";
+import { EXTRA } from "./i18n-extra";
+import { detectCountry } from "./geo.functions";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧" },
@@ -217,8 +219,17 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = localStorage.getItem("whisly-lang") as Lang | null;
     const nav = navigator.language.slice(0, 2) as Lang;
-    const pick = saved ?? (LANGS.some((l) => l.code === nav) ? nav : "en");
-    setLangState(pick);
+    const isLang = (x: string | null): x is Lang => !!x && LANGS.some((l) => l.code === x);
+    if (isLang(saved)) { setLangState(saved); return; }
+    setLangState(isLang(nav) ? nav : "en");
+    // First visit: pick the language of the visitor's country (by IP). Not a manual choice.
+    detectCountry().then(({ country }) => {
+      if (!country || localStorage.getItem("whisly-lang")) return;
+      const l = languageForCountry(country);
+      localStorage.setItem("whisly-lang", l);
+      localStorage.setItem("whisly-lang-country", country);
+      setLangState(l);
+    }).catch(() => {});
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -240,7 +251,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("whisly-lang-manual");
     setLangState(l);
   }, []);
-  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? en[k], [lang]);
+  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? en[k], [lang]);
   return <I18nCtx.Provider value={{ lang, setLang, applyCountry, t }}>{children}</I18nCtx.Provider>;
 }
 
