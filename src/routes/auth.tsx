@@ -25,21 +25,6 @@ function Welcome() {
   const { t } = useI18n();
   useRedirectIfSignedIn();
 
-  return () => data.subscription.unsubscribe();
-  }, [navigate]);
-
-  async function google() {
-    setBusy(true);
-    const res = await signInWithGoogle();
-    if (res.error) {
-      toast.error("Google sign-in failed. Please try again.");
-      setBusy(false);
-      return;
-    }
-    if (res.redirected) return;
-    navigate({ to: "/feed", replace: true });
-  }
-
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(3rem+env(safe-area-inset-top))]">
