@@ -84,7 +84,7 @@ function RecordPage() {
   async function start() {
     if (!mounted.current || starting.current || rec.current?.state === "recording") return;
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      { toast.error(t("rcUnsupported")); return; }
+      { toast.error(tr("rcUnsupported")); return; }
     }
     starting.current = true;
     let acquired: MediaStream | undefined;
@@ -114,12 +114,12 @@ function RecordPage() {
         setSeconds(elapsed);
         if (elapsed >= MAX_RECORDING_SECONDS && r.state === "recording") {
           r.stop();
-          toast(t("recordLimitReached"));
+          toast(tr("recordLimitReached"));
         }
       }, 250);
     } catch {
       acquired?.getTracks().forEach((track) => track.stop());
-      toast.error(t("rcMicDenied"));
+      toast.error(tr("rcMicDenied"));
     } finally {
       starting.current = false;
     }
@@ -142,14 +142,14 @@ function RecordPage() {
     const a = audio.current;
     if (!a) return;
     if (playing) a.pause();
-    else a.play().then(() => setPlaying(true)).catch(() => toast.error(t("rcCantPlay")));
+    else a.play().then(() => setPlaying(true)).catch(() => toast.error(tr("rcCantPlay")));
   }
 
   async function publish() {
-    if (!profile || !blob) { toast.error(t("rcFirst")); return; }
+    if (!profile || !blob) { toast.error(tr("rcFirst")); return; }
     const t = title.trim();
-    if (t.length < 2 || t.length > 120) { toast.error(t("rcTitleLen")); return; }
-    if (seconds < 2) { toast.error(t("rcShort")); return; }
+    if (t.length < 2 || t.length > 120) { toast.error(tr("rcTitleLen")); return; }
+    if (seconds < 2) { toast.error(tr("rcShort")); return; }
     if (!window.confirm(tr("publishConfirm"))) return;
     setPublishing(true);
     try {
@@ -168,7 +168,7 @@ function RecordPage() {
         await supabase.storage.from("audio").remove([path]);
         throw error;
       }
-      toast.success(t("rcLive"));
+      toast.success(tr("rcLive"));
       qc.invalidateQueries({ queryKey: ["feed"] });
       navigate({ to: "/feed" });
     } catch (e) {
@@ -185,7 +185,7 @@ function RecordPage() {
     <main className="mx-auto min-h-screen max-w-md px-5 pb-10 pt-5">
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link to="/feed" aria-label={t("back")} className="text-primary">
+          <Link to="/feed" aria-label={tr("back")} className="text-primary">
             <ArrowLeft className="size-7" />
           </Link>
           <Logo />
@@ -193,8 +193,8 @@ function RecordPage() {
         <CircleHelp className="size-7 text-foreground" />
       </header>
 
-      <h1 className="mt-6 text-center text-4xl font-bold">{t("rcCreate")}</h1>
-      <p className="mt-1 text-center text-lg text-muted-foreground">{t("rcShare")}</p>
+      <h1 className="mt-6 text-center text-4xl font-bold">{tr("rcCreate")}</h1>
+      <p className="mt-1 text-center text-lg text-muted-foreground">{tr("rcShare")}</p>
 
       <label className="mt-6 flex items-center gap-3 rounded-3xl bg-card px-4 py-4 shadow-soft">
         <FileText className="size-6 text-secondary-foreground" />
@@ -202,7 +202,7 @@ function RecordPage() {
           value={title}
           maxLength={120}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder={t("rcTitlePh")}
+          placeholder={tr("rcTitlePh")}
           className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
         />
       </label>
@@ -235,11 +235,11 @@ function RecordPage() {
         <Bars values={[...LEFT].reverse()} active={recording} className="bg-brand-blue/60" />
       </div>
       <p className="mt-3 text-center font-medium text-muted-foreground">
-        {phase === "idle" ? t("rcTap") : recording ? "Recording…" : "Recording ready"}
+        {phase === "idle" ? tr("rcTap") : recording ? "Recording…" : "Recording ready"}
       </p>
 
       <div className="mt-5 flex items-center justify-center gap-3 text-xl font-semibold">
-        <Clock className="size-6" /> <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label={t("rcDuration")}>{fmt(shown).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
+        <Clock className="size-6" /> <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label={tr("rcDuration")}>{fmt(shown).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
       </div>
       <div className="relative mx-2 mt-4 h-2 rounded-full bg-accent">
         <div className="h-2 rounded-full bg-gradient-cta" style={{ width: `${pct}%` }} />
@@ -268,14 +268,14 @@ function RecordPage() {
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <Button onClick={reset} disabled={phase !== "recorded" || publishing} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
-          <Trash2 className="size-6" /> <span>{t("delete")}</span>
+          <Trash2 className="size-6" /> <span>{tr("delete")}</span>
         </Button>
         <Button
           onClick={() => { reset(); setTimeout(start, 50); }}
           disabled={phase !== "recorded" || publishing}
           className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50"
         >
-          <RotateCw className="size-6" /> <span>{t("rcRerecord")}</span>
+          <RotateCw className="size-6" /> <span>{tr("rcRerecord")}</span>
         </Button>
       </div>
       <Button
@@ -283,9 +283,9 @@ function RecordPage() {
         disabled={phase !== "recorded" || publishing}
         className="mt-4 flex h-15 w-full items-center justify-center gap-3 rounded-full bg-gradient-brand text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50"
       >
-        <span aria-hidden="true">{publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />}</span> <span>{t("rcPublish")}</span>
+        <span aria-hidden="true">{publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />}</span> <span>{tr("rcPublish")}</span>
       </Button>
-      <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{t("publishNotice")}</p>
+      <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{tr("publishNotice")}</p>
     </main>
   );
 }
