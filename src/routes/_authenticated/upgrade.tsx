@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -24,13 +25,14 @@ export const Route = createFileRoute("/_authenticated/upgrade")({
 });
 
 function Upgrade() {
+  const { t } = useI18n();
   const [plan, setPlan] = useState<PlanId>("month_6");
   const create = useServerFn(createUpgradeOrder);
 
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-10 pt-5">
       <header className="flex items-center gap-4">
-        <Link to="/profile" aria-label="Back" className="text-primary">
+        <Link to="/profile" aria-label={t("back")} className="text-primary">
           <ArrowLeft className="size-7" />
         </Link>
         <Logo />
@@ -39,8 +41,8 @@ function Upgrade() {
         <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gradient-orb text-primary-foreground shadow-glow">
           <Crown className="size-8" />
         </span>
-        <h1 className="mt-4 text-3xl font-bold">Go Premium</h1>
-        <p className="mt-1 text-muted-foreground">Extend your registration and upgrade your account.</p>
+        <h1 className="mt-4 text-3xl font-bold">{t("upGo")}</h1>
+        <p className="mt-1 text-muted-foreground">{t("upLead")}</p>
       </div>
       <div className="mt-6 space-y-3">
         {(Object.keys(PLANS) as PlanId[]).map((id) => (
@@ -65,9 +67,9 @@ function Upgrade() {
           </button>
         ))}
       </div>
-      <div className="mt-6 flex items-center justify-center gap-3" aria-label="Payment methods">
+      <div className="mt-6 flex items-center justify-center gap-3" aria-label={t("payMethods")}>
         <span className="rounded-full bg-card px-4 py-2 shadow-soft"><PayPalMark /></span>
-        <span className="rounded-full bg-card px-4 py-2 opacity-60 shadow-soft" title="Google Pay is currently unavailable"><GooglePayMark /></span>
+        <span className="rounded-full bg-card px-4 py-2 opacity-60 shadow-soft" title={t("gpUnavailShort")}><GooglePayMark /></span>
       </div>
       <div className="mt-4">
         <PayPalCheckout key={plan} createOrder={() => create({ data: { planId: plan } })} />

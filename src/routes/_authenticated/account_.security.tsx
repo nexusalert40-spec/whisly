@@ -75,7 +75,7 @@ function Security() {
   });
 
   const changeEmail = () => run("email", async () => {
-    const r = z.string().trim().email("Enter a valid email").safeParse(email);
+    const r = z.string().trim().email(t("errEmail")).safeParse(email);
     if (!r.success) throw new Error(r.error.issues[0]?.message ?? "Invalid");
     const { error } = await supabase.auth.updateUser({ email: r.data }, { emailRedirectTo: `${window.location.origin}/auth` });
     if (error) throw error;
@@ -128,7 +128,7 @@ function Security() {
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-4 pb-16 pt-5 sm:px-6">
       <header className="flex items-center gap-2">
-        <Link to="/account" aria-label="Back" className="rounded-full p-2 transition hover:bg-secondary"><ArrowLeft className="size-5 rtl:rotate-180" /></Link>
+        <Link to="/account" aria-label={t("back")} className="rounded-full p-2 transition hover:bg-secondary"><ArrowLeft className="size-5 rtl:rotate-180" /></Link>
         <Logo />
       </header>
       <h1 className="mt-6 text-2xl font-bold">{t("acPrivacy")}</h1>

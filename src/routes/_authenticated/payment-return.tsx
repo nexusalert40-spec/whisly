@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/payment-return")({
 });
 
 function PaymentReturn() {
+  const { t } = useI18n();
   const { token } = Route.useSearch(); // PayPal passes the order id as ?token=
   const capture = useServerFn(capturePayment);
   const qc = useQueryClient();
@@ -47,15 +49,15 @@ function PaymentReturn() {
       {state === "working" && (
         <>
           <Loader2 className="size-12 animate-spin text-primary" />
-          <p className="mt-4 text-lg">Confirming your payment…</p>
+          <p className="mt-4 text-lg">{t("prConfirming")}</p>
         </>
       )}
       {state === "done" && (
         <>
           <CheckCircle2 className="size-16 text-primary" />
-          <h1 className="mt-4 text-2xl font-bold">Thank you!</h1>
+          <h1 className="mt-4 text-2xl font-bold">{t("prThanks")}</h1>
           <p className="mt-1 text-muted-foreground">
-            {kind === "upgrade" ? "Your membership has been extended." : kind === "credits" ? "Credits were added to your balance." : "Your support was sent to the creator."}
+            {kind === "upgrade" ? t("prMember") : kind === "credits" ? t("prCredits") : t("prSupport")}
           </p>
           <Link to={kind === "upgrade" ? "/profile" : "/feed"} className="mt-6 rounded-full bg-gradient-cta px-8 py-3 font-semibold text-primary-foreground">
             Continue
@@ -65,8 +67,8 @@ function PaymentReturn() {
       {state === "error" && (
         <>
           <XCircle className="size-16 text-destructive" />
-          <h1 className="mt-4 text-2xl font-bold">Payment not completed</h1>
-          <p className="mt-1 text-muted-foreground">We could not confirm the payment. Check your payment provider’s receipt before trying again; contact us with the transaction reference if you were charged.</p>
+          <h1 className="mt-4 text-2xl font-bold">{t("prNotDone")}</h1>
+          <p className="mt-1 text-muted-foreground">{t("prNotConfirmed")}</p>
           <Link to="/feed" className="mt-6 rounded-full bg-secondary px-8 py-3 font-semibold text-secondary-foreground">
             Back to feed
           </Link>

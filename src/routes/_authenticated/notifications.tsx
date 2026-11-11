@@ -46,7 +46,7 @@ function Notifications() {
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-4 pb-28 pt-5">
       <header className="flex flex-wrap items-center gap-3">
-        <Link to="/feed" aria-label="Back" className="text-primary"><ArrowLeft className="size-7" /></Link>
+        <Link to="/feed" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
         <h1 className="flex-1 text-2xl font-bold">{t("notifications")}</h1>
         <Button variant="ghost" disabled={readAll.isPending || !data?.some((n) => !n.read)} onClick={() => readAll.mutate()} className="text-sm font-medium text-primary">{t("markAllRead")}</Button>
       </header>

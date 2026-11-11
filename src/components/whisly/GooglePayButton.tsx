@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -12,11 +13,12 @@ const GOOGLE_PAY = {
 };
 
 export function GooglePayButton({ amount, label }: { amount: string; label: string }) {
+  const { t } = useI18n();
   const [busy, setBusy] = useState(false);
 
   async function pay() {
     if (typeof window === "undefined" || !("PaymentRequest" in window)) {
-      toast.error("Google Pay isn't supported in this browser. Try Chrome.");
+      toast.error(t("gpBrowser"));
       return;
     }
     const method: PaymentMethodData = {
@@ -42,7 +44,7 @@ export function GooglePayButton({ amount, label }: { amount: string; label: stri
     setBusy(true);
     try {
       if (!(await req.canMakePayment())) {
-        toast.error("Google Pay isn't available on this device.");
+        toast.error(t("gpDevice"));
         return;
       }
       const res = await req.show();
@@ -50,7 +52,7 @@ export function GooglePayButton({ amount, label }: { amount: string; label: stri
       await res.complete("fail");
       toast("Google Pay sheet works — card charging needs a payment processor before credits can be added. No charge was made.");
     } catch (e) {
-      if (!(e instanceof DOMException && e.name === "AbortError")) toast.error("Google Pay couldn't start");
+      if (!(e instanceof DOMException && e.name === "AbortError")) toast.error(t("gpStart"));
     } finally {
       setBusy(false);
     }

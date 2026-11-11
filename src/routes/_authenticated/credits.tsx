@@ -48,7 +48,7 @@ function Credits() {
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-12 pt-5">
       <header className="flex items-center gap-4">
-        <Link to="/profile" aria-label="Back" className="text-primary"><ArrowLeft className="size-7" /></Link>
+        <Link to="/profile" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
         <Logo />
       </header>
       <h1 className="mt-6 text-3xl font-bold">{t("buyCreditsTitle")}</h1>
@@ -99,11 +99,11 @@ function CryptoFlow({ pack }: { pack: PackId }) {
     mutationFn: async () => {
       if (!isValidTxHash(network, hash)) throw new Error("That doesn't look like a valid transaction hash");
       const { error } = await supabase.from("crypto_payments").insert({ user_id: profile!.id, network, pack_id: pack, tx_hash: hash.trim() });
-      if (error) throw new Error(error.code === "23505" ? "This transaction was already submitted" : "Couldn't submit");
+      if (error) throw new Error(error.code === "23505" ? t("crDup") : "Couldn't submit");
     },
     onSuccess: () => {
       setHash("");
-      toast.success("Submitted — credits are released after we verify the payment.");
+      toast.success(t("crSubmitted"));
       void qc.invalidateQueries({ queryKey: ["crypto-payments"] });
     },
     onError: (e) => toast.error(e.message),
@@ -122,7 +122,7 @@ function CryptoFlow({ pack }: { pack: PackId }) {
             <span
               role="button"
               tabIndex={0}
-              aria-label="Copy address"
+              aria-label={t("crCopy")}
               onClick={(e) => {
                 e.stopPropagation();
                 void navigator.clipboard.writeText(CRYPTO_WALLETS[n].address).then(() => toast.success(t("copied")));
