@@ -112,9 +112,9 @@ function Landing() {
               {t("lpCommunity")}
             </p>
             <ul className="mt-6 space-y-3 text-sm">
-              <li className="flex gap-3"><Globe className="size-5 shrink-0 text-primary" /> A feed of stories from your own country</li>
-              <li className="flex gap-3"><MessageCircle className="size-5 shrink-0 text-primary" /> Private messages and live notifications</li>
-              <li className="flex gap-3"><Lock className="size-5 shrink-0 text-primary" /> Drafts stay on your device until you choose to publish</li>
+              <li className="flex gap-3"><Globe className="size-5 shrink-0 text-primary" /> {t("lpF1")}</li>
+              <li className="flex gap-3"><MessageCircle className="size-5 shrink-0 text-primary" /> {t("lpF2")}</li>
+              <li className="flex gap-3"><Lock className="size-5 shrink-0 text-primary" /> {t("lpF3")}</li>
             </ul>
           </div>
         </section>
