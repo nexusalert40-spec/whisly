@@ -3,7 +3,9 @@ import { Bookmark, Gift, Globe, Headphones, Heart, Lock, MessageCircle, Mic, Mor
 import { Logo } from "@/components/whisly/Logo";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
 import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
-import heroImg from "@/assets/hero-friends.jpg";
+import { HeroSlides } from "@/components/whisly/HeroSlides";
+import { StoryReel } from "@/components/whisly/StoryReel";
+import { SocialLinks } from "@/components/whisly/SocialLinks";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
 
@@ -77,8 +79,8 @@ function Landing() {
 
       <main>
         {/* Panoramic hero */}
-        <section className="relative">
-          <img src={heroImg} alt="Friends from different backgrounds talking and laughing in a park" width={1920} height={832} className="h-[62vh] min-h-[420px] w-full object-cover" />
+        <section className="relative h-[62vh] min-h-[420px]">
+          <HeroSlides />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/25 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-5 pb-10 text-background">
             <p className="text-sm font-medium tracking-[0.2em] uppercase opacity-80">Listen. Share. Connect.</p>
@@ -92,6 +94,8 @@ function Landing() {
             </div>
           </div>
         </section>
+
+        <StoryReel />
 
         {/* Community */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
@@ -180,6 +184,8 @@ function Landing() {
           <div>
             <Logo size="sm" />
             <p className="mt-2 max-w-xs text-sm text-muted-foreground">Every voice has a story. A social audio network for real people.</p>
+            <p className="mt-4 text-sm font-medium">Join us</p>
+            <SocialLinks className="mt-2" />
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
             <a href="#about" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-muted-foreground hover:text-foreground">About</a>

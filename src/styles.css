@@ -195,3 +195,8 @@
 @utility animate-teaser-glow {
   animation: teaser-glow 4s ease-in-out infinite;
 }
+
+@keyframes kenburns { from { transform: scale(1) translate(0,0); } to { transform: scale(1.12) translate(-2%,-1%); } }
+@keyframes reel-in { 0% { opacity: 0; transform: translateY(16px); } 15%,85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes reel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .motion-anim { animation: none !important; } }
