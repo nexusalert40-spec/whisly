@@ -19,8 +19,8 @@ export function StoryReel() {
     const id = setTimeout(() => setI((v) => (v + 1) % SCENES.length), MS);
     return () => clearTimeout(id);
   }, [i, playing]);
-  const scene = SCENES[i];
-  const img = SLIDES[i % SLIDES.length];
+  const scene = SCENES[i] ?? SCENES[0]!;
+  const img = SLIDES[i % SLIDES.length] ?? SLIDES[0]!;
   return (
     <section className="mx-auto max-w-6xl px-5 py-16">
       <p className="text-sm font-medium text-primary">Whisly in 20 seconds</p>
