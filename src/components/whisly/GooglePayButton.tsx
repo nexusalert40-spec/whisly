@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -12,6 +13,7 @@ const GOOGLE_PAY = {
 };
 
 export function GooglePayButton({ amount, label }: { amount: string; label: string }) {
+  const { t } = useI18n();
   const [busy, setBusy] = useState(false);
 
   async function pay() {

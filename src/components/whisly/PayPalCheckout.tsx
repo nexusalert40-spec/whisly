@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -10,6 +11,7 @@ import { capturePayment, getPaypalClientId } from "@/lib/paypal.functions";
  * (price decided server-side); `onApprove` captures + fulfils on the server.
  */
 export function PayPalCheckout({ createOrder, onDone }: { createOrder: () => Promise<{ orderId: string }>; onDone?: () => void }) {
+  const { t } = useI18n();
   const getId = useServerFn(getPaypalClientId);
   const capture = useServerFn(capturePayment);
   const qc = useQueryClient();

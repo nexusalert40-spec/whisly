@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/payment-return")({
 });
 
 function PaymentReturn() {
+  const { t } = useI18n();
   const { token } = Route.useSearch(); // PayPal passes the order id as ?token=
   const capture = useServerFn(capturePayment);
   const qc = useQueryClient();

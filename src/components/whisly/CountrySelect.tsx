@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Globe } from "lucide-react";
 import { countryFlag, countryOptions } from "@/lib/countries";
@@ -12,6 +13,7 @@ export function CountrySelect({
   onChange: (v: string) => void;
   error?: string | undefined;
 }) {
+  const { t } = useI18n();
   // Browser and worker Intl datasets differ; populate after hydration.
   const [options, setOptions] = useState<ReturnType<typeof countryOptions>>([]);
   useEffect(() => setOptions(countryOptions()), []);

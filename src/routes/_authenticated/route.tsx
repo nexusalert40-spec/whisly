@@ -4,7 +4,7 @@ import { Logo } from "@/components/whisly/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/hooks/use-profile";
 import { useEffect } from "react";
-import { useI18n } from "@/lib/i18n";
+import { LANGS, useI18n, type Lang } from "@/lib/i18n";
 
 // Signed-in area. Session lives in browser storage, so this gate runs client-side only.
 export const Route = createFileRoute("/_authenticated")({
@@ -20,11 +20,13 @@ export const Route = createFileRoute("/_authenticated")({
 function AuthedLayout() {
   const { data: profile, isLoading } = useProfile();
   const { pathname } = useLocation();
-  const { applyCountry } = useI18n();
-  // App language follows the registered country (manual switcher in Profile overrides).
+  const { applyCountry, setLang } = useI18n();
+  // The account's saved language wins; otherwise the language follows the registered country.
+  const saved = profile?.preferred_language;
   useEffect(() => {
-    applyCountry(profile?.country);
-  }, [profile?.country, applyCountry]);
+    if (saved && LANGS.some((l) => l.code === saved)) setLang(saved as Lang);
+    else applyCountry(profile?.country);
+  }, [saved, profile?.country, applyCountry, setLang]);
   if (isLoading)
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background">

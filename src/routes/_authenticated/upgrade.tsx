@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_authenticated/upgrade")({
 });
 
 function Upgrade() {
+  const { t } = useI18n();
   const [plan, setPlan] = useState<PlanId>("month_6");
   const create = useServerFn(createUpgradeOrder);
 
