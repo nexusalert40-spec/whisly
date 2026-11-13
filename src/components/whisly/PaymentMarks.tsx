@@ -75,7 +75,7 @@ export function TrustWalletMark({ className }: { className?: string }) {
 }
 
 /** The mark that matches a crypto wallet row (Binance for ETH, Trust Wallet for BTC). */
-export function CryptoWalletMark({ network, className }: { network: CryptoNetwork; className?: string }) {
+export function CryptoWalletMark({ network, className }: { network: CryptoNetwork; className?: string | undefined }) {
   return network === "btc" ? <TrustWalletMark className={className} /> : <BinanceMark className={className} />;
 }
 
@@ -83,7 +83,7 @@ export function CryptoWalletMark({ network, className }: { network: CryptoNetwor
 export const PAYMENT_PARTNERS = ["stripe", "payoneer", "binance", "trustwallet"] as const;
 export type PaymentPartner = (typeof PAYMENT_PARTNERS)[number];
 
-const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string }) => ReactElement> = {
+const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string | undefined }) => ReactElement> = {
   stripe: StripeMark,
   payoneer: PayoneerMark,
   binance: BinanceMark,
@@ -91,7 +91,7 @@ const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string }) => React
 };
 
 /** Stripe, Payoneer, Binance and Trust Wallet shown together as one row. */
-export function PaymentMarksRow({ className, label }: { className?: string; label?: string }) {
+export function PaymentMarksRow({ className, label }: { className?: string | undefined; label?: string | undefined }) {
   return (
     <div dir="ltr" aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
       {PAYMENT_PARTNERS.map((id) => {
