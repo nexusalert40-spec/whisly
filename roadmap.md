@@ -11,6 +11,7 @@
 - [x] Replaced checkout: removed PayPal/Google Pay code (no stored PayPal secrets existed); added live Stripe card checkout for credits and one-time membership extensions
 - [x] Added Payoneer credit purchases with explicit manual reference review; retained Binance/Arbitrum and BTC manual crypto verification
 - [x] Made Binance visible for credit purchases and added direct site-support wallet with a clear no-credit disclosure; exact-address copy, English/Arabic and RTL verified
+- [x] Stripe, Payoneer, Binance and Trust Wallet brand marks shown together (homepage partners strip, credits page) and each crypto wallet row carries its own mark; marks tested, homepage strip verified in English
 - [ ] Signed-in payment-return, admin-review and export browser verification — needs an identified test account/admin; live Stripe session creation/expiry, localized copy and provider tax setup verified; no real-money charge test
 - [ ] First admin account — waiting on which email should be admin
 - [ ] First ad campaign — direction, image headline and all four final images approved; platform copy next; account connection declined, tracking and spend approval pending
