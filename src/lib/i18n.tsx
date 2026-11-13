@@ -5,6 +5,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { languageForCountry } from "./country-language";
 import { EXTRA } from "./i18n-extra";
+import { ACCOUNT_EN } from "./i18n-account";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧" },
@@ -275,6 +276,7 @@ const en = {
   homeCategories: "Every story is filed under love, life, friendship, negative behaviors, freedom, family or other, so you can find the mood you are in.",
   homeMood: "Not sure what to hear? Describe how you feel and Whisly picks the stories that match.",
   homeFor: "Whisly is for anyone with a story worth hearing, and for everyone who would rather listen to a real voice than read another post.",
+  ...ACCOUNT_EN,
 };
 type Dict = typeof en;
 
