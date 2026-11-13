@@ -2,10 +2,10 @@
 // server side only — the browser just sends a plan id.
 export type PlanId = "month_1" | "month_6" | "year_1";
 
-export const PLANS: Record<PlanId, { label: string; days: number; price: string }> = {
-  month_1: { label: "1 month Premium", days: 30, price: "4.99" },
-  month_6: { label: "6 months Premium", days: 180, price: "19.99" },
-  year_1: { label: "12 months Premium", days: 365, price: "34.99" },
+export const PLANS: Record<PlanId, { label: string; days: number; price: string; priceId: string }> = {
+  month_1: { label: "1 month Premium", days: 30, price: "4.99", priceId: "price_1UbNZ2E1dMWSbrhFxi7Fm4wQ" },
+  month_6: { label: "6 months Premium", days: 180, price: "19.99", priceId: "price_1UbNZ2E1dMWSbrhFqhIbBZY1" },
+  year_1: { label: "12 months Premium", days: 365, price: "34.99", priceId: "price_1UbNZ3E1dMWSbrhFSVzvgmXL" },
 };
 
 export const SUPPORT_MIN = 1;
