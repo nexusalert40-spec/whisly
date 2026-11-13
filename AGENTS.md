@@ -12,7 +12,7 @@
 ## Architecture rules
 - Legal documents live on the public `/legal` page; acceptance navigates to registration and decline closes or leaves the site without changing an account, because browser tab closure can be restricted.
 - Signed-in pages live under `src/routes/_authenticated/` (client-only gate); the layout also forces `/onboarding` when a profile has no country, because the feed is country-scoped.
-- Money-related fields (profiles.account_level/subscription_expiry_date, stories.likes_count/support_amount) are never writable by the browser: column grants + triggers + the service-role-only `fulfil_payment` RPC own them.
+- Money-related fields (profiles.credits/account_level/subscription_expiry_date/email, stories.likes_count/support_amount) are never writable by the browser: column-level UPDATE grants plus the `profiles_protect_fields` trigger (resets them for authenticated/anon) + security-definer RPCs own them, because table-wide grants can be re-applied by the platform.
 - PayPal prices live in `src/lib/plans.ts` and are applied only server-side; orders are created/captured in `src/lib/paypal.functions.ts`, with `/api/public/paypal-webhook` as signature-verified backup fulfilment (idempotent).
 - Story audio is stored privately in the `audio` bucket under `<user_id>/…`; signed-URL read policies explicitly bind the viewer to their own folder or a published story in their profile country and match the story author to the folder, rather than relying only on story RLS.
 - UI text goes through `useI18n().t()` from `src/lib/i18n.tsx` (English is the fallback for missing keys; Arabic switches the page to RTL), so new strings need an `en` key.
@@ -28,3 +28,7 @@
 - Email registration and first-time country onboarding require explicit legal acknowledgement and store its version/time in auth metadata; this is an acknowledgement, not an authorization role.
 - Public audio previews may use only separately approved public samples, never protected member audio; store waitlist requests use an explicitly disclosed email link until store listings are available.
 - English is the default UI language; only a manual pick (homepage switcher or settings) changes it, and the page opts out of browser auto-translation because translated DOM breaks React. Later translations live in `src/lib/i18n-extra.ts`, merged before English.
+
+- The profile query self-heals with the `ensure_profile()` RPC when a signed-in user has no profiles row, because rows went missing once and every account page depends on it.
+- Avatars are either an uploaded private file path or `preset:<id>` for bundled illustrations in `src/assets/avatars`; resolve both only through `useAvatarUrl`/`AvatarImage`.
+- Profile completion steps and their equal weights live in `src/lib/profile-completion.ts`; page help tips are i18n keys `help<Topic>T/1-3` shown by `HelpButton`.
