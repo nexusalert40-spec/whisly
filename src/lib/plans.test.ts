@@ -19,10 +19,20 @@ describe("plans & limits", () => {
 
 import { CREDIT_PACKS, CRYPTO_WALLETS, isValidTxHash } from "./plans";
 describe("credits & crypto", () => {
-  it("credit packs", () => {
-    expect(CREDIT_PACKS.pack_100).toEqual({ credits: 100, price: "0.99" });
-    expect(CREDIT_PACKS.pack_550).toEqual({ credits: 550, price: "4.99" });
-    expect(CREDIT_PACKS.pack_1200).toEqual({ credits: 1200, price: "9.99" });
+  it("credit pack 100 keeps its agreed credits and price", () => {
+    expect(CREDIT_PACKS.pack_100.credits).toBe(100);
+    expect(CREDIT_PACKS.pack_100.price).toBe("0.99");
+  });
+  it("credit pack 550 keeps its agreed credits and price", () => {
+    expect(CREDIT_PACKS.pack_550.credits).toBe(550);
+    expect(CREDIT_PACKS.pack_550.price).toBe("4.99");
+  });
+  it("credit pack 1200 keeps its agreed credits and price", () => {
+    expect(CREDIT_PACKS.pack_1200.credits).toBe(1200);
+    expect(CREDIT_PACKS.pack_1200.price).toBe("9.99");
+  });
+  it("every credit pack uses a Stripe price", () => {
+    expect(Object.values(CREDIT_PACKS).every((pack) => pack.priceId.startsWith("price_"))).toBe(true);
   });
   it("wallet addresses", () => {
     expect(CRYPTO_WALLETS.eth_arbitrum.address).toBe("0x753Db4F99846DAfc585bcA3cA124821d0D7dF63F");
