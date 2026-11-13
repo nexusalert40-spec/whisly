@@ -180,7 +180,7 @@ function Landing() {
                 <div>
                   <p className="text-6xl font-extralight tracking-[-0.06em] text-foreground sm:text-7xl">BSA</p>
                   <div className="mt-5 h-px w-16 bg-primary" aria-hidden="true" />
-                  <p className="mt-5 text-lg font-medium">{t("fdName")}</p>
+                  <p className="mt-5 text-lg font-medium"><bdi dir="ltr">{t("fdName")}</bdi></p>
                   <p className="mt-1 text-sm text-muted-foreground">{t("fdRole")}</p>
                 </div>
               </div>
