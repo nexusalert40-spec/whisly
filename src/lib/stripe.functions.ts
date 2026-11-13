@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
+import type Stripe from "stripe";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { CREDIT_PACKS, PLANS, type PackId, type PlanId } from "./plans";
@@ -26,7 +27,7 @@ async function createCheckout(userId: string, kind: "credits" | "upgrade", itemI
   const { data: profile } = await supabaseAdmin.from("profiles").select("email").eq("id", userId).maybeSingle();
   const stripe = await stripeClient();
   const metadata = { user_id: userId, kind, item_id: itemId };
-  const session = await stripe.checkout.sessions.create({
+  const params: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
     customer_email: profile?.email ?? undefined,
     client_reference_id: userId,
@@ -35,7 +36,8 @@ async function createCheckout(userId: string, kind: "credits" | "upgrade", itemI
     payment_intent_data: { metadata },
     success_url: `${origin}/payment-return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/${kind === "credits" ? "credits" : "upgrade"}`,
-  });
+  };
+  const session = await stripe.checkout.sessions.create(params);
   if (!session.url) throw new Error("Stripe did not return a checkout URL");
 
   const { error } = await supabaseAdmin.from("stripe_payments").insert({
@@ -71,11 +73,12 @@ export const verifyStripePayment = createServerFn({ method: "POST" })
       .eq("stripe_session_id", data.sessionId)
       .maybeSingle();
     if (!payment || payment.user_id !== context.userId) throw new Error("Payment not found");
-    if (payment.status === "completed") return { ok: true, kind: payment.kind };
+    const kind = payment.kind === "upgrade" ? "upgrade" : "credits";
+    if (payment.status === "completed") return { ok: true, kind };
 
     const stripe = await stripeClient();
     const session = await stripe.checkout.sessions.retrieve(data.sessionId);
-    const belongsToUser = session.client_reference_id === context.userId && session.metadata?.user_id === context.userId;
+    const belongsToUser = session.client_reference_id === context.userId && session.metadata?.["user_id"] === context.userId;
     if (!belongsToUser) throw new Error("Payment does not belong to this account");
 
     const expectedCents = Math.round(Number(payment.amount) * 100);
@@ -93,5 +96,5 @@ export const verifyStripePayment = createServerFn({ method: "POST" })
       _payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
     });
     if (error) throw new Error("Could not fulfil the payment");
-    return { ok: true, kind: payment.kind };
+    return { ok: true, kind };
   });
