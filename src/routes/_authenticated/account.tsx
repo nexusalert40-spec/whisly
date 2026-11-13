@@ -6,9 +6,11 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
 import { BottomNav } from "@/components/whisly/BottomNav";
-import { AvatarImage } from "@/components/whisly/EditProfile";
+import { AvatarImage, EditProfile } from "@/components/whisly/EditProfile";
+import { HelpButton } from "@/components/whisly/HelpButton";
+import { ProfileCompletion } from "@/components/whisly/ProfileCompletion";
 import { AccountStats } from "@/components/whisly/AccountStats";
-import { useProfile } from "@/hooks/use-profile";
+import { useEmailVerified, useProfile } from "@/hooks/use-profile";
 import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -31,7 +33,8 @@ type Item = { icon: typeof Bell; key: Parameters<ReturnType<typeof useI18n>["t"]
 
 function AccountMenu() {
   const { t } = useI18n();
-  const { data: profile } = useProfile();
+  const { data: profile, isError, refetch } = useProfile();
+  const emailVerified = useEmailVerified();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const { data: isAdmin } = useQuery({
@@ -78,17 +81,30 @@ function AccountMenu() {
           <ArrowLeft className="size-5 rtl:rotate-180" />
         </Link>
         <Logo />
+        <HelpButton topic="Account" className="ms-auto" />
       </header>
 
+      {isError && (
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-card p-4 text-sm shadow-soft">
+          <span>{t("acLoadError")}</span>
+          <button onClick={() => void refetch()} className="rounded-full bg-secondary px-3 py-1.5 font-semibold">{t("retry")}</button>
+        </div>
+      )}
+
       <section className="mt-6 flex min-w-0 items-center gap-4 rounded-2xl bg-card p-4 shadow-soft">
-        <AvatarImage path={profile?.avatar_url} className="size-14 shrink-0" />
-        <div className="min-w-0">
+        {profile ? <EditProfile profile={profile} size="size-14" showButton={false} /> : <AvatarImage path={null} className="size-14 shrink-0" />}
+        <Link to="/account/personal" className="min-w-0 flex-1">
           <p className="truncate text-lg font-bold">{profile?.name || "Whisly user"}</p>
           <p className="truncate text-sm text-muted-foreground">
             {profile?.username ? `@${profile.username}` : profile?.email}
           </p>
-        </div>
+        </Link>
+        <Link to="/account/personal" aria-label={t("acPersonal")} className="shrink-0 rounded-full p-2 text-muted-foreground transition hover:bg-secondary">
+          <ChevronRight className="size-5 rtl:rotate-180" />
+        </Link>
       </section>
+
+      {profile && <ProfileCompletion profile={profile} emailVerified={emailVerified} />}
 
       {profile && <AccountStats userId={profile.id} credits={profile.credits ?? 0} />}
 

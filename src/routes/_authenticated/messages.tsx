@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Loader2, Send, UserRound } from "lucide-react";
@@ -46,7 +47,8 @@ function Inbox({ me }: { me: string }) {
     <>
       <header className="flex items-center gap-3">
         <Link to="/feed" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
-        <h1 className="text-2xl font-bold">{t("inbox")}</h1>
+        <h1 className="flex-1 text-2xl font-bold">{t("inbox")}</h1>
+        <HelpButton topic="Messages" />
       </header>
       <section className="mt-5 space-y-2">
         {isLoading && <Loader2 className="mx-auto size-7 animate-spin text-primary" />}

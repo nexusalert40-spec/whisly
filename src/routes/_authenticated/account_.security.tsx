@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -130,6 +131,7 @@ function Security() {
       <header className="flex items-center gap-2">
         <Link to="/account" aria-label={t("back")} className="rounded-full p-2 transition hover:bg-secondary"><ArrowLeft className="size-5 rtl:rotate-180" /></Link>
         <Logo />
+        <HelpButton topic="Security" className="ms-auto" />
       </header>
       <h1 className="mt-6 text-2xl font-bold">{t("acPrivacy")}</h1>
 

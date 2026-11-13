@@ -64,6 +64,13 @@
       "when": 1793743469776,
       "tag": "0008_account_personal_info",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794578019510,
+      "tag": "0009_profile_phone_protect_ensure",
+      "breakpoints": true
     }
   ]
 }

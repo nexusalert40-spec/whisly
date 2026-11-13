@@ -1,4 +1,5 @@
 import { useI18n } from "@/lib/i18n";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -36,6 +37,7 @@ function Upgrade() {
           <ArrowLeft className="size-7" />
         </Link>
         <Logo />
+        <HelpButton topic="Pay" className="ms-auto" />
       </header>
       <div className="mt-8 text-center">
         <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gradient-orb text-primary-foreground shadow-glow">

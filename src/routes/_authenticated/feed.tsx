@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useState } from "react";
 import {
@@ -114,6 +115,7 @@ function Feed() {
           <div className="lg:invisible"><Logo /></div>
           <div className="flex items-center gap-1 text-foreground sm:gap-2">
             <LanguageSwitcher />
+            <HelpButton topic="Feed" />
             <Link to="/messages" search={{}} aria-label={t("messages")} className={cn(iconBtn, "relative hidden lg:block")}>
               <MessageCircle className="size-6" strokeWidth={1.8} />
               <Badge n={unread.messages} />

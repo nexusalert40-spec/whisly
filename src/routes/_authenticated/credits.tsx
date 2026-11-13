@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -50,6 +51,7 @@ function Credits() {
       <header className="flex items-center gap-4">
         <Link to="/profile" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
         <Logo />
+        <HelpButton topic="Pay" className="ms-auto" />
       </header>
       <h1 className="mt-6 text-3xl font-bold">{t("buyCreditsTitle")}</h1>
       <p className="mt-1 flex items-center gap-2 text-muted-foreground">

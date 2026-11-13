@@ -1,3 +1,4 @@
+import { ACCOUNT_TR } from "./i18n-account";
 // Translations for keys added after the original dictionaries; merged in i18n.tsx.
 export const EXTRA: Record<string, Record<string, string>> = {
 "fr": {
@@ -2545,3 +2546,5 @@ export const EXTRA: Record<string, Record<string, string>> = {
 "prNotConfirmed": "Não foi possível confirmar o pagamento. Verifique o comprovante da sua operadora antes de tentar novamente; entre em contato conosco com o código da transação se tiver sido cobrado."
 }
 };
+
+for (const [l, d] of Object.entries(ACCOUNT_TR)) EXTRA[l] = { ...(EXTRA[l] ?? {}), ...(d as Record<string, string>) };
