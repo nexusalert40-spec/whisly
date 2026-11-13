@@ -29,7 +29,7 @@ async function createCheckout(userId: string, kind: "credits" | "upgrade", itemI
   const metadata = { user_id: userId, kind, item_id: itemId };
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
-    customer_email: profile?.email ?? undefined,
+    ...(profile?.email ? { customer_email: profile.email } : {}),
     client_reference_id: userId,
     line_items: [{ price: item.priceId, quantity: 1 }],
     metadata,
@@ -93,7 +93,7 @@ export const verifyStripePayment = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.rpc("fulfil_stripe_payment", {
       _session_id: session.id,
-      _payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
+      _payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? "",
     });
     if (error) throw new Error("Could not fulfil the payment");
     return { ok: true, kind };
