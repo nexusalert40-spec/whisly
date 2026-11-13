@@ -7,6 +7,18 @@ export function StripeMark({ className = "h-5" }: { className?: string }) {
   );
 }
 
+export function BinanceMark({ className = "h-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 116 26" style={{ direction: "ltr", unicodeBidi: "isolate" }} className={className} role="img" aria-label="Binance">
+      <g fill="#F0B90B" transform="translate(1 1)">
+        <path d="m12 0 4 4-4 4-4-4 4-4Zm0 16 4 4-4 4-4-4 4-4ZM4 8l4 4-4 4-4-4 4-4Zm16 0 4 4-4 4-4-4 4-4Z" />
+        <path d="m12 8 4 4-4 4-4-4 4-4Z" />
+      </g>
+      <text x="31" y="20" fill="currentColor" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="18">Binance</text>
+    </svg>
+  );
+}
+
 export function PayoneerMark({ className = "h-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 104 26" className={className} role="img" aria-label="Payoneer">
