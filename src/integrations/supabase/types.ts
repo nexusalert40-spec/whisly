@@ -197,6 +197,39 @@ export type Database = {
           },
         ]
       }
+      payoneer_payments: {
+        Row: {
+          created_at: string
+          credits: number | null
+          id: string
+          pack_id: string
+          reference: string
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          credits?: number | null
+          id?: string
+          pack_id: string
+          reference: string
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          credits?: number | null
+          id?: string
+          pack_id?: string
+          reference?: string
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           account_level: string
@@ -386,6 +419,51 @@ export type Database = {
           },
         ]
       }
+      stripe_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          credits: number | null
+          currency: string
+          id: string
+          item_id: string
+          kind: string
+          processed_at: string | null
+          status: string
+          stripe_payment_intent: string | null
+          stripe_session_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          credits?: number | null
+          currency?: string
+          id?: string
+          item_id: string
+          kind: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credits?: number | null
+          currency?: string
+          id?: string
+          item_id?: string
+          kind?: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -413,6 +491,10 @@ export type Database = {
       current_user_country: { Args: never; Returns: string }
       ensure_profile: { Args: never; Returns: undefined }
       fulfil_payment: { Args: { _order_id: string }; Returns: boolean }
+      fulfil_stripe_payment: {
+        Args: { _payment_intent: string; _session_id: string }
+        Returns: boolean
+      }
       get_display_names: {
         Args: { _ids: string[] }
         Returns: {
@@ -442,6 +524,10 @@ export type Database = {
       }
       record_play: { Args: { _story_id: string }; Returns: undefined }
       review_crypto_payment: {
+        Args: { _approve: boolean; _id: string }
+        Returns: undefined
+      }
+      review_payoneer_payment: {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
       }

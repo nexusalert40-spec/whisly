@@ -2,10 +2,10 @@
 // server side only — the browser just sends a plan id.
 export type PlanId = "month_1" | "month_6" | "year_1";
 
-export const PLANS: Record<PlanId, { label: string; days: number; price: string }> = {
-  month_1: { label: "1 month Premium", days: 30, price: "4.99" },
-  month_6: { label: "6 months Premium", days: 180, price: "19.99" },
-  year_1: { label: "12 months Premium", days: 365, price: "34.99" },
+export const PLANS: Record<PlanId, { label: string; days: number; price: string; priceId: string }> = {
+  month_1: { label: "1 month Premium", days: 30, price: "4.99", priceId: "price_1UbNZ2E1dMWSbrhFxi7Fm4wQ" },
+  month_6: { label: "6 months Premium", days: 180, price: "19.99", priceId: "price_1UbNZ2E1dMWSbrhFqhIbBZY1" },
+  year_1: { label: "12 months Premium", days: 365, price: "34.99", priceId: "price_1UbNZ3E1dMWSbrhFSVzvgmXL" },
 };
 
 export const SUPPORT_MIN = 1;
@@ -22,14 +22,15 @@ export function normaliseSupportAmount(n: number): string | null {
   return v.toFixed(2);
 }
 
-// Credit packs (placeholder prices). Must match pack ids in the crypto_payments check
-// and review_crypto_payment() in the database.
+// Credit pack IDs and amounts must match the manual-payment review RPCs.
 export type PackId = "pack_100" | "pack_550" | "pack_1200";
-export const CREDIT_PACKS: Record<PackId, { credits: number; price: string }> = {
-  pack_100: { credits: 100, price: "0.99" },
-  pack_550: { credits: 550, price: "4.99" },
-  pack_1200: { credits: 1200, price: "9.99" },
+export const CREDIT_PACKS: Record<PackId, { credits: number; price: string; priceId: string }> = {
+  pack_100: { credits: 100, price: "0.99", priceId: "price_1UbNYyE1dMWSbrhFgQ4gSyl0" },
+  pack_550: { credits: 550, price: "4.99", priceId: "price_1UbNZ1E1dMWSbrhF5ZBgPMuL" },
+  pack_1200: { credits: 1200, price: "9.99", priceId: "price_1UbNZ2E1dMWSbrhFOWcx28lV" },
 };
+
+export const PAYONEER_URL = "https://link.payoneer.com/Token?t=50BCB12FA8A3454EB4F8505B9A23A085&src=pl";
 
 export const CRYPTO_WALLETS = {
   eth_arbitrum: { label: "Binance · ETH (Arbitrum One)", address: "0x753Db4F99846DAfc585bcA3cA124821d0D7dF63F" },

@@ -30,7 +30,6 @@ import { Route as AuthenticatedRecordRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
 import { Route as AuthenticatedAccountPersonalRouteImport } from './routes/_authenticated/account_.personal'
 import { Route as AuthenticatedAccountSecurityRouteImport } from './routes/_authenticated/account_.security'
-import { Route as ApiPublicPaypalWebhookRouteImport } from './routes/api/public/paypal-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -140,11 +139,6 @@ const AuthenticatedAccountSecurityRoute =
     path: '/account/security',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const ApiPublicPaypalWebhookRoute = ApiPublicPaypalWebhookRouteImport.update({
-  id: '/api/public/paypal-webhook',
-  path: '/api/public/paypal-webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -167,7 +161,6 @@ export interface FileRoutesByFullPath {
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
-  '/api/public/paypal-webhook': typeof ApiPublicPaypalWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -190,7 +183,6 @@ export interface FileRoutesByTo {
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
-  '/api/public/paypal-webhook': typeof ApiPublicPaypalWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -215,7 +207,6 @@ export interface FileRoutesById {
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/_authenticated/account_/personal': typeof AuthenticatedAccountPersonalRoute
   '/_authenticated/account_/security': typeof AuthenticatedAccountSecurityRoute
-  '/api/public/paypal-webhook': typeof ApiPublicPaypalWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,7 +231,6 @@ export interface FileRouteTypes {
     | '/upgrade'
     | '/account/personal'
     | '/account/security'
-    | '/api/public/paypal-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -263,7 +253,6 @@ export interface FileRouteTypes {
     | '/upgrade'
     | '/account/personal'
     | '/account/security'
-    | '/api/public/paypal-webhook'
   id:
     | '__root__'
     | '/'
@@ -287,7 +276,6 @@ export interface FileRouteTypes {
     | '/_authenticated/upgrade'
     | '/_authenticated/account_/personal'
     | '/_authenticated/account_/security'
-    | '/api/public/paypal-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -299,7 +287,6 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  ApiPublicPaypalWebhookRoute: typeof ApiPublicPaypalWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -451,13 +438,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountSecurityRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/api/public/paypal-webhook': {
-      id: '/api/public/paypal-webhook'
-      path: '/api/public/paypal-webhook'
-      fullPath: '/api/public/paypal-webhook'
-      preLoaderRoute: typeof ApiPublicPaypalWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -505,7 +485,6 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  ApiPublicPaypalWebhookRoute: ApiPublicPaypalWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
