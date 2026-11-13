@@ -8,6 +8,7 @@ import { HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { BinanceSupport } from "@/components/whisly/BinanceSupport";
+import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
