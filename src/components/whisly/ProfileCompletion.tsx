@@ -39,7 +39,7 @@ export function ProfileCompletion({ profile, emailVerified, compact = false }: {
           {missing.slice(0, 4).map((s) => (
             <li key={s}>
               <Link to={s === "pcEmail" ? "/account/security" : "/account/personal"} className="flex items-center gap-2 rounded-xl px-2 py-2 text-sm transition hover:bg-soft">
-                <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden />
+                <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden />
                 <span className="flex-1">{t(s)}</span>
                 <span className="text-xs font-semibold text-primary">+10%</span>
                 <ChevronRight className="size-4 text-muted-foreground rtl:rotate-180" />
