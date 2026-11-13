@@ -213,6 +213,7 @@ export type Database = {
           id: string
           last_name: string
           name: string
+          phone: string | null
           preferred_language: string | null
           show_bio: boolean
           show_birth_date: boolean
@@ -238,6 +239,7 @@ export type Database = {
           id: string
           last_name?: string
           name?: string
+          phone?: string | null
           preferred_language?: string | null
           show_bio?: boolean
           show_birth_date?: boolean
@@ -263,6 +265,7 @@ export type Database = {
           id?: string
           last_name?: string
           name?: string
+          phone?: string | null
           preferred_language?: string | null
           show_bio?: boolean
           show_birth_date?: boolean
@@ -408,6 +411,7 @@ export type Database = {
     Functions: {
       can_message: { Args: { _recipient: string }; Returns: boolean }
       current_user_country: { Args: never; Returns: string }
+      ensure_profile: { Args: never; Returns: undefined }
       fulfil_payment: { Args: { _order_id: string }; Returns: boolean }
       get_display_names: {
         Args: { _ids: string[] }
