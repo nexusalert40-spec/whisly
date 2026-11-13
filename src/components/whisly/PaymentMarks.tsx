@@ -1,6 +1,7 @@
 /* Payment-provider brand marks, drawn as inline SVG so they render at any size
    without shipping image files. Brand colours here belong to the logos
    themselves, not to the Whisly theme. */
+import type { ReactElement } from "react";
 import { cn } from "@/lib/utils";
 import type { CryptoNetwork } from "@/lib/plans";
 
@@ -82,7 +83,7 @@ export function CryptoWalletMark({ network, className }: { network: CryptoNetwor
 export const PAYMENT_PARTNERS = ["stripe", "payoneer", "binance", "trustwallet"] as const;
 export type PaymentPartner = (typeof PAYMENT_PARTNERS)[number];
 
-const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string }) => React.ReactElement> = {
+const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string }) => ReactElement> = {
   stripe: StripeMark,
   payoneer: PayoneerMark,
   binance: BinanceMark,
