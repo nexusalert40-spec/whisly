@@ -92,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Whisly — Every Voice Has a Story" },
       { name: "description", content: "Whisly is a voice-story app: record real moments in your own voice and listen to stories from people in your country." },
       { name: "keywords", content: "voice stories, audio stories, share your story, voice recording app, storytelling community, listen to stories, Whisly" },
+      { name: "google", content: "notranslate" },
       { name: "google-site-verification", content: "C5NIXmexTgdzFBnqZy9Q_3kU6JG6MvYebZdVjGihAt4" },
       { name: "google-adsense-account", content: "ca-pub-6664238068715238" },
       { property: "og:type", content: "website" },
@@ -122,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" translate="no" className="notranslate">
       <head>
         <HeadContent />
       </head>

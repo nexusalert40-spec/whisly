@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bookmark, Gift, Globe, Headphones, Heart, Lock, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
+import { LanguageSwitcher } from "@/components/whisly/LanguageSwitcher";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
 import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
 import { HeroSlides } from "@/components/whisly/HeroSlides";
@@ -73,6 +74,7 @@ function Landing() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Link to="/" aria-label="Whisly home"><Logo size="sm" /></Link>
           <nav className="flex items-center gap-1 text-sm">
+            <LanguageSwitcher />
             <Link to="/auth" className="rounded-full px-4 py-2 font-medium text-foreground hover:bg-secondary">{t("lpLogin")}</Link>
             <Link to="/signup" className="rounded-full bg-foreground px-4 py-2 font-medium text-background">{t("lpJoin")}</Link>
           </nav>

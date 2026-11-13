@@ -90,6 +90,9 @@ export function EditProfile({ profile }: { profile: P }) {
           <Pencil className="size-3" />
         </span>
       </button>
+      <button type="button" onClick={() => setOpen(true)} className="rounded-full border border-border px-4 py-2 text-sm font-semibold transition hover:bg-secondary">
+        <span>{t("changePhoto")}</span>
+      </button>
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerContent className="mx-auto max-w-md rounded-t-4xl pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
           <DrawerHeader><DrawerTitle className="text-center text-lg">{t("editProfile")}</DrawerTitle></DrawerHeader>
