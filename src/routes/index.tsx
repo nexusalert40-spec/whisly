@@ -202,6 +202,13 @@ function Landing() {
 
         <BinanceSupport />
 
+        <section className="border-b border-border bg-background" aria-labelledby="partners-title">
+          <div className="mx-auto max-w-6xl px-5 py-12">
+            <h2 id="partners-title" className="text-center text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">{t("paymentPartners")}</h2>
+            <PaymentMarksRow className="mt-6" label={t("paymentPartners")} />
+          </div>
+        </section>
+
         <PrivacyFAQ />
 
         {/* Final CTA */}
