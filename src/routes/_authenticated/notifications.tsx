@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -49,6 +50,7 @@ function Notifications() {
         <Link to="/feed" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
         <h1 className="flex-1 text-2xl font-bold">{t("notifications")}</h1>
         <Button variant="ghost" disabled={readAll.isPending || !data?.some((n) => !n.read)} onClick={() => readAll.mutate()} className="text-sm font-medium text-primary">{t("markAllRead")}</Button>
+        <HelpButton topic="Notif" />
       </header>
       <section className="mt-5 space-y-2">
         {isLoading && <Loader2 className="mx-auto size-7 animate-spin text-primary" />}

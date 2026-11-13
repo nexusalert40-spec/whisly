@@ -1,9 +1,10 @@
 import { useI18n } from "@/lib/i18n";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { CATEGORIES } from "@/lib/stories";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, CircleHelp, Clock, FileText, Loader2, Mic, Play, Pause, RotateCw, Send, Square, Trash2 } from "lucide-react";
+import { ArrowLeft, Clock, FileText, Loader2, Mic, Play, Pause, RotateCw, Send, Square, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
 import { fmt } from "@/components/whisly/AudioPlayer";
@@ -190,7 +191,7 @@ function RecordPage() {
           </Link>
           <Logo />
         </div>
-        <CircleHelp className="size-7 text-foreground" />
+        <HelpButton topic="Record" />
       </header>
 
       <h1 className="mt-6 text-center text-4xl font-bold">{tr("rcCreate")}</h1>
