@@ -60,7 +60,7 @@ function Personal() {
   useEffect(() => {
     if (!p) return;
     setF({
-      first_name: p.first_name || "", last_name: p.last_name || "", username: p.username ?? "", city: p.city ?? "",
+      first_name: p.first_name || p.name.split(" ")[0] || "", last_name: p.last_name || p.name.split(" ").slice(1).join(" "), username: p.username ?? "", city: p.city ?? "",
       birth_date: p.birth_date ?? "", gender: p.gender ?? "", bio: p.bio ?? "", country: p.country ?? "",
       preferred_language: p.preferred_language ?? "", phone: p.phone ?? "",
     });

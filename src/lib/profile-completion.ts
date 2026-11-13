@@ -1,6 +1,6 @@
 // Facebook-style profile completion: each step is worth the same share of 100%.
 export type CompletionProfile = {
-  avatar_url?: string | null; first_name?: string | null; last_name?: string | null; username?: string | null;
+  name?: string | null; avatar_url?: string | null; first_name?: string | null; last_name?: string | null; username?: string | null;
   country?: string | null; birth_date?: string | null; city?: string | null; bio?: string | null; phone?: string | null;
 };
 export const COMPLETION_STEPS = ["pcPhoto", "pcFirst", "pcLast", "pcUsername", "pcCountry", "pcBirth", "pcCity", "pcBio", "pcPhone", "pcEmail"] as const;
@@ -10,7 +10,7 @@ const filled = (v: string | null | undefined) => !!v && v.trim().length > 0;
 
 export function profileCompletion(p: CompletionProfile, emailVerified: boolean) {
   const done: Record<CompletionStep, boolean> = {
-    pcPhoto: filled(p.avatar_url), pcFirst: filled(p.first_name), pcLast: filled(p.last_name), pcUsername: filled(p.username),
+    pcPhoto: filled(p.avatar_url), pcFirst: filled(p.first_name) || filled(p.name?.split(" ")[0]), pcLast: filled(p.last_name) || filled(p.name?.split(" ").slice(1).join(" ")), pcUsername: filled(p.username),
     pcCountry: filled(p.country), pcBirth: filled(p.birth_date), pcCity: filled(p.city), pcBio: filled(p.bio),
     pcPhone: filled(p.phone), pcEmail: emailVerified,
   };

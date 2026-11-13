@@ -8,6 +8,9 @@ describe("profile completion", () => {
   it("each of the 10 steps adds 10%", () => {
     expect(profileCompletion({ first_name: "Sara", country: "DZ" }, true).percent).toBe(30);
   });
+  it("a full sign-up name counts for first and last name", () => {
+    expect(profileCompletion({ name: "Sara Ali" }, false).percent).toBe(20);
+  });
   it("phone is optional to save but counts toward 100%", () => {
     const p = { avatar_url: "preset:a1", first_name: "A", last_name: "B", username: "ab", country: "DZ", birth_date: "2000-01-01", city: "Oran", bio: "hi" };
     expect(profileCompletion(p, true).percent).toBe(90);
