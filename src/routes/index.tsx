@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bookmark, Gift, Globe, Headphones, Heart, Lock, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
+import { ArrowUpRight, Bookmark, Gift, Globe, Headphones, Heart, Lock, Mail, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
 import { LanguageSwitcher } from "@/components/whisly/LanguageSwitcher";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
@@ -167,6 +167,38 @@ function Landing() {
           </div>
         </section>
 
+        {/* Founder */}
+        <section id="founder" aria-labelledby="founder-title" className="border-b border-border bg-card scroll-mt-20">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+            <div className="relative overflow-hidden rounded-3xl border border-border bg-secondary/60 p-8 sm:p-10">
+              <div className="absolute -end-10 -top-10 size-40 rounded-full bg-primary/10 blur-2xl" aria-hidden="true" />
+              <div className="relative flex min-h-64 flex-col justify-between gap-16">
+                <div className="flex items-center gap-3 text-sm font-medium text-primary">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-card shadow-soft"><Mic className="size-4" /></span>
+                  {t("fdKicker")}
+                </div>
+                <div>
+                  <p className="text-6xl font-extralight tracking-[-0.06em] text-foreground sm:text-7xl">BSA</p>
+                  <div className="mt-5 h-px w-16 bg-primary" aria-hidden="true" />
+                  <p className="mt-5 text-lg font-medium">{t("fdName")}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{t("fdRole")}</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2 id="founder-title" className="max-w-xl text-3xl font-light leading-tight sm:text-4xl">{t("fdTitle")}</h2>
+              <p className="mt-6 leading-relaxed text-muted-foreground">{t("fdBody1")}</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{t("fdBody2")}</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{t("fdContact")}</p>
+              <a href="mailto:nexusalert40@gmail.com?subject=Whisly%20feedback%20or%20collaboration" className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground shadow-soft transition hover:bg-secondary">
+                <Mail className="size-4 text-primary" />
+                {t("fdCta")}
+                <ArrowUpRight className="size-4 rtl:-scale-x-100" />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <PrivacyFAQ />
 
         {/* Final CTA */}
@@ -192,7 +224,7 @@ function Landing() {
             <SocialLinks className="mt-2" />
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
-            <a href="#about" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-muted-foreground hover:text-foreground">{t("lpAbout")}</a>
+            <a href="#founder" className="text-muted-foreground hover:text-foreground">{t("lpAbout")}</a>
             <a href="mailto:nexusalert40@gmail.com" className="text-muted-foreground hover:text-foreground">{t("lpContact")}</a>
             <Link to="/legal" hash="privacy" className="text-muted-foreground hover:text-foreground">{t("lpPrivacy")}</Link>
             <Link to="/legal" className="text-muted-foreground hover:text-foreground">{t("lpTerms")}</Link>
