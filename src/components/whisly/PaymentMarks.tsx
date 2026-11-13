@@ -78,22 +78,29 @@ export function CryptoWalletMark({ network, className }: { network: CryptoNetwor
   return network === "btc" ? <TrustWalletMark className={className} /> : <BinanceMark className={className} />;
 }
 
+/** The four providers Whisly shows for payments, in display order. */
+export const PAYMENT_PARTNERS = ["stripe", "payoneer", "binance", "trustwallet"] as const;
+export type PaymentPartner = (typeof PAYMENT_PARTNERS)[number];
+
+const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string }) => React.ReactElement> = {
+  stripe: StripeMark,
+  payoneer: PayoneerMark,
+  binance: BinanceMark,
+  trustwallet: TrustWalletMark,
+};
+
 /** Stripe, Payoneer, Binance and Trust Wallet shown together as one row. */
 export function PaymentMarksRow({ className, label }: { className?: string; label?: string }) {
   return (
     <div dir="ltr" aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <StripeMark className="h-5" />
-      </span>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <PayoneerMark className="h-5" />
-      </span>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <BinanceMark className="h-5" />
-      </span>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <TrustWalletMark className="h-5" />
-      </span>
+      {PAYMENT_PARTNERS.map((id) => {
+        const Mark = PARTNER_MARKS[id];
+        return (
+          <span key={id} className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
+            <Mark className="h-5" />
+          </span>
+        );
+      })}
     </div>
   );
 }
