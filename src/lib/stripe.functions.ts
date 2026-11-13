@@ -4,6 +4,7 @@ import type Stripe from "stripe";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { CREDIT_PACKS, PLANS, type PackId, type PlanId } from "./plans";
+import { stripeSubtotalMatches } from "./payment-validation";
 
 async function stripeClient() {
   const { default: Stripe } = await import("stripe");
@@ -81,8 +82,7 @@ export const verifyStripePayment = createServerFn({ method: "POST" })
     const belongsToUser = session.client_reference_id === context.userId && session.metadata?.["user_id"] === context.userId;
     if (!belongsToUser) throw new Error("Payment does not belong to this account");
 
-    const expectedCents = Math.round(Number(payment.amount) * 100);
-    const amountMatches = session.amount_total === expectedCents && session.currency?.toUpperCase() === payment.currency;
+    const amountMatches = stripeSubtotalMatches(session.amount_subtotal, session.currency, Number(payment.amount), payment.currency);
     if (!amountMatches) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       await supabaseAdmin.from("stripe_payments").update({ status: "amount_mismatch" }).eq("stripe_session_id", data.sessionId);
