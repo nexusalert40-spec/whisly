@@ -8,9 +8,9 @@
 - [x] Legal terms/privacy page
 - [x] Languages, flags, categories, More menu, profile stats, ads, responsive layout
 - [x] Category search, real-time messaging + notification badges (Lovable Cloud realtime)
-- [ ] Replace checkout: remove PayPal/Google Pay code and secrets; add Stripe card checkout for credits and one-time membership extensions
-- [ ] Add Payoneer credit purchases with explicit manual reference review; retain Binance/Arbitrum and BTC manual crypto verification
-- [ ] Verify checkout creation, payment return validation, admin review, exports, localized copy and production build; no real-money charge test
+- [x] Replaced checkout: removed PayPal/Google Pay code (no stored PayPal secrets existed); added live Stripe card checkout for credits and one-time membership extensions
+- [x] Added Payoneer credit purchases with explicit manual reference review; retained Binance/Arbitrum and BTC manual crypto verification
+- [ ] Signed-in payment-return, admin-review and export browser verification — needs an identified test account/admin; live Stripe session creation/expiry, localized copy and provider tax setup verified; no real-money charge test
 - [ ] First admin account — waiting on which email should be admin
 - [ ] First ad campaign — direction, image headline and all four final images approved; platform copy next; account connection declined, tracking and spend approval pending
 - [ ] Publish to whisly.lovable.app — re-publish requested 2026-11-02 15:07 UTC; confirm the deploy finished and the URL serves
