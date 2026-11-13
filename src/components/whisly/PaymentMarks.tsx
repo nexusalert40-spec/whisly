@@ -2,7 +2,7 @@
    without shipping image files. Brand colours here belong to the logos
    themselves, not to the Whisly theme. */
 import { cn } from "@/lib/utils";
-import { CRYPTO_WALLETS, type CryptoNetwork } from "@/lib/plans";
+import type { CryptoNetwork } from "@/lib/plans";
 
 const LTR = { direction: "ltr", unicodeBidi: "isolate" } as const;
 const WORD = "Arial, Helvetica, sans-serif";
@@ -76,4 +76,24 @@ export function TrustWalletMark({ className }: { className?: string }) {
 /** The mark that matches a crypto wallet row (Binance for ETH, Trust Wallet for BTC). */
 export function CryptoWalletMark({ network, className }: { network: CryptoNetwork; className?: string }) {
   return network === "btc" ? <TrustWalletMark className={className} /> : <BinanceMark className={className} />;
+}
+
+/** Stripe, Payoneer, Binance and Trust Wallet shown together as one row. */
+export function PaymentMarksRow({ className, label }: { className?: string; label?: string }) {
+  return (
+    <div dir="ltr" aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
+      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
+        <StripeMark className="h-5" />
+      </span>
+      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
+        <PayoneerMark className="h-5" />
+      </span>
+      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
+        <BinanceMark className="h-5" />
+      </span>
+      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
+        <TrustWalletMark className="h-5" />
+      </span>
+    </div>
+  );
 }
