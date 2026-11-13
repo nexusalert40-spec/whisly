@@ -40,6 +40,7 @@ const en = {
   upGo: "Go Premium",
   upLead: "Extend your registration and upgrade your account.",
   payMethods: "Payment methods",
+  paymentPartners: "Payment partners",
   errDeleteStory: "Couldn't delete story",
   signInRequired: "Sign in required",
   errLike: "Couldn't update like",

@@ -8,6 +8,7 @@ import { HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { BinanceSupport } from "@/components/whisly/BinanceSupport";
+import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
@@ -201,6 +202,13 @@ function Landing() {
         </section>
 
         <BinanceSupport />
+
+        <section className="border-b border-border bg-background" aria-labelledby="partners-title">
+          <div className="mx-auto max-w-6xl px-5 py-12">
+            <h2 id="partners-title" className="text-center text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">{t("paymentPartners")}</h2>
+            <PaymentMarksRow className="mt-6" label={t("paymentPartners")} />
+          </div>
+        </section>
 
         <PrivacyFAQ />
 
