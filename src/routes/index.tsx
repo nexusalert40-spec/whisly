@@ -7,6 +7,7 @@ import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
 import { HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
+import { BinanceSupport } from "@/components/whisly/BinanceSupport";
 import { useI18n } from "@/lib/i18n";
 import listeningImg from "@/assets/listening.jpg";
 import cafeImg from "@/assets/cafe-talk.jpg";
@@ -199,6 +200,8 @@ function Landing() {
           </div>
         </section>
 
+        <BinanceSupport />
+
         <PrivacyFAQ />
 
         {/* Final CTA */}
@@ -226,6 +229,7 @@ function Landing() {
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
             <a href="#founder" className="text-muted-foreground hover:text-foreground">{t("lpAbout")}</a>
             <a href="mailto:nexusalert40@gmail.com" className="text-muted-foreground hover:text-foreground">{t("lpContact")}</a>
+            <a href="#binance-support" className="text-muted-foreground hover:text-foreground">{t("support")}</a>
             <Link to="/legal" hash="privacy" className="text-muted-foreground hover:text-foreground">{t("lpPrivacy")}</Link>
             <Link to="/legal" className="text-muted-foreground hover:text-foreground">{t("lpTerms")}</Link>
             <Link to="/auth" className="text-muted-foreground hover:text-foreground">{t("lpLogin")}</Link>

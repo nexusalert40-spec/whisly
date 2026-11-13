@@ -3,10 +3,10 @@ import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import { ArrowLeft, Bitcoin, Coins, Copy, ExternalLink } from "lucide-react";
+import { ArrowLeft, Coins, Copy, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
-import { PayoneerMark, StripeMark } from "@/components/whisly/PaymentMarks";
+import { BinanceMark, PayoneerMark, StripeMark } from "@/components/whisly/PaymentMarks";
 import { StripeCheckoutButton } from "@/components/whisly/StripeCheckoutButton";
 import { Button } from "@/components/ui/button";
 import { GradientButton } from "@/components/whisly/fields";
@@ -65,7 +65,7 @@ function Credits() {
       <div className="mt-5 grid grid-cols-3 gap-1 rounded-3xl bg-secondary p-1.5" aria-label={t("payMethods")}>
         <Button variant="ghost" onClick={() => setMethod("stripe")} className={cn("rounded-2xl px-2", method === "stripe" ? "bg-card shadow-soft" : "text-muted-foreground")}><StripeMark className="h-5" /></Button>
         <Button variant="ghost" onClick={() => setMethod("payoneer")} className={cn("rounded-2xl px-1", method === "payoneer" ? "bg-card shadow-soft" : "text-muted-foreground")}><PayoneerMark className="h-5" /></Button>
-        <Button variant="ghost" onClick={() => setMethod("crypto")} className={cn("flex items-center justify-center gap-1 rounded-2xl px-2 text-sm font-semibold", method === "crypto" ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}><Bitcoin className="size-4" /> {t("payCrypto")}</Button>
+        <Button variant="ghost" aria-label={`Binance / ${t("payCrypto")}`} onClick={() => setMethod("crypto")} className={cn("flex items-center justify-center rounded-2xl px-2", method === "crypto" ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}><BinanceMark className="h-5 w-auto" /></Button>
       </div>
 
       <section className="mt-5">
