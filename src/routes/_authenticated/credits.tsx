@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowLeft, Coins, Copy, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
-import { BinanceMark, PayoneerMark, StripeMark } from "@/components/whisly/PaymentMarks";
+import { BinanceMark, CryptoWalletMark, PayoneerMark, PaymentMarksRow, StripeMark } from "@/components/whisly/PaymentMarks";
 import { StripeCheckoutButton } from "@/components/whisly/StripeCheckoutButton";
 import { Button } from "@/components/ui/button";
 import { GradientButton } from "@/components/whisly/fields";
@@ -78,6 +78,8 @@ function Credits() {
         {method === "payoneer" && <PayoneerFlow pack={pack} />}
         {method === "crypto" && <CryptoFlow pack={pack} />}
       </section>
+
+      <PaymentMarksRow className="mt-10" label={t("payMethods")} />
     </main>
   );
 }
@@ -162,7 +164,8 @@ function CryptoFlow({ pack }: { pack: PackId }) {
       <p className="text-sm text-muted-foreground">{t("cryptoInstructions")} <b className="text-foreground">${CREDIT_PACKS[pack].price} USD</b></p>
       {(Object.keys(CRYPTO_WALLETS) as CryptoNetwork[]).map((item) => (
         <button key={item} onClick={() => setNetwork(item)} className={cn("w-full rounded-3xl border-2 bg-card p-4 text-start shadow-soft", network === item ? "border-primary" : "border-transparent")}>
-          <p className="font-semibold">{CRYPTO_WALLETS[item].label}</p>
+          <CryptoWalletMark network={item} className="h-5" />
+          <p className="mt-2 font-semibold">{CRYPTO_WALLETS[item].label}</p>
           <div className="mt-1 flex items-center gap-2">
             <code className="flex-1 break-all text-xs text-muted-foreground">{CRYPTO_WALLETS[item].address}</code>
             <span role="button" tabIndex={0} aria-label={t("crCopy")} onClick={(event) => { event.stopPropagation(); void navigator.clipboard.writeText(CRYPTO_WALLETS[item].address).then(() => toast.success(t("copied"))); }} className="rounded-full p-2 text-primary hover:bg-secondary"><Copy className="size-4" /></span>
