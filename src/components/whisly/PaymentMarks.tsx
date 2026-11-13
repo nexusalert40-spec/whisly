@@ -8,7 +8,7 @@ import type { CryptoNetwork } from "@/lib/plans";
 const LTR = { direction: "ltr", unicodeBidi: "isolate" } as const;
 const WORD = "Arial, Helvetica, sans-serif";
 
-export function StripeMark({ className }: { className?: string }) {
+export function StripeMark({ className }: { className?: string | undefined }) {
   return (
     <svg viewBox="0 0 80 26" className={cn("h-5 w-auto", className)} role="img" aria-label="Stripe" style={LTR}>
       <path
@@ -23,7 +23,7 @@ export function StripeMark({ className }: { className?: string }) {
   );
 }
 
-export function PayoneerMark({ className }: { className?: string }) {
+export function PayoneerMark({ className }: { className?: string | undefined }) {
   return (
     <svg viewBox="0 0 116 26" className={cn("h-5 w-auto", className)} role="img" aria-label="Payoneer" style={LTR}>
       <path d="M2.6 20C7.6 6 19 2 28 7.4" fill="none" stroke="#FF4800" strokeWidth="4.2" strokeLinecap="round" />
@@ -35,7 +35,7 @@ export function PayoneerMark({ className }: { className?: string }) {
   );
 }
 
-export function BinanceMark({ className }: { className?: string }) {
+export function BinanceMark({ className }: { className?: string | undefined }) {
   return (
     <svg viewBox="0 0 104 26" className={cn("h-5 w-auto", className)} role="img" aria-label="Binance" style={LTR}>
       <g fill="#F0B90B" transform="translate(0 1)">
@@ -52,7 +52,7 @@ export function BinanceMark({ className }: { className?: string }) {
   );
 }
 
-export function TrustWalletMark({ className }: { className?: string }) {
+export function TrustWalletMark({ className }: { className?: string | undefined }) {
   return (
     <svg viewBox="0 0 131 26" className={cn("h-5 w-auto", className)} role="img" aria-label="Trust Wallet" style={LTR}>
       <defs>
