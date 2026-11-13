@@ -2,7 +2,7 @@
 - [ ] Homepage conversion: country-specific public audio previews — needs approved sample recordings and their countries; never expose private member audio.
 - [x] Homepage conversion: replaced unavailable store badges with disclosed email waitlist requests; added truthful privacy FAQ including temporary draft lifetime. Verified FAQ, legal link, install feedback and layouts in Arabic/English on phone/desktop; 4 relevant tests pass.
 - [x] Nov 8 review: inspected all content pages, removed pre-launch wording, required explicit registration/onboarding agreement, fixed hydration, recorder cleanup, profile like/save and message/notification errors. Passed 19 tests and real recording → playback → publish → save/reload → delete/reload; saved unchanged profile; checked phone/desktop layouts.
-- [ ] Full payment/payout checks — blocked by provider credentials and withdrawal conversion/minimum/fee decisions.
+- [ ] Full payment/payout checks — Stripe connection and session creation verified; real fulfilment needs an identified test account, and withdrawals still need conversion/minimum/fee decisions.
 - [ ] Two-user messaging delivery/admin approval checks — no identified second test account or approved admin available; existing inbox/thread rendering checked.
 - [ ] Destructive account-security checks (password/email changes, logout-all, account deletion) — intentionally not executed against the real owner account; needs a dedicated test account.
 - [x] Legal terms/privacy page
