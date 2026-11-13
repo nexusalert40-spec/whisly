@@ -9,7 +9,7 @@ export function StripeMark({ className = "h-5" }: { className?: string }) {
 
 export function BinanceMark({ className = "h-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 116 26" className={className} role="img" aria-label="Binance">
+    <svg viewBox="0 0 116 26" dir="ltr" className={className} role="img" aria-label="Binance">
       <g fill="#F0B90B" transform="translate(1 1)">
         <path d="m12 0 4 4-4 4-4-4 4-4Zm0 16 4 4-4 4-4-4 4-4ZM4 8l4 4-4 4-4-4 4-4Zm16 0 4 4-4 4-4-4 4-4Z" />
         <path d="m12 8 4 4-4 4-4-4 4-4Z" />
