@@ -77,29 +77,3 @@ export function TrustWalletMark({ className }: { className?: string }) {
 export function CryptoWalletMark({ network, className }: { network: CryptoNetwork; className?: string }) {
   return network === "btc" ? <TrustWalletMark className={className} /> : <BinanceMark className={className} />;
 }
-
-/** Stripe, Payoneer, Binance and Trust Wallet shown together as one row. */
-export function PaymentMarksRow({ className, label }: { className?: string; label?: string }) {
-  return (
-    <div dir="ltr" aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <StripeMark className="h-5" />
-      </span>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <PayoneerMark className="h-5" />
-      </span>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <BinanceMark className="h-5" />
-      </span>
-      <span className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-        <TrustWalletMark className="h-5" />
-      </span>
-    </div>
-  );
-}
-
-/** Wallet label -> mark, used by the crypto flow so each wallet carries its own brand. */
-export const WALLET_MARKS: Record<keyof typeof CRYPTO_WALLETS, (p: { className?: string }) => JSX.Element> = {
-  eth_arbitrum: BinanceMark,
-  btc: TrustWalletMark,
-};
