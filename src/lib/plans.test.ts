@@ -17,7 +17,7 @@ describe("plans & limits", () => {
   });
 });
 
-import { CREDIT_PACKS, CRYPTO_WALLETS, isValidTxHash } from "./plans";
+import { CREDIT_PACKS, CRYPTO_WALLETS, PAYONEER_URL, isValidTxHash } from "./plans";
 describe("credits & crypto", () => {
   it("credit pack 100 keeps its agreed credits and price", () => {
     expect(CREDIT_PACKS.pack_100.credits).toBe(100);
@@ -33,6 +33,9 @@ describe("credits & crypto", () => {
   });
   it("every credit pack uses a Stripe price", () => {
     expect(Object.values(CREDIT_PACKS).every((pack) => pack.priceId.startsWith("price_"))).toBe(true);
+  });
+  it("uses the supplied Payoneer checkout link", () => {
+    expect(PAYONEER_URL).toBe("https://link.payoneer.com/Token?t=50BCB12FA8A3454EB4F8505B9A23A085&src=pl");
   });
   it("wallet addresses", () => {
     expect(CRYPTO_WALLETS.eth_arbitrum.address).toBe("0x753Db4F99846DAfc585bcA3cA124821d0D7dF63F");
