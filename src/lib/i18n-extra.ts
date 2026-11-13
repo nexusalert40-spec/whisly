@@ -1863,7 +1863,7 @@ export const EXTRA: Record<string, Record<string, string>> = {
 "lpFooter": "لكل صوت حكاية. شبكة تواصل صوتية لأشخاص حقيقيين.",
 "lpJoinUs": "انضم إلينا",
 "lpAbout": "من نحن",
-"fdKicker": "الشخص الذي stands behind Whisly",
+"fdKicker": "الشخص وراء Whisly",
 "fdName": "Bensaha S. A.",
 "fdRole": "المؤسس والمالك الوحيد",
 "fdTitle": "أصوات حقيقية. قصص محلية. هدف واحد يجمعنا.",
