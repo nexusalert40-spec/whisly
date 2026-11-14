@@ -14,6 +14,14 @@ import { displayNames } from "@/lib/social";
 import { useI18n } from "@/lib/i18n";
 import { CREDIT_USD_VALUE, WITHDRAWAL_MINIMUM_CREDITS, withdrawalUsd } from "@/lib/plans";
 
+const WITHDRAWAL_STATUS_KEYS = {
+  pending: "withdrawalStatus_pending",
+  approved: "withdrawalStatus_approved",
+  payout_pending: "withdrawalStatus_payout_pending",
+  paid: "withdrawalStatus_paid",
+  rejected: "withdrawalStatus_rejected",
+} as const;
+
 export const Route = createFileRoute("/_authenticated/wallet")({
   head: () => ({
     meta: [
@@ -157,7 +165,7 @@ function WalletPage() {
         <ul className="mt-3 space-y-3">
           {!withdrawals?.length && <li className="rounded-3xl bg-card p-5 text-sm text-muted-foreground shadow-soft">{t("noWithdrawals")}</li>}
           {withdrawals?.map((request) => <li key={request.id} className="rounded-3xl bg-card p-5 shadow-soft">
-            <div className="flex items-center justify-between gap-3"><span className="font-bold">${Number(request.amount_usd).toFixed(2)} USD</span><span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">{t(`withdrawalStatus_${request.status}`)}</span></div>
+            <div className="flex items-center justify-between gap-3"><span className="font-bold">${Number(request.amount_usd).toFixed(2)} USD</span><span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">{t(WITHDRAWAL_STATUS_KEYS[request.status as keyof typeof WITHDRAWAL_STATUS_KEYS] ?? "withdrawalStatus_pending")}</span></div>
             <p className="mt-2 text-xs text-muted-foreground">{new Date(request.created_at).toLocaleString()}</p>
             {request.fee_usd !== null && <p className="mt-3 text-sm">{t("actualFee")}: ${Number(request.fee_usd).toFixed(2)} · {t("netPayout")}: ${(Number(request.amount_usd) - Number(request.fee_usd)).toFixed(2)}</p>}
             {request.status === "approved" && <div className="mt-4"><p className="text-sm leading-6 text-muted-foreground">{t("confirmFeeQuote")}</p><div className="mt-3 flex gap-2"><Button onClick={() => quote.mutate({ id: request.id, accept: true })} disabled={quote.isPending}>{t("acceptFee")}</Button><Button variant="outline" onClick={() => quote.mutate({ id: request.id, accept: false })} disabled={quote.isPending}>{t("declineFee")}</Button></div></div>}

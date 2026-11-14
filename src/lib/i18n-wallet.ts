@@ -18,7 +18,7 @@ export const WALLET_EN = {
   projectSupportBody: "Choose an open amount from $1 to $100 and support the project with Stripe, Payoneer, Binance or Trust Wallet.",
   supportAmount: "Your support amount",
   supportAmountInvalid: "Enter a whole-dollar amount from $1 to $100.",
-  supportStripeNote: "Your ${amount} USD support opens in secure Stripe Checkout. Any tax is shown before you pay.",
+  supportStripeNote: "Your {amount} USD support opens in secure Stripe Checkout. Any tax is shown before you pay.",
   supportPayoneerNote: "Choose ${amount} USD in Payoneer. Payoneer support is external and is not verified automatically by Whisly.",
   supportCryptoNote: "Send any amount you choose using the correct network. Crypto transfers are irreversible; check the wallet and network carefully.",
   supportNoBenefits: "Voluntary project support only — no credits, Premium membership, cash value or automatic payment verification is included.",
