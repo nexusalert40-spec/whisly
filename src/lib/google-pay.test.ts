@@ -7,7 +7,7 @@ describe("official Google Pay TEST configuration", () => {
     expect(GOOGLE_PAY_SCRIPT).toBe("https://pay.google.com/gp/p/js/pay.js");
     expect(GOOGLE_PAY_ENVIRONMENT).toBe("TEST");
     expect(request.merchantInfo.merchantName).toBe("Whisly");
-    expect(request.transactionInfo.totalPrice).toBe({ month_1: "4.99", month_6: "19.99", year_1: "34.99" }[planId]);
+    expect(request.transactionInfo!.totalPrice).toBe({ month_1: "4.99", month_6: "19.99", year_1: "34.99" }[planId]);
     expect(request.allowedPaymentMethods[0]?.tokenizationSpecification?.parameters).toMatchObject({ gateway: "example" });
   });
 });
