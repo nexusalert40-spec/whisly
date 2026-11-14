@@ -101,7 +101,7 @@ const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string | undefined
   trustwallet: TrustWalletMark,
 };
 
-/** Stripe, Payoneer, Binance and Trust Wallet shown together as one row. */
+/** Supported payment marks shown together; Google Pay is always labelled TEST. */
 export function PaymentMarksRow({ className, label }: { className?: string | undefined; label?: string | undefined }) {
   return (
     <div dir="ltr" aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
