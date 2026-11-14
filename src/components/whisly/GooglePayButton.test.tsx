@@ -31,6 +31,7 @@ describe("Official Google Pay TEST button", () => {
       button.textContent = "Official Google Pay button";
       return button;
     });
+    mocks.isReadyToPay.mockReset().mockResolvedValue({ result: true });
     mocks.loadPaymentData.mockReset().mockResolvedValue({
       apiVersion: 2,
       apiVersionMinor: 0,
