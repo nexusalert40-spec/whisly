@@ -1,3 +1,4 @@
+/// <reference types="googlepay" />
 import type { PlanId } from "./plans";
 import { PLANS } from "./plans";
 

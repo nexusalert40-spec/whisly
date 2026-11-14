@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, ExternalLink, Heart } from "lucide-react";
@@ -74,7 +74,7 @@ export function ProjectSupport() {
   );
 }
 
-function MethodButton({ active, onClick, label, children }: { active: boolean; onClick: () => void; label: string; children: React.ReactNode }) {
+function MethodButton({ active, onClick, label, children }: { active: boolean; onClick: () => void; label: string; children: ReactNode }) {
   return <button type="button" aria-label={label} aria-pressed={active} onClick={onClick} className={cn("flex h-11 items-center justify-center rounded-2xl px-2", active ? "bg-card text-foreground shadow-soft" : "text-muted-foreground")}>{children}</button>;
 }
 
