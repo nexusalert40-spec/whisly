@@ -78,6 +78,13 @@
       "when": 1794588239989,
       "tag": "0010_add_stripe_and_payoneer_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794653269009,
+      "tag": "0011_add_owner_controls_wallets_and_support",
+      "breakpoints": true
     }
   ]
 }
