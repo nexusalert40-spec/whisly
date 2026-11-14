@@ -1,4 +1,8 @@
 # Whisly Phase 2
+- [ ] Nov 14: official Google Pay TEST button for all three upgrade plans, with truthful test-only receipt (no real upgrade)
+- [ ] Nov 14: homepage open-amount project support across available payment methods, with clear test/manual disclosures
+- [ ] Nov 14: owner-only controls for upgrades, credit sales, gifts and member bans; admin identity still needs confirmation
+- [ ] Nov 14: member wallet balances and credit transfers using the user-declared value 1 Whisly = USD 1; cash withdrawal scope needs confirmation
 - [ ] Homepage conversion: country-specific public audio previews — needs approved sample recordings and their countries; never expose private member audio.
 - [x] Homepage conversion: replaced unavailable store badges with disclosed email waitlist requests; added truthful privacy FAQ including temporary draft lifetime. Verified FAQ, legal link, install feedback and layouts in Arabic/English on phone/desktop; 4 relevant tests pass.
 - [x] Nov 8 review: inspected all content pages, removed pre-launch wording, required explicit registration/onboarding agreement, fixed hydration, recorder cleanup, profile like/save and message/notification errors. Passed 19 tests and real recording → playback → publish → save/reload → delete/reload; saved unchanged profile; checked phone/desktop layouts.
