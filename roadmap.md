@@ -6,7 +6,7 @@
 - [ ] Homepage conversion: country-specific public audio previews — needs approved sample recordings and their countries; never expose private member audio.
 - [x] Homepage conversion: replaced unavailable store badges with disclosed email waitlist requests; added truthful privacy FAQ including temporary draft lifetime. Verified FAQ, legal link, install feedback and layouts in Arabic/English on phone/desktop; 4 relevant tests pass.
 - [x] Nov 8 review: inspected all content pages, removed pre-launch wording, required explicit registration/onboarding agreement, fixed hydration, recorder cleanup, profile like/save and message/notification errors. Passed 19 tests and real recording → playback → publish → save/reload → delete/reload; saved unchanged profile; checked phone/desktop layouts.
-- [ ] Full payment/payout checks — Stripe connection and session creation verified; real fulfilment needs an identified test account, and withdrawals still need conversion/minimum/fee decisions.
+- [ ] Full payment/payout checks — conversion, $100 minimum and variable-fee rules are implemented; Stripe currently reports that the account cannot make live charges, and signed-in fulfilment/withdrawal checks need the owner account or an identified test account.
 - [ ] Two-user messaging delivery/admin approval checks — no identified second test account or approved admin available; existing inbox/thread rendering checked.
 - [ ] Destructive account-security checks (password/email changes, logout-all, account deletion) — intentionally not executed against the real owner account; needs a dedicated test account.
 - [x] Legal terms/privacy page
@@ -17,13 +17,13 @@
 - [x] Made Binance visible for credit purchases and added direct site-support wallet with a clear no-credit disclosure; exact-address copy, English/Arabic and RTL verified
 - [x] Stripe, Payoneer, Binance and Trust Wallet brand marks shown together (homepage partners strip, credits page) and each crypto wallet row carries its own mark; marks tested, homepage strip verified in English
 - [ ] Signed-in payment-return, admin-review and export browser verification — needs an identified test account/admin; live Stripe session creation/expiry, localized copy and provider tax setup verified; no real-money charge test
-- [ ] First admin account — waiting on which email should be admin
+- [ ] First admin account — nexusalert40@gmail.com must register/sign in; the owner role is assigned only to that email at signup
 - [ ] First ad campaign — direction, image headline and all four final images approved; platform copy next; account connection declined, tracking and spend approval pending
 - [ ] Publish to whisly.lovable.app — re-publish requested 2026-11-02 15:07 UTC; confirm the deploy finished and the URL serves
 
 # Account & wallet upgrade (Nov 3)
 - [x] Phase 1: account menu, personal info + privacy toggles, privacy & security (password, email, verify, log out everywhere, data export, delete account)
 - [ ] Phase 2: My Recordings (drafts, archive, edit, stats)
-- [ ] Phase 3: wallet (credits → cash), payment methods, withdrawal requests + admin approval — needs minimum withdrawal, fee and credit-to-dollar rate
+- [x] Phase 3: wallet, gift-credit withdrawals, transfers, member quote acceptance and manual owner payout review implemented; signed-in end-to-end verification remains with the payment checks above
 - [ ] Phase 4: follow/block/report users, message search, notification preferences, activity insights
 - [ ] Phase 5: discover, trending, search, help center, admin moderation tools
