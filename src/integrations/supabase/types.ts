@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_controls: {
+        Row: {
+          credits_enabled: boolean
+          gifts_enabled: boolean
+          id: boolean
+          updated_at: string
+          upgrades_enabled: boolean
+        }
+        Insert: {
+          credits_enabled?: boolean
+          gifts_enabled?: boolean
+          id?: boolean
+          updated_at?: string
+          upgrades_enabled?: boolean
+        }
+        Update: {
+          credits_enabled?: boolean
+          gifts_enabled?: boolean
+          id?: boolean
+          updated_at?: string
+          upgrades_enabled?: boolean
+        }
+        Relationships: []
+      }
+      credit_transfers: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          recipient_id: string
+          sender_id: string
+          story_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          recipient_id: string
+          sender_id: string
+          story_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          recipient_id?: string
+          sender_id?: string
+          story_id?: string | null
+        }
+        Relationships: []
+      }
       crypto_payments: {
         Row: {
           created_at: string
@@ -72,6 +123,35 @@ export type Database = {
             columns: ["story_id"]
             isOneToOne: false
             referencedRelation: "stories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_bans: {
+        Row: {
+          banned_by: string | null
+          created_at: string
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          banned_by?: string | null
+          created_at?: string
+          reason?: string
+          user_id: string
+        }
+        Update: {
+          banned_by?: string | null
+          created_at?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_bans_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -256,6 +336,7 @@ export type Database = {
           show_support_activity: boolean
           subscription_expiry_date: string | null
           username: string | null
+          withdrawable_credits: number
         }
         Insert: {
           account_level?: string
@@ -282,6 +363,7 @@ export type Database = {
           show_support_activity?: boolean
           subscription_expiry_date?: string | null
           username?: string | null
+          withdrawable_credits?: number
         }
         Update: {
           account_level?: string
@@ -308,6 +390,7 @@ export type Database = {
           show_support_activity?: boolean
           subscription_expiry_date?: string | null
           username?: string | null
+          withdrawable_credits?: number
         }
         Relationships: []
       }
@@ -464,6 +547,42 @@ export type Database = {
         }
         Relationships: []
       }
+      support_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          id: string
+          processed_at: string | null
+          status: string
+          stripe_payment_intent: string | null
+          stripe_session_id: string
+          supporter_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          id?: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id: string
+          supporter_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string
+          supporter_id?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -482,11 +601,51 @@ export type Database = {
         }
         Relationships: []
       }
+      withdrawal_requests: {
+        Row: {
+          amount_usd: number
+          created_at: string
+          credits: number
+          fee_usd: number | null
+          id: string
+          payout_details: string
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount_usd: number
+          created_at?: string
+          credits: number
+          fee_usd?: number | null
+          id?: string
+          payout_details: string
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount_usd?: number
+          created_at?: string
+          credits?: number
+          fee_usd?: number | null
+          id?: string
+          payout_details?: string
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      accept_withdrawal_quote: {
+        Args: { _accept: boolean; _id: string }
+        Returns: undefined
+      }
       can_message: { Args: { _recipient: string }; Returns: boolean }
       current_user_country: { Args: never; Returns: string }
       ensure_profile: { Args: never; Returns: undefined }
@@ -513,6 +672,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      mark_withdrawal_paid: { Args: { _id: string }; Returns: undefined }
       recent_activity: {
         Args: never
         Returns: {
@@ -523,6 +683,10 @@ export type Database = {
         }[]
       }
       record_play: { Args: { _story_id: string }; Returns: undefined }
+      request_withdrawal: {
+        Args: { _amount: number; _payout_details: string }
+        Returns: string
+      }
       review_crypto_payment: {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
@@ -530,6 +694,18 @@ export type Database = {
       review_payoneer_payment: {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
+      }
+      review_withdrawal: {
+        Args: { _approve: boolean; _fee: number; _id: string }
+        Returns: undefined
+      }
+      set_app_controls: {
+        Args: { _credits: boolean; _gifts: boolean; _upgrades: boolean }
+        Returns: undefined
+      }
+      transfer_credits: {
+        Args: { _amount: number; _recipient_id: string }
+        Returns: number
       }
       username_available: { Args: { _username: string }; Returns: boolean }
     }
