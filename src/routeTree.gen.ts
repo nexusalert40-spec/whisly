@@ -17,6 +17,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SupportReturnRouteImport } from './routes/support-return'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
@@ -28,6 +29,7 @@ import { Route as AuthenticatedPaymentReturnRouteImport } from './routes/_authen
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedRecordRouteImport } from './routes/_authenticated/record'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
+import { Route as AuthenticatedWalletRouteImport } from './routes/_authenticated/wallet'
 import { Route as AuthenticatedAccountPersonalRouteImport } from './routes/_authenticated/account_.personal'
 import { Route as AuthenticatedAccountSecurityRouteImport } from './routes/_authenticated/account_.security'
 
@@ -68,6 +70,11 @@ const SignupRoute = SignupRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportReturnRoute = SupportReturnRouteImport.update({
+  id: '/support-return',
+  path: '/support-return',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -127,6 +134,11 @@ const AuthenticatedUpgradeRoute = AuthenticatedUpgradeRouteImport.update({
   path: '/upgrade',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedWalletRoute = AuthenticatedWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAccountPersonalRoute =
   AuthenticatedAccountPersonalRouteImport.update({
     id: '/account_/personal',
@@ -148,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/support-return': typeof SupportReturnRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/credits': typeof AuthenticatedCreditsRoute
@@ -159,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
+  '/wallet': typeof AuthenticatedWalletRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -170,6 +184,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/support-return': typeof SupportReturnRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/credits': typeof AuthenticatedCreditsRoute
@@ -181,6 +196,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
+  '/wallet': typeof AuthenticatedWalletRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -194,6 +210,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/support-return': typeof SupportReturnRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
@@ -205,6 +222,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/record': typeof AuthenticatedRecordRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
+  '/_authenticated/wallet': typeof AuthenticatedWalletRoute
   '/_authenticated/account_/personal': typeof AuthenticatedAccountPersonalRoute
   '/_authenticated/account_/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -218,6 +236,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/sitemap.xml'
+    | '/support-return'
     | '/account'
     | '/admin'
     | '/credits'
@@ -229,6 +248,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/record'
     | '/upgrade'
+    | '/wallet'
     | '/account/personal'
     | '/account/security'
   fileRoutesByTo: FileRoutesByTo
@@ -240,6 +260,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/sitemap.xml'
+    | '/support-return'
     | '/account'
     | '/admin'
     | '/credits'
@@ -251,6 +272,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/record'
     | '/upgrade'
+    | '/wallet'
     | '/account/personal'
     | '/account/security'
   id:
@@ -263,6 +285,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/sitemap.xml'
+    | '/support-return'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/credits'
@@ -274,6 +297,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/record'
     | '/_authenticated/upgrade'
+    | '/_authenticated/wallet'
     | '/_authenticated/account_/personal'
     | '/_authenticated/account_/security'
   fileRoutesById: FileRoutesById
@@ -287,6 +311,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SupportReturnRoute: typeof SupportReturnRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -345,6 +370,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support-return': {
+      id: '/support-return'
+      path: '/support-return'
+      fullPath: '/support-return'
+      preLoaderRoute: typeof SupportReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -424,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUpgradeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/wallet': {
+      id: '/_authenticated/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof AuthenticatedWalletRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/account_/personal': {
       id: '/_authenticated/account_/personal'
       path: '/account/personal'
@@ -453,6 +492,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedRecordRoute: typeof AuthenticatedRecordRoute
   AuthenticatedUpgradeRoute: typeof AuthenticatedUpgradeRoute
+  AuthenticatedWalletRoute: typeof AuthenticatedWalletRoute
   AuthenticatedAccountPersonalRoute: typeof AuthenticatedAccountPersonalRoute
   AuthenticatedAccountSecurityRoute: typeof AuthenticatedAccountSecurityRoute
 }
@@ -469,6 +509,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedRecordRoute: AuthenticatedRecordRoute,
   AuthenticatedUpgradeRoute: AuthenticatedUpgradeRoute,
+  AuthenticatedWalletRoute: AuthenticatedWalletRoute,
   AuthenticatedAccountPersonalRoute: AuthenticatedAccountPersonalRoute,
   AuthenticatedAccountSecurityRoute: AuthenticatedAccountSecurityRoute,
 }
@@ -485,6 +526,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SupportReturnRoute: SupportReturnRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

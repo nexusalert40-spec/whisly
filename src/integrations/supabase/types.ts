@@ -707,6 +707,10 @@ export type Database = {
         Args: { _amount: number; _recipient_id: string }
         Returns: number
       }
+      transfer_credits_by_username: {
+        Args: { _amount: number; _username: string }
+        Returns: number
+      }
       username_available: { Args: { _username: string }; Returns: boolean }
     }
     Enums: {

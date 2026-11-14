@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { languageForCountry } from "./country-language";
 import { EXTRA } from "./i18n-extra";
 import { ACCOUNT_EN } from "./i18n-account";
+import { WALLET_EN, WALLET_TR } from "./i18n-wallet";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧" },
@@ -21,6 +22,7 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]["code"];
 
 const en = {
+  ...WALLET_EN,
   rcUnsupported: "Recording isn't supported in this browser",
   rcMicDenied: "Microphone access was denied",
   rcCantPlay: "Can't play this recording",
@@ -176,7 +178,7 @@ const en = {
   socialReadDone: "Notifications marked as read",
   retry: "Try again",
   legalTitle: "Privacy Policy & Terms of Use",
-  legalUpdated: "Last updated: November 8, 2026",
+  legalUpdated: "Last updated: November 14, 2026",
   legalIntro: "These Terms of Use and Privacy Policy govern your access to Whisly, a voice-story community. Please read both documents before registering. Select I Agree to proceed to registration, or I Do Not Agree to leave Whisly.",
   legalReview: "These terms apply to the active Whisly service. Your mandatory rights under applicable law remain protected.",
   legalTerms: "Terms of Use",
@@ -202,7 +204,7 @@ const en = {
   terms7Title: "7. Reporting, moderation and objections",
   terms7Body: "We may review reports and restrict or remove content or accounts where reasonably necessary to enforce these Terms, protect users, or comply with law. We do not guarantee review of every story before publication. To report abuse, infringement, or object to a decision, email the contact below with the relevant story or account, the reason, and supporting information. For intellectual-property complaints, identify the protected work, disputed material, your authority to act, and accurate contact details. We may request further information and will consider objections subject to applicable law.",
   terms8Title: "8. Purchases, memberships, credits and gifts",
-  terms8Body: "Only features available in the current checkout can be purchased. Before payment, review the price, currency, taxes where applicable, duration, benefits, and any renewal terms. No recurring charge is authorized unless expressly disclosed and accepted. Payment processing is performed by the payment provider shown at checkout under its own terms. A payment is completed only after server verification. Credits and virtual gifts are active features; their pack price and permitted use are disclosed before purchase. Credits are not legal tender, bank deposits, investments, or a promise of cash redemption. Creator support is tracked through verified credit gifts and does not itself guarantee a cash payout to a creator. Do not purchase assuming an undisclosed payout, conversion rate, or future feature.",
+  terms8Body: "Only features available in the current checkout can be purchased. Before payment, review the price, currency, taxes where applicable, duration, benefits, and any renewal terms. No recurring charge is authorized unless expressly disclosed and accepted. Payment processing is performed by the provider shown at checkout under its own terms, and fulfilment requires server verification. Credits are not legal tender, bank deposits, or investments. Purchased credits are for in-app transfers and gifts and do not directly promise cash redemption. Credits received as gifts are eligible for manual withdrawal review at 1 Whisly = 1 USD, with a minimum request of 100 USD. Requests are subject to balance, fraud, legal and payout checks. The actual fee and net payout are disclosed before the member accepts a manual payout; no payout is automatic. Declined or rejected requests return the held gift credits.",
   terms9Title: "9. Refunds and payment disputes",
   terms9Body: "For duplicate, incorrect, unauthorized, or failed purchases, contact us with the transaction reference, without sending card details. Refunds, cancellations, withdrawal rights, and any exceptions for digital services are governed by applicable law and the terms disclosed at checkout. Nothing here excludes statutory refunds or consumer remedies. Refund processing may depend on the payment provider. We may investigate disputed or fraudulent transactions, but legitimate complaints and statutory rights remain protected.",
   terms10Title: "10. Whisly intellectual property and third parties",
@@ -354,7 +356,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("whisly-lang-manual");
     setLangState(l);
   }, []);
-  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? en[k], [lang]);
+  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? (WALLET_TR[lang]?.[k] as string | undefined) ?? en[k], [lang]);
   return <I18nCtx.Provider value={{ lang, setLang, applyCountry, t }}>{children}</I18nCtx.Provider>;
 }
 

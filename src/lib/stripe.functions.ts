@@ -3,7 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import type Stripe from "stripe";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { CREDIT_PACKS, PLANS, type PackId, type PlanId } from "./plans";
+import { CREDIT_PACKS, PLANS, SUPPORT_PRICE_ID, normaliseWholeSupportAmount, type PackId, type PlanId } from "./plans";
 import { stripeSubtotalMatches } from "./payment-validation";
 
 async function stripeClient() {
@@ -56,12 +56,20 @@ async function createCheckout(userId: string, kind: "credits" | "upgrade", itemI
 export const createCreditsCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ packId: z.enum(["pack_100", "pack_550", "pack_1200"]) }).parse(d))
-  .handler(async ({ data, context }) => createCheckout(context.userId, "credits", data.packId, requestOrigin()));
+  .handler(async ({ data, context }) => {
+    const { data: controls } = await context.supabase.from("app_controls").select("credits_enabled").eq("id", true).maybeSingle();
+    if (controls && !controls.credits_enabled) throw new Error("Credit purchases are currently disabled");
+    return createCheckout(context.userId, "credits", data.packId, requestOrigin());
+  });
 
 export const createUpgradeCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ planId: z.enum(["month_1", "month_6", "year_1"]) }).parse(d))
-  .handler(async ({ data, context }) => createCheckout(context.userId, "upgrade", data.planId, requestOrigin()));
+  .handler(async ({ data, context }) => {
+    const { data: controls } = await context.supabase.from("app_controls").select("upgrades_enabled").eq("id", true).maybeSingle();
+    if (controls && !controls.upgrades_enabled) throw new Error("Upgrades are currently disabled");
+    return createCheckout(context.userId, "upgrade", data.planId, requestOrigin());
+  });
 
 /** Verify the paid Stripe session before releasing credits or membership time. */
 export const verifyStripePayment = createServerFn({ method: "POST" })
@@ -97,4 +105,52 @@ export const verifyStripePayment = createServerFn({ method: "POST" })
     });
     if (error) throw new Error("Could not fulfil the payment");
     return { ok: true, kind };
+  });
+
+/** Public project support: a whole-dollar quantity of a tracked $1 Stripe price. */
+export const createSupportCheckout = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => z.object({ amount: z.number().int().min(1).max(100) }).parse(d))
+  .handler(async ({ data }) => {
+    const amount = normaliseWholeSupportAmount(data.amount);
+    if (!amount) throw new Error("Choose a whole-dollar amount from 1 to 100");
+    const stripe = await stripeClient();
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      client_reference_id: "project-support",
+      line_items: [{ price: SUPPORT_PRICE_ID, quantity: amount }],
+      metadata: { kind: "project_support" },
+      payment_intent_data: { metadata: { kind: "project_support" } },
+      success_url: `${requestOrigin()}/support-return?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${requestOrigin()}/#support`,
+    });
+    if (!session.url) throw new Error("Stripe did not return a checkout URL");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("support_payments").insert({ amount, stripe_session_id: session.id });
+    if (error) throw new Error("Could not record the support checkout");
+    return { url: session.url };
+  });
+
+/** Return only the limited receipt for this exact support session; never expose account data. */
+export const verifySupportPayment = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => z.object({ sessionId: z.string().min(8).max(200) }).parse(d))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: payment } = await supabaseAdmin.from("support_payments").select("amount,currency,status").eq("stripe_session_id", data.sessionId).maybeSingle();
+    if (!payment) throw new Error("Support payment not found");
+    if (payment.status === "completed") return { ok: true, amount: Number(payment.amount), currency: payment.currency };
+    const stripe = await stripeClient();
+    const session = await stripe.checkout.sessions.retrieve(data.sessionId);
+    if (session.metadata?.["kind"] !== "project_support") throw new Error("Not a project-support payment");
+    if (!stripeSubtotalMatches(session.amount_subtotal, session.currency, Number(payment.amount), payment.currency)) {
+      await supabaseAdmin.from("support_payments").update({ status: "amount_mismatch" }).eq("stripe_session_id", data.sessionId);
+      throw new Error("Support amount does not match");
+    }
+    if (session.status !== "complete" || session.payment_status !== "paid") throw new Error("Support payment is not complete");
+    const { error } = await supabaseAdmin.from("support_payments").update({
+      status: "completed",
+      stripe_payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? "",
+      processed_at: new Date().toISOString(),
+    }).eq("stripe_session_id", data.sessionId);
+    if (error) throw new Error("Could not confirm support");
+    return { ok: true, amount: Number(payment.amount), currency: payment.currency };
   });

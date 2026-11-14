@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GradientButton } from "./fields";
 import { useProfile } from "@/hooks/use-profile";
+import { useAppControls } from "@/hooks/use-app-controls";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ export function SupportDialog({ storyId, title, open, onOpenChange }: { storyId:
   const qc = useQueryClient();
   const [amount, setAmount] = useState(50);
   const [loading, setLoading] = useState(false);
+  const { data: controls } = useAppControls();
   const balance = profile?.credits ?? 0;
 
   async function gift() {
@@ -41,6 +43,7 @@ export function SupportDialog({ storyId, title, open, onOpenChange }: { storyId:
           <DialogDescription className="text-center">“{title}”</DialogDescription>
         </DialogHeader>
         <p className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground"><Coins className="size-4 text-primary" /> {t("credits")}: <b className="text-foreground">{balance}</b></p>
+        {controls && !controls.gifts_enabled ? <p className="rounded-2xl bg-secondary p-4 text-center text-sm">{t("giftsDisabled")}</p> : <>
         <div className="grid grid-cols-4 gap-2">
           {PRESETS.map((p) => (
             <button key={p} onClick={() => setAmount(p)} className={cn("rounded-full py-2.5 font-semibold", amount === p ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground")}>{p}</button>
@@ -51,6 +54,7 @@ export function SupportDialog({ storyId, title, open, onOpenChange }: { storyId:
         ) : (
           <GradientButton onClick={gift} loading={loading}>{t("giftCredits")} ({amount})</GradientButton>
         )}
+        </>}
       </DialogContent>
     </Dialog>
   );

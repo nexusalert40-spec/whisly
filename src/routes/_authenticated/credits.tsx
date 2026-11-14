@@ -11,6 +11,7 @@ import { StripeCheckoutButton } from "@/components/whisly/StripeCheckoutButton";
 import { Button } from "@/components/ui/button";
 import { GradientButton } from "@/components/whisly/fields";
 import { useProfile } from "@/hooks/use-profile";
+import { useAppControls } from "@/hooks/use-app-controls";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { createCreditsCheckout } from "@/lib/stripe.functions";
@@ -40,6 +41,8 @@ function Credits() {
   const [pack, setPack] = useState<PackId>("pack_550");
   const [method, setMethod] = useState<Method>("stripe");
   const createCheckout = useServerFn(createCreditsCheckout);
+  const { data: controls } = useAppControls();
+  const creditsEnabled = controls?.credits_enabled ?? true;
 
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-12 pt-5">
@@ -53,6 +56,8 @@ function Credits() {
         <Coins className="size-4 text-primary" /> {t("credits")}: <b className="text-foreground">{profile?.credits ?? 0}</b>
       </p>
 
+      {!creditsEnabled && <p role="status" className="mt-5 rounded-3xl bg-card p-5 text-center text-sm font-medium shadow-soft">{t("creditsDisabled")}</p>}
+      {creditsEnabled && <>
       <div className="mt-5 grid grid-cols-3 gap-2">
         {(Object.keys(CREDIT_PACKS) as PackId[]).map((id) => (
           <button key={id} onClick={() => setPack(id)} className={cn("rounded-3xl border-2 bg-card p-3 text-center shadow-soft", pack === id ? "border-primary" : "border-transparent")}>
@@ -78,6 +83,7 @@ function Credits() {
         {method === "payoneer" && <PayoneerFlow pack={pack} />}
         {method === "crypto" && <CryptoFlow pack={pack} />}
       </section>
+      </>}
 
       <PaymentMarksRow className="mt-10" label={t("payMethods")} />
     </main>

@@ -11,6 +11,18 @@ export const PLANS: Record<PlanId, { label: string; days: number; price: string;
 export const SUPPORT_MIN = 1;
 export const SUPPORT_MAX = 100;
 export const SUPPORT_PRESETS = [1, 3, 5, 10];
+export const SUPPORT_PRICE_ID = "price_1UbeUwE1dMWSbrhFRORFMGqp";
+export const WITHDRAWAL_MINIMUM_CREDITS = 100;
+export const CREDIT_USD_VALUE = 1;
+
+/** Whole-dollar support uses quantity of a tracked $1 Stripe price. */
+export function normaliseWholeSupportAmount(n: number): number | null {
+  return Number.isInteger(n) && n >= SUPPORT_MIN && n <= SUPPORT_MAX ? n : null;
+}
+
+export function withdrawalUsd(credits: number): number | null {
+  return Number.isInteger(credits) && credits >= WITHDRAWAL_MINIMUM_CREDITS ? credits * CREDIT_USD_VALUE : null;
+}
 
 export const MAX_RECORDING_SECONDS = 180;
 

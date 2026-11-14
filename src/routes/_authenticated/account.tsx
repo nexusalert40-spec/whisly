@@ -53,9 +53,9 @@ function AccountMenu() {
     ],
     [
       { icon: Activity, key: "acActivity" },
-      { icon: Wallet, key: "acWallet" },
-      { icon: CreditCard, key: "acPaymentMethods" },
-      { icon: Banknote, key: "acWithdrawals" },
+      { icon: Wallet, key: "acWallet", to: "/wallet" },
+      { icon: CreditCard, key: "acPaymentMethods", to: "/credits" },
+      { icon: Banknote, key: "acWithdrawals", to: "/wallet" },
       { icon: Bookmark, key: "acSaved" },
       { icon: HandCoins, key: "acSupport" },
       { icon: Users, key: "acFollowers" },
