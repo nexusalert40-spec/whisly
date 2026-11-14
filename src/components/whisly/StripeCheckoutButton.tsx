@@ -18,15 +18,20 @@ export function StripeCheckoutButton({ checkout }: { checkout: () => Promise<{ u
       if (!url) throw new Error("Missing checkout URL");
       window.location.assign(url);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : t("stripeCheckoutFailed"));
+      const message = error instanceof Error ? error.message : t("stripeCheckoutFailed");
+      setErrorMessage(message);
+      toast.error(message);
       setBusy(false);
     }
   }
 
   return (
-    <GradientButton onClick={start} loading={busy} className="gap-3">
-      <StripeMark className="h-5" />
-      <span>{t("payWithStripe")}</span>
-    </GradientButton>
+    <div className="w-full">
+      <GradientButton onClick={start} loading={busy} className="gap-3">
+        <StripeMark className="h-5" />
+        <span>{t("payWithStripe")}</span>
+      </GradientButton>
+      {errorMessage && <p role="alert" className="mt-3 text-center text-sm font-medium text-destructive">{errorMessage}</p>}
+    </div>
   );
 }
