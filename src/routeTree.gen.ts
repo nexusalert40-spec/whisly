@@ -29,6 +29,7 @@ import { Route as AuthenticatedPaymentReturnRouteImport } from './routes/_authen
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedRecordRouteImport } from './routes/_authenticated/record'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
+import { Route as AuthenticatedWalletRouteImport } from './routes/_authenticated/wallet'
 import { Route as AuthenticatedAccountPersonalRouteImport } from './routes/_authenticated/account_.personal'
 import { Route as AuthenticatedAccountSecurityRouteImport } from './routes/_authenticated/account_.security'
 
@@ -133,6 +134,11 @@ const AuthenticatedUpgradeRoute = AuthenticatedUpgradeRouteImport.update({
   path: '/upgrade',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedWalletRoute = AuthenticatedWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAccountPersonalRoute =
   AuthenticatedAccountPersonalRouteImport.update({
     id: '/account_/personal',
@@ -166,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
+  '/wallet': typeof AuthenticatedWalletRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
+  '/wallet': typeof AuthenticatedWalletRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/record': typeof AuthenticatedRecordRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
+  '/_authenticated/wallet': typeof AuthenticatedWalletRoute
   '/_authenticated/account_/personal': typeof AuthenticatedAccountPersonalRoute
   '/_authenticated/account_/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -239,6 +248,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/record'
     | '/upgrade'
+    | '/wallet'
     | '/account/personal'
     | '/account/security'
   fileRoutesByTo: FileRoutesByTo
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/record'
     | '/upgrade'
+    | '/wallet'
     | '/account/personal'
     | '/account/security'
   id:
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/record'
     | '/_authenticated/upgrade'
+    | '/_authenticated/wallet'
     | '/_authenticated/account_/personal'
     | '/_authenticated/account_/security'
   fileRoutesById: FileRoutesById
@@ -444,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUpgradeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/wallet': {
+      id: '/_authenticated/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof AuthenticatedWalletRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/account_/personal': {
       id: '/_authenticated/account_/personal'
       path: '/account/personal'
@@ -473,6 +492,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedRecordRoute: typeof AuthenticatedRecordRoute
   AuthenticatedUpgradeRoute: typeof AuthenticatedUpgradeRoute
+  AuthenticatedWalletRoute: typeof AuthenticatedWalletRoute
   AuthenticatedAccountPersonalRoute: typeof AuthenticatedAccountPersonalRoute
   AuthenticatedAccountSecurityRoute: typeof AuthenticatedAccountSecurityRoute
 }
@@ -489,6 +509,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedRecordRoute: AuthenticatedRecordRoute,
   AuthenticatedUpgradeRoute: AuthenticatedUpgradeRoute,
+  AuthenticatedWalletRoute: AuthenticatedWalletRoute,
   AuthenticatedAccountPersonalRoute: AuthenticatedAccountPersonalRoute,
   AuthenticatedAccountSecurityRoute: AuthenticatedAccountSecurityRoute,
 }

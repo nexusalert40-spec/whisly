@@ -5,7 +5,7 @@ import { Check, Copy, ExternalLink, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { StripeCheckoutButton } from "@/components/whisly/StripeCheckoutButton";
-import { BinanceMark, CryptoWalletMark, GooglePayMark, PaymentMarksRow, PayoneerMark } from "@/components/whisly/PaymentMarks";
+import { BinanceMark, CryptoWalletMark, GooglePayMark, PaymentMarksRow, PayoneerMark, StripeMark } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
 import { CRYPTO_WALLETS, PAYONEER_URL, normaliseWholeSupportAmount, type CryptoNetwork } from "@/lib/plans";
 import { createSupportCheckout } from "@/lib/stripe.functions";
@@ -36,7 +36,7 @@ export function ProjectSupport() {
         {!parsed && <p role="alert" className="mt-2 text-sm text-destructive">{t("supportAmountInvalid")}</p>}
 
         <div className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1 rounded-3xl bg-secondary p-1.5" aria-label={t("payMethods")}>
-          <MethodButton active={method === "stripe"} onClick={() => setMethod("stripe")} label="Stripe"><span className="font-bold text-[#635BFF]">stripe</span></MethodButton>
+          <MethodButton active={method === "stripe"} onClick={() => setMethod("stripe")} label="Stripe"><StripeMark className="h-5" /></MethodButton>
           <MethodButton active={method === "payoneer"} onClick={() => setMethod("payoneer")} label="Payoneer"><PayoneerMark className="h-5" /></MethodButton>
           <MethodButton active={method === "crypto"} onClick={() => setMethod("crypto")} label="Binance"><BinanceMark className="h-5" /></MethodButton>
         </div>
