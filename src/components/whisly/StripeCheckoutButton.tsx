@@ -7,10 +7,12 @@ import { useI18n } from "@/lib/i18n";
 export function StripeCheckoutButton({ checkout }: { checkout: () => Promise<{ url: string }> }) {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   async function start() {
     if (busy) return;
     setBusy(true);
+    setErrorMessage("");
     try {
       const { url } = await checkout();
       if (!url) throw new Error("Missing checkout URL");
