@@ -37,11 +37,13 @@ describe("Official Google Pay TEST button", () => {
       apiVersionMinor: 0,
       paymentMethodData: { description: "TEST Visa •••• 1111" },
     });
-    mocks.paymentsClient.mockReset().mockImplementation(() => ({
-      createButton: mocks.createButton,
-      isReadyToPay: mocks.isReadyToPay,
-      loadPaymentData: mocks.loadPaymentData,
-    }));
+    mocks.paymentsClient.mockReset().mockImplementation(function () {
+      return {
+        createButton: mocks.createButton,
+        isReadyToPay: mocks.isReadyToPay,
+        loadPaymentData: mocks.loadPaymentData,
+      };
+    });
   });
 
   afterEach(cleanup);
