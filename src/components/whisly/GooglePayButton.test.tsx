@@ -64,11 +64,12 @@ describe("Official Google Pay TEST button", () => {
     fireEvent.click(screen.getByRole("button", { name: "Official Google Pay button" }));
     await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
     expect(mocks.loadPaymentData).toHaveBeenCalledWith(expect.objectContaining({
-      environment: "TEST",
       merchantInfo: expect.objectContaining({ merchantName: "Whisly" }),
-      tokenizationSpecification: expect.objectContaining({
-        parameters: expect.objectContaining({ gateway: "example" }),
-      }),
+      allowedPaymentMethods: [expect.objectContaining({
+        tokenizationSpecification: expect.objectContaining({
+          parameters: expect.objectContaining({ gateway: "example" }),
+        }),
+      })],
       transactionInfo: expect.objectContaining({ totalPrice: "34.99", currencyCode: "USD" }),
     }));
     const receipt = onSuccess.mock.calls[0]?.[0];
