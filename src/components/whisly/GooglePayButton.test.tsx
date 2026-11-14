@@ -1,14 +1,16 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { plans } from "@/lib/plans";
 import { GooglePayButton } from "./GooglePayButton";
 
 const mocks = vi.hoisted(() => ({
   createButton: vi.fn(),
+  isReadyToPay: vi.fn(),
   loadPaymentData: vi.fn(),
   paymentsClient: vi.fn(),
 }));
+
+vi.mock("@/lib/i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 
 vi.mock("@/lib/google-pay", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/google-pay")>();
