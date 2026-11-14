@@ -1,0 +1,73 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { plans } from "@/lib/plans";
+import { GooglePayButton } from "./GooglePayButton";
+
+const mocks = vi.hoisted(() => ({
+  createButton: vi.fn(),
+  loadPaymentData: vi.fn(),
+  paymentsClient: vi.fn(),
+}));
+
+vi.mock("@/lib/google-pay", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/google-pay")>();
+  return {
+    ...actual,
+    loadGooglePayScript: vi.fn(async () => {
+      window.google = {
+        payments: { api: { PaymentsClient: mocks.paymentsClient } },
+      } as unknown as typeof window.google;
+    }),
+  };
+});
+
+describe("Official Google Pay TEST button", () => {
+  beforeEach(() => {
+    mocks.createButton.mockReset().mockImplementation(() => {
+      const button = document.createElement("button");
+      button.textContent = "Official Google Pay button";
+      return button;
+    });
+    mocks.loadPaymentData.mockReset().mockResolvedValue({
+      apiVersion: 2,
+      apiVersionMinor: 0,
+      paymentMethodData: { description: "TEST Visa •••• 1111" },
+    });
+    mocks.paymentsClient.mockReset().mockImplementation(() => ({
+      createButton: mocks.createButton,
+      loadPaymentData: mocks.loadPaymentData,
+    }));
+  });
+
+  afterEach(cleanup);
+
+  it("opens TEST with the selected price and returns a clearly non-billing receipt", async () => {
+    const onSuccess = vi.fn();
+    render(<GooglePayButton plan={plans[2]} onSuccess={onSuccess} />);
+
+    await waitFor(() => expect(mocks.createButton).toHaveBeenCalledOnce());
+    expect(mocks.paymentsClient).toHaveBeenCalledWith({ environment: "TEST" });
+    expect(mocks.createButton).toHaveBeenCalledWith(expect.objectContaining({
+      buttonColor: "black",
+      buttonType: "pay",
+      buttonSizeMode: "fill",
+    }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Official Google Pay button" }));
+    await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
+    expect(mocks.loadPaymentData).toHaveBeenCalledWith(expect.objectContaining({
+      environment: "TEST",
+      merchantInfo: expect.objectContaining({ merchantName: "Whisly" }),
+      tokenizationSpecification: expect.objectContaining({
+        parameters: expect.objectContaining({ gateway: "example" }),
+      }),
+      transactionInfo: expect.objectContaining({ totalPrice: "34.99", currencyCode: "USD" }),
+    }));
+    expect(onSuccess.mock.calls[0][0]).toMatchObject({
+      amount: "34.99",
+      method: "TEST Visa •••• 1111",
+    });
+    expect(onSuccess.mock.calls[0][0].reference).toMatch(/^GP-TEST-/);
+  });
+});
