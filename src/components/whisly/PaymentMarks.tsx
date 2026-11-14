@@ -79,12 +79,23 @@ export function CryptoWalletMark({ network, className }: { network: CryptoNetwor
   return network === "btc" ? <TrustWalletMark className={className} /> : <BinanceMark className={className} />;
 }
 
-/** The four providers Whisly shows for payments, in display order. */
-export const PAYMENT_PARTNERS = ["stripe", "payoneer", "binance", "trustwallet"] as const;
+export function GooglePayMark({ className }: { className?: string | undefined }) {
+  return (
+    <svg viewBox="0 0 108 26" className={cn("h-5 w-auto", className)} role="img" aria-label="Google Pay TEST" style={LTR}>
+      <text x="0" y="19" fill="currentColor" fontFamily={WORD} fontWeight="500" fontSize="19">G</text>
+      <text x="19" y="19" fill="currentColor" fontFamily={WORD} fontWeight="500" fontSize="18">Pay</text>
+      <text x="57" y="18" fill="currentColor" fontFamily={WORD} fontWeight="700" fontSize="11">TEST</text>
+    </svg>
+  );
+}
+
+/** Payment providers Whisly shows, with Google Pay explicitly marked TEST. */
+export const PAYMENT_PARTNERS = ["stripe", "googlepay", "payoneer", "binance", "trustwallet"] as const;
 export type PaymentPartner = (typeof PAYMENT_PARTNERS)[number];
 
 const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string | undefined }) => ReactElement> = {
   stripe: StripeMark,
+  googlepay: GooglePayMark,
   payoneer: PayoneerMark,
   binance: BinanceMark,
   trustwallet: TrustWalletMark,
