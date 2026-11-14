@@ -68,10 +68,12 @@ describe("Official Google Pay TEST button", () => {
       }),
       transactionInfo: expect.objectContaining({ totalPrice: "34.99", currencyCode: "USD" }),
     }));
-    expect(onSuccess.mock.calls[0][0]).toMatchObject({
-      amount: "34.99",
-      method: "TEST Visa •••• 1111",
+    const receipt = onSuccess.mock.calls[0]?.[0];
+    expect(receipt).toMatchObject({
+      planId: "year_1",
+      price: "34.99",
+      paymentMethod: "TEST Visa •••• 1111",
     });
-    expect(onSuccess.mock.calls[0][0].reference).toMatch(/^GP-TEST-/);
+    expect(receipt.reference).toMatch(/^GP-TEST-/);
   });
 });
