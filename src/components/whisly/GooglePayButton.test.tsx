@@ -26,9 +26,10 @@ vi.mock("@/lib/google-pay", async (importOriginal) => {
 
 describe("Official Google Pay TEST button", () => {
   beforeEach(() => {
-    mocks.createButton.mockReset().mockImplementation(() => {
+    mocks.createButton.mockReset().mockImplementation((options: { onClick: () => void }) => {
       const button = document.createElement("button");
       button.textContent = "Official Google Pay button";
+      button.addEventListener("click", options.onClick);
       return button;
     });
     mocks.isReadyToPay.mockReset().mockResolvedValue({ result: true });
