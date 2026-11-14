@@ -39,6 +39,7 @@ describe("Official Google Pay TEST button", () => {
     });
     mocks.paymentsClient.mockReset().mockImplementation(() => ({
       createButton: mocks.createButton,
+      isReadyToPay: mocks.isReadyToPay,
       loadPaymentData: mocks.loadPaymentData,
     }));
   });
@@ -47,7 +48,7 @@ describe("Official Google Pay TEST button", () => {
 
   it("opens TEST with the selected price and returns a clearly non-billing receipt", async () => {
     const onSuccess = vi.fn();
-    render(<GooglePayButton plan={plans[2]} onSuccess={onSuccess} />);
+    render(<GooglePayButton planId="year_1" onSuccess={onSuccess} />);
 
     await waitFor(() => expect(mocks.createButton).toHaveBeenCalledOnce());
     expect(mocks.paymentsClient).toHaveBeenCalledWith({ environment: "TEST" });
