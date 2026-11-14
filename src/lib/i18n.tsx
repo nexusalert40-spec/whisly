@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { languageForCountry } from "./country-language";
 import { EXTRA } from "./i18n-extra";
 import { ACCOUNT_EN } from "./i18n-account";
+import { WALLET_EN, WALLET_TR } from "./i18n-wallet";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧" },
@@ -21,6 +22,7 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]["code"];
 
 const en = {
+  ...WALLET_EN,
   rcUnsupported: "Recording isn't supported in this browser",
   rcMicDenied: "Microphone access was denied",
   rcCantPlay: "Can't play this recording",
@@ -354,7 +356,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("whisly-lang-manual");
     setLangState(l);
   }, []);
-  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? en[k], [lang]);
+  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? (WALLET_TR[lang]?.[k] as string | undefined) ?? en[k], [lang]);
   return <I18nCtx.Provider value={{ lang, setLang, applyCountry, t }}>{children}</I18nCtx.Provider>;
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_RECORDING_SECONDS, normaliseSupportAmount, PLANS } from "./plans";
+import { MAX_RECORDING_SECONDS, normaliseSupportAmount, normaliseWholeSupportAmount, PLANS, SUPPORT_PRICE_ID, WITHDRAWAL_MINIMUM_CREDITS, withdrawalUsd } from "./plans";
 
 describe("plans & limits", () => {
   it("recordings max out at 3 minutes", () => {
@@ -14,6 +14,19 @@ describe("plans & limits", () => {
     expect(normaliseSupportAmount(0.5)).toBeNull();
     expect(normaliseSupportAmount(101)).toBeNull();
     expect(normaliseSupportAmount(5)).toBe("5.00");
+  });
+  it("open support uses whole dollars and a tracked Stripe price", () => {
+    expect(normaliseWholeSupportAmount(1)).toBe(1);
+    expect(normaliseWholeSupportAmount(100)).toBe(100);
+    expect(normaliseWholeSupportAmount(5.5)).toBeNull();
+    expect(normaliseWholeSupportAmount(101)).toBeNull();
+    expect(SUPPORT_PRICE_ID).toBe("price_1UbeUwE1dMWSbrhFRORFMGqp");
+  });
+  it("withdrawals use 1 Whisly = 1 USD with a 100 USD minimum", () => {
+    expect(WITHDRAWAL_MINIMUM_CREDITS).toBe(100);
+    expect(withdrawalUsd(99)).toBeNull();
+    expect(withdrawalUsd(100)).toBe(100);
+    expect(withdrawalUsd(150)).toBe(150);
   });
 });
 
