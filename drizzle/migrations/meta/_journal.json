@@ -92,6 +92,13 @@
       "when": 1794653441157,
       "tag": "0012_add_username_credit_transfers",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794654089902,
+      "tag": "0013_narrow_app_controls_read_policy",
+      "breakpoints": true
     }
   ]
 }
