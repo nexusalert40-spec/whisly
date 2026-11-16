@@ -93,7 +93,7 @@ function TestReceipt({ receipt, onBack }: { receipt: GooglePayReceipt; onBack: (
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-10 text-center">
       <CheckCircle2 className="mx-auto size-16 text-primary" />
-      <p className="mt-5 text-xs font-bold tracking-widest text-primary">GOOGLE PAY · TEST</p>
+      <div className="mt-5 flex justify-center"><GooglePayMark className="h-16" /></div>
       <h1 className="mt-2 text-3xl font-bold">{t("gpayTestSuccess")}</h1>
       <p className="mt-3 leading-6 text-muted-foreground">{t("gpayNoUpgrade")}</p>
       <dl className="mt-7 space-y-4 rounded-3xl border border-border bg-card p-5 text-start shadow-soft">

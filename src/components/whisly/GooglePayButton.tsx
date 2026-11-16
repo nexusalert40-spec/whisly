@@ -38,7 +38,7 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
       });
       if (!active) return;
       client.current = paymentsClient;
-      setReady(!!response.result);
+      setStatus(response.result ? "ready" : "unavailable");
       if (!response.result) return;
       const element = paymentsClient.createButton({
         buttonColor: "black",

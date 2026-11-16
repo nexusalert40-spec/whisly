@@ -109,7 +109,7 @@ export function PaymentMarksRow({ className, label }: { className?: string | und
         const Mark = PARTNER_MARKS[id];
         return (
           <span key={id} className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-            <Mark className="h-5" />
+            <Mark className={id === "googlepay" ? "h-10" : "h-5"} />
           </span>
         );
       })}
