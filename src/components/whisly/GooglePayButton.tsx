@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { createGooglePayRequest, GOOGLE_PAY_ENVIRONMENT, loadGooglePayScript } from "@/lib/google-pay";
 import { PLANS, type PlanId } from "@/lib/plans";
 import { useI18n } from "@/lib/i18n";
+import { GooglePayMark } from "@/components/whisly/PaymentMarks";
+import { cn } from "@/lib/utils";
 
 export type GooglePayReceipt = {
   reference: string;
@@ -19,7 +21,7 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
   const { t } = useI18n();
   const container = useRef<HTMLDivElement>(null);
   const client = useRef<google.payments.api.PaymentsClient | null>(null);
-  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [busy, setBusy] = useState(false);
   const latest = useRef({ planId, disabled, onSuccess });
   latest.current = { planId, disabled, onSuccess };
@@ -36,7 +38,7 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
       });
       if (!active) return;
       client.current = paymentsClient;
-      setReady(!!response.result);
+      setStatus(response.result ? "ready" : "unavailable");
       if (!response.result) return;
       const element = paymentsClient.createButton({
         buttonColor: "black",
@@ -47,7 +49,9 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
       });
       container.current?.replaceChildren(element);
     }).catch((error: unknown) => {
-      if (active) toast.error(error instanceof Error ? error.message : t("gpayUnavailable"));
+      if (!active) return;
+      setStatus("unavailable");
+      toast.error(error instanceof Error ? error.message : t("gpayUnavailable"));
     });
     return () => { active = false; };
   }, [t]);
@@ -76,10 +80,16 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
   }
 
   return (
-    <div className="relative min-h-12 w-full" aria-busy={busy}>
-      {!ready && <div className="flex h-12 items-center justify-center gap-2 rounded-full bg-foreground text-background"><Loader2 className="size-4 animate-spin" /><span className="text-sm">Google Pay TEST</span></div>}
-      <div ref={container} className="min-h-12 w-full overflow-hidden rounded-full [&>div]:min-h-12" data-testid="google-pay-button" />
-      {busy && <div className="absolute inset-0 flex items-center justify-center rounded-full bg-foreground/80 text-background"><Loader2 className="size-5 animate-spin" /></div>}
+    <div className="relative min-h-14 w-full" aria-busy={busy} aria-disabled={disabled || status !== "ready"}>
+      {status === "loading" && <div role="status" className="flex h-14 items-center justify-center gap-2 rounded-lg bg-foreground text-background"><Loader2 className="size-4 animate-spin" /><span className="text-sm">Google Pay TEST</span></div>}
+      {status === "unavailable" && (
+        <div role="status" className="flex min-h-14 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-secondary p-3 text-center">
+          <GooglePayMark className="h-10" />
+          <span className="text-xs text-muted-foreground">{t("gpayUnavailable")}</span>
+        </div>
+      )}
+      <div ref={container} className={cn("h-14 min-h-14 w-full [&>*]:h-14 [&>*]:min-h-14", status !== "ready" && "hidden", (disabled || busy) && "pointer-events-none opacity-60")} data-testid="google-pay-button" />
+      {busy && <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-foreground/80 text-background"><Loader2 className="size-5 animate-spin" /></div>}
     </div>
   );
 }

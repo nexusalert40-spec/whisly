@@ -4,6 +4,7 @@
 import type { ReactElement } from "react";
 import { cn } from "@/lib/utils";
 import type { CryptoNetwork } from "@/lib/plans";
+import googlePayMark from "@/assets/google-pay-mark-official.svg";
 
 const LTR = { direction: "ltr", unicodeBidi: "isolate" } as const;
 const WORD = "Arial, Helvetica, sans-serif";
@@ -81,11 +82,10 @@ export function CryptoWalletMark({ network, className }: { network: CryptoNetwor
 
 export function GooglePayMark({ className }: { className?: string | undefined }) {
   return (
-    <svg viewBox="0 0 108 26" className={cn("h-5 w-auto", className)} role="img" aria-label="Google Pay TEST" style={LTR}>
-      <text x="0" y="19" fill="currentColor" fontFamily={WORD} fontWeight="500" fontSize="19">G</text>
-      <text x="19" y="19" fill="currentColor" fontFamily={WORD} fontWeight="500" fontSize="18">Pay</text>
-      <text x="57" y="18" fill="currentColor" fontFamily={WORD} fontWeight="700" fontSize="11">TEST</text>
-    </svg>
+    <span className="inline-flex shrink-0 items-center gap-2" role="img" aria-label="Google Pay TEST" style={LTR}>
+      <img src={googlePayMark} alt="" className={cn("h-10 w-auto shrink-0", className)} />
+      <span aria-hidden="true" className="rounded-full border border-border bg-card px-2 py-0.5 text-[10px] font-bold tracking-wide text-foreground">TEST</span>
+    </span>
   );
 }
 
@@ -109,7 +109,7 @@ export function PaymentMarksRow({ className, label }: { className?: string | und
         const Mark = PARTNER_MARKS[id];
         return (
           <span key={id} className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-            <Mark className="h-5" />
+            <Mark className={id === "googlepay" ? "h-10" : "h-5"} />
           </span>
         );
       })}
