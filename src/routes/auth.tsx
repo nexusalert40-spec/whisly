@@ -5,6 +5,7 @@ import { GoogleButton } from "@/components/whisly/GoogleButton";
 import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 import { useI18n } from "@/lib/i18n";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -14,9 +15,11 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "Sign in to Whisly" },
       { property: "og:description", content: "Sign in or create your Whisly account with Google or email." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.whisly.online/auth" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: NOINDEX_FOLLOW },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/auth" }],
   }),
   component: Welcome,
 });

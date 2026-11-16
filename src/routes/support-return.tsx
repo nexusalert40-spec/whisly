@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { z } from "zod";
 import { verifySupportPayment } from "@/lib/stripe.functions";
 import { useI18n } from "@/lib/i18n";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/support-return")({
   validateSearch: z.object({ session_id: z.string().optional() }),
@@ -15,9 +16,11 @@ export const Route = createFileRoute("/support-return")({
       { property: "og:title", content: "Project support — Whisly" },
       { property: "og:description", content: "Confirm your voluntary Whisly project-support payment." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.whisly.online/support-return" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: NOINDEX_FOLLOW },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/support-return" }],
   }),
   component: SupportReturn,
 });

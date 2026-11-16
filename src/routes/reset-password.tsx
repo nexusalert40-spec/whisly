@@ -6,6 +6,7 @@ import { Logo, WaveFooter } from "@/components/whisly/Logo";
 import { Field, GradientButton } from "@/components/whisly/fields";
 import { passwordSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
@@ -15,8 +16,11 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:title", content: "Reset password — Whisly" },
       { property: "og:description", content: "Choose a new password for your Whisly account." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.whisly.online/reset-password" },
       { name: "twitter:card", content: "summary" },
+      { name: "robots", content: NOINDEX_FOLLOW },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/reset-password" }],
   }),
   component: ResetPassword,
 });
