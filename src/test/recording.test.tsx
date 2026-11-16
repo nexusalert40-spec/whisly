@@ -35,7 +35,7 @@ describe("Recorder with browser-translated controls", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Recorder component missing");
     const view = render(<Component />);
-    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Start recording" })); });
+    await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: "rcRecord" })[0]!); });
     view.unmount();
     expect(stopRecorder).toHaveBeenCalledOnce();
     expect(stopTrack).toHaveBeenCalledOnce();
@@ -67,14 +67,14 @@ describe("Recorder with browser-translated controls", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Recorder component missing");
     render(<Component />);
-    const label = screen.getByRole("button", { name: /^Record$/ }).querySelector("span:last-child");
+    const label = screen.getAllByRole("button", { name: "rcRecord" })[1]?.querySelector("span:last-child");
     if (!label?.firstChild) throw new Error("Record label missing");
     const translated = document.createElement("font");
     translated.textContent = "تسجيل";
     label.firstChild.replaceWith(translated);
-    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Start recording" })); });
+    await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: "rcRecord" })[0]!); });
     expect(recorder?.state).toBe("recording");
-    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Stop recording" })); });
+    await act(async () => { fireEvent.click(screen.getAllByRole("button", { name: "rcStop" })[0]!); });
     expect(recorder?.state).toBe("inactive");
     expect(stopTrack).toHaveBeenCalledOnce();
     expect(URL.createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
