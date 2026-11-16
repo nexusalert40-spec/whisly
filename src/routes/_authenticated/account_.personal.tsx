@@ -210,7 +210,7 @@ function Personal() {
           {toggles.map(([k, label]) => (
             <li key={k} className="flex items-center justify-between gap-3 py-3">
               <span className="text-sm">{t(label)}</span>
-              <input type="checkbox" className="size-5 accent-primary" checked={!!vis[k]} onChange={(e) => setVis((o) => ({ ...o, [k]: e.target.checked }))} />
+              <input type="checkbox" aria-label={t(label)} className="size-5 accent-primary" checked={!!vis[k]} onChange={(e) => setVis((o) => ({ ...o, [k]: e.target.checked }))} />
             </li>
           ))}
         </ul>
