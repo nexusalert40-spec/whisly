@@ -124,8 +124,8 @@ function Landing() {
         {/* Community */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-3">
-            <img src={cafeImg} alt={t("lpAlt1")} loading="lazy" width={896} height={1120} className="aspect-[4/5] w-full rounded-2xl object-cover" />
-            <img src={listeningImg} alt={t("lpAlt2")} loading="lazy" width={896} height={1120} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={cafeImg} alt={t("lpAlt1")} loading="lazy" decoding="async" width={896} height={1120} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={listeningImg} alt={t("lpAlt2")} loading="lazy" decoding="async" width={896} height={1120} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover" />
           </div>
           <div>
             <p className="text-sm font-medium text-primary">{t("lpRealPeople")}</p>

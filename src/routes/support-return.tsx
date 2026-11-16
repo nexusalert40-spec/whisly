@@ -16,9 +16,11 @@ export const Route = createFileRoute("/support-return")({
       { property: "og:title", content: "Project support — Whisly" },
       { property: "og:description", content: "Confirm your voluntary Whisly project-support payment." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.whisly.online/support-return" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: NOINDEX_FOLLOW },
     ],
+    links: [{ rel: "canonical", href: "https://www.whisly.online/support-return" }],
   }),
   component: SupportReturn,
 });

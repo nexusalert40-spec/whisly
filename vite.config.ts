@@ -16,6 +16,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+      imagetools(),
       VitePWA({
         // Registration happens only in src/lib/pwa.ts (guarded against preview/dev).
         injectRegister: null,
