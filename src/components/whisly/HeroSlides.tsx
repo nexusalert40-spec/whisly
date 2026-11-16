@@ -3,24 +3,20 @@ import s1 from "@/assets/hero-slide-1.jpg?format=webp&quality=80";
 import s2 from "@/assets/hero-slide-2.jpg?format=webp&quality=80";
 import s3 from "@/assets/hero-slide-3.jpg?format=webp&quality=80";
 import s4 from "@/assets/hero-slide-4.jpg?format=webp&quality=80";
+import s1Srcset from "@/assets/hero-slide-1.jpg?w=480;960;1440;1920&format=webp&quality=80&as=srcset";
+import s2Srcset from "@/assets/hero-slide-2.jpg?w=480;960;1440;1920&format=webp&quality=80&as=srcset";
+import s3Srcset from "@/assets/hero-slide-3.jpg?w=480;960;1440;1920&format=webp&quality=80&as=srcset";
+import s4Srcset from "@/assets/hero-slide-4.jpg?w=480;960;1440;1920&format=webp&quality=80&as=srcset";
 
 export const FIRST_HERO_IMAGE = s1;
+export const FIRST_HERO_SRCSET = s1Srcset;
 
 export const SLIDES = [
-  { src: s1, alt: "Friends from different backgrounds laughing together on a rooftop" },
-  { src: s2, alt: "Two friends sharing headphones and listening to a story in a park" },
-  { src: s3, alt: "Friends laughing in a café while one records a voice story" },
-  { src: s4, alt: "A diverse group of friends celebrating together at sunset" },
+  { src: s1, srcSet: s1Srcset, alt: "Friends from different backgrounds laughing together on a rooftop" },
+  { src: s2, srcSet: s2Srcset, alt: "Two friends sharing headphones and listening to a story in a park" },
+  { src: s3, srcSet: s3Srcset, alt: "Friends laughing in a café while one records a voice story" },
+  { src: s4, srcSet: s4Srcset, alt: "A diverse group of friends celebrating together at sunset" },
 ];
-
-export function useSlideIndex(count: number, ms: number) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % count), ms);
-    return () => clearInterval(id);
-  }, [count, ms]);
-  return [i, setI] as const;
-}
 
 export function HeroSlides() {
   // Keep only the outgoing and incoming photographs mounted. This preserves the

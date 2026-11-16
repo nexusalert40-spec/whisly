@@ -4,7 +4,7 @@ import { Logo } from "@/components/whisly/Logo";
 import { LanguageSwitcher } from "@/components/whisly/LanguageSwitcher";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
 import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
-import { FIRST_HERO_IMAGE, HeroSlides } from "@/components/whisly/HeroSlides";
+import { FIRST_HERO_IMAGE, FIRST_HERO_SRCSET, HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { ProjectSupport } from "@/components/whisly/ProjectSupport";

@@ -28,7 +28,7 @@ export function StoryReel() {
       <p className="text-sm font-medium text-primary">{t("rlKicker")}</p>
       <h2 className="mt-2 text-3xl font-light sm:text-4xl">{t("rlTitle")}</h2>
       <div className="relative mt-8 aspect-[9/12] overflow-hidden rounded-3xl bg-foreground sm:aspect-video">
-        <img key={img.src} src={img.src} alt="" loading="lazy" fetchPriority="low" decoding="async" width={1920} height={832} className="motion-anim absolute inset-0 h-full w-full object-cover opacity-60"
+        <img key={img.src} src={img.src} srcSet={img.srcSet} sizes="(min-width: 1280px) 1152px, calc(100vw - 40px)" alt="" loading="lazy" fetchPriority="low" decoding="async" width={1920} height={832} className="motion-anim absolute inset-0 h-full w-full object-cover opacity-60"
           style={{ animation: `kenburns ${MS}ms linear forwards`, animationPlayState: playing ? "running" : "paused" }} />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/40 to-primary/30" />
         <div className="absolute inset-x-0 top-0 flex gap-1 p-3">
