@@ -11,7 +11,7 @@ describe("payment provider marks", () => {
     const markup = renderToStaticMarkup(<PaymentMarksRow />);
     expect(markup).toContain("Stripe");
     expect(markup).toContain("Google Pay TEST");
-    expect(markup).toContain("google-pay-mark-official");
+    expect(markup).toContain("G_Pay_Acceptance_Mark");
     expect(markup).toContain(">TEST</span>");
     expect(markup).toContain("Payoneer");
     expect(markup).toContain("Binance");
