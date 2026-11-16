@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ArrowLeft, Check, CheckCircle2, Crown, FlaskConical } from "lucide-react";
-import { StripeMark } from "@/components/whisly/PaymentMarks";
+import { GooglePayMark, StripeMark } from "@/components/whisly/PaymentMarks";
 import { StripeCheckoutButton } from "@/components/whisly/StripeCheckoutButton";
 import { GooglePayButton, type GooglePayReceipt } from "@/components/whisly/GooglePayButton";
 import { Logo } from "@/components/whisly/Logo";

@@ -4,6 +4,7 @@
 import type { ReactElement } from "react";
 import { cn } from "@/lib/utils";
 import type { CryptoNetwork } from "@/lib/plans";
+import googlePayMark from "@/assets/google-pay-mark-official.svg";
 
 const LTR = { direction: "ltr", unicodeBidi: "isolate" } as const;
 const WORD = "Arial, Helvetica, sans-serif";

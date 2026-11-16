@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { createGooglePayRequest, GOOGLE_PAY_ENVIRONMENT, loadGooglePayScript } from "@/lib/google-pay";
 import { PLANS, type PlanId } from "@/lib/plans";
 import { useI18n } from "@/lib/i18n";
+import { GooglePayMark } from "@/components/whisly/PaymentMarks";
+import { cn } from "@/lib/utils";
 
 export type GooglePayReceipt = {
   reference: string;
