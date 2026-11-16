@@ -10,8 +10,8 @@ import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { ProjectSupport } from "@/components/whisly/ProjectSupport";
 import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
-import listeningImg from "@/assets/listening.jpg?format=webp&quality=80";
-import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=80";
+import listeningImg from "@/assets/listening.jpg?format=webp&quality=70";
+import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=70";
 
 const TITLE = "Whisly – Share Your Voice, Stories & Thoughts";
 const OG_IMAGE = "https://www.whisly.online/og-image.jpg";
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.whisly.online/" },
-      { rel: "preload", as: "image", href: FIRST_HERO_IMAGE, fetchpriority: "high" },
+      { rel: "preload", as: "image", href: FIRST_HERO_IMAGE, imagesrcset: FIRST_HERO_SRCSET, imagesizes: "100vw", fetchpriority: "high" },
     ],
     scripts: [
       {

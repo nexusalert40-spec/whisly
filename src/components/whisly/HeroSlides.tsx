@@ -42,6 +42,8 @@ export function HeroSlides() {
           <img
             key={s.src}
             src={s.src}
+            srcSet={s.srcSet}
+            sizes="100vw"
             alt={i === active ? s.alt : ""}
             aria-hidden={i !== active}
             width={1920}
