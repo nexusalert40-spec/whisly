@@ -28,6 +28,7 @@ export function useVoiceLevels() {
   const stop = useCallback(() => {
     if (frame.current !== null) cancelAnimationFrame(frame.current);
     frame.current = null;
+    analyser.current?.disconnect();
     analyser.current = null;
     setLevels(IDLE_LEVELS);
   }, []);
@@ -40,6 +41,7 @@ export function useVoiceLevels() {
 
   const monitor = useCallback((next: AnalyserNode) => {
     if (frame.current !== null) cancelAnimationFrame(frame.current);
+    analyser.current?.disconnect();
     analyser.current = next;
     next.fftSize = 64;
     next.smoothingTimeConstant = 0.72;
