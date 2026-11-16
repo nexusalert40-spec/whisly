@@ -10,6 +10,8 @@ import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { ProjectSupport } from "@/components/whisly/ProjectSupport";
 import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
+import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
+import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningImg from "@/assets/listening.jpg?format=webp&quality=70";
 import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=70";
 
@@ -120,6 +122,10 @@ function Landing() {
         </section>
 
         <StoryReel />
+
+        <div className="mx-auto max-w-6xl px-5 py-10">
+          <CreatorSuggestions suggestions={mergeCreatorSuggestions([], "", "life")} />
+        </div>
 
         {/* Community */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">

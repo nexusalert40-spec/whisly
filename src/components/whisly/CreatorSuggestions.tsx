@@ -47,9 +47,10 @@ function SampleCreatorCard({ creator }: { creator: Extract<CreatorSuggestion, { 
           height="144"
           loading="lazy"
           decoding="async"
-          className="size-[104px] rounded-2xl object-cover"
+          className="size-[104px] rounded-full object-cover"
         />
-        <span className="absolute inset-x-2 bottom-2 rounded-full bg-card/95 px-2 py-0.5 text-center text-[10px] font-bold uppercase tracking-wide text-primary shadow-soft">
+        <span className="absolute bottom-1 right-1 size-5 rounded-full border-[3px] border-card bg-online animate-online" aria-hidden="true" />
+        <span className="absolute inset-x-2 -bottom-2 rounded-full bg-card/95 px-2 py-0.5 text-center text-[10px] font-bold uppercase tracking-wide text-primary shadow-soft">
           {t("discoverSample")}
         </span>
       </div>
@@ -66,8 +67,9 @@ function RealCreatorCard({ creator }: { creator: RealCreator }) {
   return (
     <article className="flex w-[164px] shrink-0 snap-start flex-col rounded-3xl border border-primary/20 bg-card p-3 shadow-soft">
       <div className="relative mx-auto">
-        <AvatarImage path={creator.avatarUrl} className="size-[104px] rounded-2xl" />
-        <span className="absolute inset-x-2 bottom-2 rounded-full bg-card/95 px-2 py-0.5 text-center text-[10px] font-bold uppercase tracking-wide text-primary shadow-soft">
+        <AvatarImage path={creator.avatarUrl} className="size-[104px] rounded-full" />
+        <span className="absolute bottom-1 right-1 size-5 rounded-full border-[3px] border-card bg-online animate-online" aria-hidden="true" />
+        <span className="absolute inset-x-2 -bottom-2 rounded-full bg-card/95 px-2 py-0.5 text-center text-[10px] font-bold uppercase tracking-wide text-primary shadow-soft">
           {t("discoverTrending")}
         </span>
       </div>
