@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 /** Floating email/support link; sits above the mobile bottom bar. */
