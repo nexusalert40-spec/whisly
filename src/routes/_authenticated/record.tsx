@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { recordingSeconds } from "@/lib/recording-clock";
+import { useVoiceLevels } from "@/hooks/use-voice-levels";
 
 export const Route = createFileRoute("/_authenticated/record")({
   head: () => ({
@@ -31,11 +32,10 @@ export const Route = createFileRoute("/_authenticated/record")({
 
 type Phase = "idle" | "recording" | "recorded";
 const CATS = CATEGORIES;
-const LEFT = [0.25, 0.45, 0.7, 1, 0.7, 0.45];
 
 function pickMime() {
   const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
-  return types.find((t) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) ?? "";
+  return types.find((type) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(type)) ?? "";
 }
 
 function RecordPage() {
@@ -60,6 +60,7 @@ function RecordPage() {
   const audio = useRef<HTMLAudioElement>(null);
   const mounted = useRef(false);
   const starting = useRef(false);
+  const voice = useVoiceLevels();
 
   useEffect(() => {
     mounted.current = true;
@@ -79,14 +80,20 @@ function RecordPage() {
   function cleanup() {
     if (timer.current) window.clearInterval(timer.current);
     timer.current = null;
-    rec.current?.stream.getTracks().forEach((t) => t.stop());
+    rec.current?.stream.getTracks().forEach((track) => track.stop());
+    voice.stopMicrophone();
   }
 
   async function start() {
     if (!mounted.current || starting.current || rec.current?.state === "recording") return;
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      { toast.error(tr("rcUnsupported")); return; }
+      toast.error(tr("rcUnsupported"));
+      return;
     }
+    if (audio.current && !audio.current.paused) audio.current.pause();
+    voice.stop();
+    setPlaying(false);
+    setPlayPos(null);
     starting.current = true;
     let acquired: MediaStream | undefined;
     try {
@@ -94,32 +101,34 @@ function RecordPage() {
       acquired = stream;
       if (!mounted.current) { stream.getTracks().forEach((track) => track.stop()); return; }
       const mime = pickMime();
-      const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
       chunks.current = [];
-      r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
-      r.onstop = () => {
+      recorder.ondataavailable = (event) => event.data.size && chunks.current.push(event.data);
+      recorder.onstop = () => {
         setSeconds(recordingSeconds(startedAt.current, performance.now()));
-        const b = new Blob(chunks.current, { type: r.mimeType || "audio/webm" });
-        setBlob(b);
-        setUrl(URL.createObjectURL(b));
+        const recorded = new Blob(chunks.current, { type: recorder.mimeType || "audio/webm" });
+        setBlob(recorded);
+        setUrl(URL.createObjectURL(recorded));
         setPhase("recorded");
         cleanup();
       };
-      rec.current = r;
-      r.start(250);
+      rec.current = recorder;
+      recorder.start(250);
       startedAt.current = performance.now();
       setSeconds(0);
       setPhase("recording");
+      voice.monitorStream(stream);
       timer.current = window.setInterval(() => {
         const elapsed = recordingSeconds(startedAt.current, performance.now());
         setSeconds(elapsed);
-        if (elapsed >= MAX_RECORDING_SECONDS && r.state === "recording") {
-          r.stop();
+        if (elapsed >= MAX_RECORDING_SECONDS && recorder.state === "recording") {
+          recorder.stop();
           toast(tr("recordLimitReached"));
         }
       }, 250);
     } catch {
       acquired?.getTracks().forEach((track) => track.stop());
+      voice.stopMicrophone();
       toast.error(tr("rcMicDenied"));
     } finally {
       starting.current = false;
@@ -131,36 +140,46 @@ function RecordPage() {
   }
 
   function reset() {
-    audio.current?.pause();
+    if (audio.current && !audio.current.paused) audio.current.pause();
+    voice.stop();
     setPlaying(false);
     setBlob(null);
     setUrl(undefined);
     setSeconds(0);
+    setPlayPos(null);
     setPhase("idle");
   }
 
   function togglePlay() {
-    const a = audio.current;
-    if (!a) return;
-    if (playing) a.pause();
-    else a.play().then(() => setPlaying(true)).catch(() => toast.error(tr("rcCantPlay")));
+    const element = audio.current;
+    if (!element) return;
+    if (playing) {
+      element.pause();
+      voice.stop();
+    } else {
+      voice.monitorAudio(element);
+      element.play().then(() => setPlaying(true)).catch(() => {
+        voice.stop();
+        toast.error(tr("rcCantPlay"));
+      });
+    }
   }
 
   async function publish() {
     if (!profile || !blob) { toast.error(tr("rcFirst")); return; }
-    const t = title.trim();
-    if (t.length < 2 || t.length > 120) { toast.error(tr("rcTitleLen")); return; }
+    const storyTitle = title.trim();
+    if (storyTitle.length < 2 || storyTitle.length > 120) { toast.error(tr("rcTitleLen")); return; }
     if (seconds < 2) { toast.error(tr("rcShort")); return; }
     if (!window.confirm(tr("publishConfirm"))) return;
     setPublishing(true);
     try {
       const ext = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
       const path = `${profile.id}/${crypto.randomUUID()}.${ext}`;
-      const up = await supabase.storage.from("audio").upload(path, blob, { contentType: blob.type });
-      if (up.error) throw up.error;
+      const uploaded = await supabase.storage.from("audio").upload(path, blob, { contentType: blob.type });
+      if (uploaded.error) throw uploaded.error;
       const { error } = await supabase.from("stories").insert({
         user_id: profile.id,
-        title: t,
+        title: storyTitle,
         audio_url: path,
         category,
         duration_seconds: Math.min(seconds, MAX_RECORDING_SECONDS),
@@ -172,23 +191,23 @@ function RecordPage() {
       toast.success(tr("rcLive"));
       qc.invalidateQueries({ queryKey: ["feed"] });
       navigate({ to: "/feed" });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Publishing failed");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Publishing failed");
       setPublishing(false);
     }
   }
 
   const recording = phase === "recording";
   const shown = playPos ?? seconds;
-  const pct = (shown / MAX_RECORDING_SECONDS) * 100;
+  const pct = Math.min(100, (shown / MAX_RECORDING_SECONDS) * 100);
+  const centralAction = recording ? stop : phase === "recorded" ? togglePlay : start;
+  const centralLabel = recording ? tr("rcStop") : phase === "recorded" ? (playing ? tr("rcPause") : tr("rcPlay")) : tr("rcRecord");
 
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-10 pt-5">
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link to="/feed" aria-label={tr("back")} className="text-primary">
-            <ArrowLeft className="size-7" />
-          </Link>
+          <Link to="/feed" aria-label={tr("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
           <Logo />
         </div>
         <HelpButton topic="Record" />
@@ -199,107 +218,88 @@ function RecordPage() {
 
       <label className="mt-6 flex items-center gap-3 rounded-3xl bg-card px-4 py-4 shadow-soft">
         <FileText className="size-6 text-secondary-foreground" />
-        <input
-          value={title}
-          maxLength={120}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder={tr("rcTitlePh")}
-          className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
-        />
+        <input value={title} maxLength={120} onChange={(event) => setTitle(event.target.value)} placeholder={tr("rcTitlePh")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
       </label>
 
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        {CATS.map((c) => (
-          <Button
-            key={c}
-            onClick={() => setCategory(c)}
-            className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5",
-              category === c ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground",
-            )}
-          >
-            {t(c)}
+        {CATS.map((item) => (
+          <Button key={item} onClick={() => setCategory(item)} className={cn("rounded-full px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5", category === item ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground")}>
+            {t(item)}
           </Button>
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-4">
-        <Bars values={LEFT} active={recording} className="bg-brand-pink/60" />
-        <Button
-          onClick={phase === "idle" ? start : recording ? stop : undefined}
-          aria-label={recording ? "Stop recording" : "Start recording"}
-          className="relative flex size-36 items-center justify-center rounded-full bg-accent/60"
-        >
-          <span className={cn("absolute inset-3 rounded-full bg-gradient-orb shadow-glow", recording && "animate-pulse")} />
-          <Mic className="relative size-14 text-primary-foreground" />
-        </Button>
-        <Bars values={[...LEFT].reverse()} active={recording} className="bg-brand-blue/60" />
-      </div>
-      <p className="mt-3 text-center font-medium text-muted-foreground">
-        {phase === "idle" ? tr("rcTap") : recording ? "Recording…" : "Recording ready"}
-      </p>
+      <section className="recorder-scene mt-6" aria-label={tr("rcCreate")}>
+        <div className="recorder-frame px-3 py-6 sm:px-5">
+          <div className="recorder-content">
+            <div className="flex items-center justify-center gap-2">
+              <VoiceBars values={voice.levels} className="bg-brand-pink/70" />
+              <Button onClick={centralAction} aria-label={centralLabel} className="recorder-mic relative flex size-32 shrink-0 items-center justify-center rounded-full bg-accent/60 hover:bg-accent/60">
+                <span className={cn("absolute inset-3 rounded-full bg-gradient-orb shadow-glow", recording && "animate-pulse")} />
+                <span className="relative text-primary-foreground" aria-hidden="true">
+                  {recording ? <Square className="size-11" fill="currentColor" /> : phase === "recorded" ? (playing ? <Pause className="size-12" fill="currentColor" /> : <Play className="ms-1 size-12" fill="currentColor" />) : <Mic className="size-14" />}
+                </span>
+              </Button>
+              <VoiceBars values={[...voice.levels].reverse()} className="bg-brand-blue/70" />
+            </div>
 
-      <div className="mt-5 flex items-center justify-center gap-3 text-xl font-semibold">
-        <Clock className="size-6" /> <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label={tr("rcDuration")}>{fmt(shown).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
-      </div>
-      <div className="relative mx-2 mt-4 h-2 rounded-full bg-accent">
-        <div className="h-2 rounded-full bg-gradient-cta" style={{ width: `${pct}%` }} />
-        <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" style={{ left: `${pct}%` }} />
-      </div>
+            <p className="mt-4 text-center font-medium text-muted-foreground">
+              <span>{phase === "idle" ? tr("rcTap") : recording ? tr("rcRecording") : tr("rcReady")}</span>
+            </p>
 
-      <audio ref={audio} src={url} onTimeUpdate={(e) => setPlayPos(Math.floor(e.currentTarget.currentTime))} onEnded={() => { setPlaying(false); setPlayPos(null); }} onPause={() => setPlaying(false)} />
+            <div className="mt-5 flex items-center justify-center gap-3 text-xl font-semibold">
+              <Clock className="size-6" aria-hidden="true" />
+              <span translate="no" className="notranslate tabular-nums" dir="ltr" role="timer" aria-label={tr("rcDuration")}>{fmt(shown).padStart(5, "0")} / {fmt(MAX_RECORDING_SECONDS).padStart(5, "0")}</span>
+            </div>
+            <div className="relative mx-2 mt-4 h-2 rounded-full bg-accent">
+              <div className="h-2 rounded-full bg-gradient-cta" style={{ width: `${pct}%` }} />
+              <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" style={{ left: `${pct}%` }} />
+            </div>
 
-      <div className="mx-auto mt-6 max-w-xs space-y-3">
-        <Button
-          onClick={recording ? stop : start}
-          disabled={phase === "recorded"}
-          className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-gradient-cta text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50"
-        >
-          <span aria-hidden="true">{recording ? <Square className="size-6" fill="currentColor" /> : <Mic className="size-6" />}</span>
-          <span>{recording ? "Stop" : "Record"}</span>
-        </Button>
-        <Button
-          onClick={togglePlay}
-          disabled={!url}
-          className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-secondary text-xl font-semibold text-secondary-foreground disabled:opacity-50"
-        >
-          <span aria-hidden="true">{playing ? <Pause className="size-6" fill="currentColor" /> : <Play className="size-6" fill="currentColor" />}</span>
-          <span>{playing ? "Pause" : "Play"}</span>
-        </Button>
-      </div>
+            <audio
+              ref={audio}
+              src={url}
+              onTimeUpdate={(event) => setPlayPos(Math.floor(event.currentTarget.currentTime))}
+              onEnded={() => { setPlaying(false); setPlayPos(null); voice.stop(); }}
+              onPause={() => { setPlaying(false); voice.stop(); }}
+            />
+
+            <div className="mx-auto mt-6 max-w-xs space-y-3">
+              <Button onClick={recording ? stop : start} disabled={phase === "recorded"} className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-gradient-cta text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50">
+                <span aria-hidden="true">{recording ? <Square className="size-6" fill="currentColor" /> : <Mic className="size-6" />}</span>
+                <span>{recording ? tr("rcStop") : tr("rcRecord")}</span>
+              </Button>
+              <Button onClick={togglePlay} disabled={!url} className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-secondary text-xl font-semibold text-secondary-foreground disabled:opacity-50">
+                <span aria-hidden="true">{playing ? <Pause className="size-6" fill="currentColor" /> : <Play className="size-6" fill="currentColor" />}</span>
+                <span>{playing ? tr("rcPause") : tr("rcPlay")}</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="mt-3 grid grid-cols-2 gap-3">
         <Button onClick={reset} disabled={phase !== "recorded" || publishing} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
           <Trash2 className="size-6" /> <span>{tr("delete")}</span>
         </Button>
-        <Button
-          onClick={() => { reset(); setTimeout(start, 50); }}
-          disabled={phase !== "recorded" || publishing}
-          className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50"
-        >
+        <Button onClick={() => { reset(); setTimeout(start, 50); }} disabled={phase !== "recorded" || publishing} className="flex h-14 items-center justify-center gap-3 rounded-full bg-secondary text-lg font-semibold text-secondary-foreground disabled:opacity-50">
           <RotateCw className="size-6" /> <span>{tr("rcRerecord")}</span>
         </Button>
       </div>
-      <Button
-        onClick={publish}
-        disabled={phase !== "recorded" || publishing}
-        className="mt-4 flex h-15 w-full items-center justify-center gap-3 rounded-full bg-gradient-brand text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50"
-      >
-        <span aria-hidden="true">{publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />}</span> <span>{tr("rcPublish")}</span>
+      <Button onClick={publish} disabled={phase !== "recorded" || publishing} className="mt-4 flex h-15 w-full items-center justify-center gap-3 rounded-full bg-gradient-brand text-xl font-semibold text-primary-foreground shadow-glow disabled:opacity-50">
+        <span aria-hidden="true">{publishing ? <Loader2 className="size-6 animate-spin" /> : <Send className="size-6" />}</span>
+        <span>{tr("rcPublish")}</span>
       </Button>
       <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{tr("publishNotice")}</p>
     </main>
   );
 }
 
-function Bars({ values, active, className }: { values: number[]; active: boolean; className: string }) {
+function VoiceBars({ values, className }: { values: number[]; className: string }) {
   return (
-    <div className="flex h-20 items-center gap-1.5">
-      {values.map((v, i) => (
-        <span
-          key={i}
-          className={cn("w-1.5 rounded-full", className, active && "animate-bar")}
-          style={{ height: `${v * 100}%`, animationDelay: `${i * 0.12}s` }}
-        />
+    <div className="flex h-28 items-center gap-1" aria-hidden="true">
+      {values.map((value, index) => (
+        <span key={index} className={cn("voice-bar w-1.5 rounded-full", className)} style={{ height: `${Math.max(12, value * 100)}%` }} />
       ))}
     </div>
   );

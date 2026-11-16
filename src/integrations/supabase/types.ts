@@ -320,6 +320,7 @@ export type Database = {
           country: string | null
           created_at: string
           credits: number
+          discoverable: boolean
           email: string | null
           first_name: string
           gender: string | null
@@ -347,6 +348,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           credits?: number
+          discoverable?: boolean
           email?: string | null
           first_name?: string
           gender?: string | null
@@ -374,6 +376,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           credits?: number
+          discoverable?: boolean
           email?: string | null
           first_name?: string
           gender?: string | null
@@ -647,6 +650,10 @@ export type Database = {
         Returns: undefined
       }
       can_message: { Args: { _recipient: string }; Returns: boolean }
+      can_view_discoverable_creator: {
+        Args: { _folder: string }
+        Returns: boolean
+      }
       current_user_country: { Args: never; Returns: string }
       ensure_profile: { Args: never; Returns: undefined }
       fulfil_payment: { Args: { _order_id: string }; Returns: boolean }
@@ -702,6 +709,22 @@ export type Database = {
       set_app_controls: {
         Args: { _credits: boolean; _gifts: boolean; _upgrades: boolean }
         Returns: undefined
+      }
+      suggested_creators: {
+        Args: { _category?: string }
+        Returns: {
+          avatar_url: string
+          creator_id: string
+          display_name: string
+          story_category: string
+          story_id: string
+          story_likes: number
+          story_plays: number
+          story_title: string
+          total_likes: number
+          total_plays: number
+          username: string
+        }[]
       }
       transfer_credits: {
         Args: { _amount: number; _recipient_id: string }

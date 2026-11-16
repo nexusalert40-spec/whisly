@@ -64,7 +64,7 @@ function Personal() {
       birth_date: p.birth_date ?? "", gender: p.gender ?? "", bio: p.bio ?? "", country: p.country ?? "",
       preferred_language: p.preferred_language ?? "", phone: p.phone ?? "",
     });
-    setVis({ show_country: p.show_country, show_city: p.show_city, show_bio: p.show_bio, show_birth_date: p.show_birth_date, show_gender: p.show_gender, show_support_activity: p.show_support_activity });
+    setVis({ show_country: p.show_country, show_city: p.show_city, show_bio: p.show_bio, show_birth_date: p.show_birth_date, show_gender: p.show_gender, show_support_activity: p.show_support_activity, discoverable: p.discoverable });
   }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Offer free usernames built from the names while the field is empty.
@@ -129,7 +129,7 @@ function Personal() {
 
   const toggles: [string, Parameters<typeof t>[0]][] = [
     ["show_country", "acShowCountry"], ["show_city", "acShowCity"], ["show_bio", "acShowBio"],
-    ["show_birth_date", "acShowBirth"], ["show_gender", "acShowGender"], ["show_support_activity", "acShowSupport"],
+    ["show_birth_date", "acShowBirth"], ["show_gender", "acShowGender"], ["show_support_activity", "acShowSupport"], ["discoverable", "discoverOptIn"],
   ];
 
   return (
@@ -210,10 +210,11 @@ function Personal() {
           {toggles.map(([k, label]) => (
             <li key={k} className="flex items-center justify-between gap-3 py-3">
               <span className="text-sm">{t(label)}</span>
-              <input type="checkbox" className="size-5 accent-primary" checked={!!vis[k]} onChange={(e) => setVis((o) => ({ ...o, [k]: e.target.checked }))} />
+              <input type="checkbox" aria-label={t(label)} className="size-5 accent-primary" checked={!!vis[k]} onChange={(e) => setVis((o) => ({ ...o, [k]: e.target.checked }))} />
             </li>
           ))}
         </ul>
+        <p className="mt-2 rounded-2xl bg-secondary px-3 py-2 text-xs leading-5 text-muted-foreground">{t("discoverOptInHint")}</p>
       </section>
 
       <button onClick={save} disabled={busy} className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-cta font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">
