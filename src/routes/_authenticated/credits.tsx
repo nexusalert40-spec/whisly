@@ -68,9 +68,9 @@ function Credits() {
       </div>
 
       <div className="mt-5 grid grid-cols-3 gap-1 rounded-3xl bg-secondary p-1.5" aria-label={t("payMethods")}>
-        <Button variant="ghost" onClick={() => setMethod("stripe")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-7 [&_svg]:w-auto rounded-2xl px-2", method === "stripe" ? "bg-card shadow-soft" : "text-muted-foreground")}><StripeMark className="h-7" /></Button>
-        <Button variant="ghost" onClick={() => setMethod("payoneer")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-7 [&_svg]:w-auto rounded-2xl px-1", method === "payoneer" ? "bg-card shadow-soft" : "text-muted-foreground")}><PayoneerMark className="h-7" /></Button>
-        <Button variant="ghost" aria-label={`Binance / ${t("payCrypto")}`} onClick={() => setMethod("crypto")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-7 [&_svg]:w-auto flex items-center justify-center rounded-2xl px-2", method === "crypto" ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}><BinanceMark className="h-7 w-auto" /></Button>
+        <Button variant="ghost" onClick={() => setMethod("stripe")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-6 [&_svg]:max-w-full overflow-hidden [&_svg]:w-auto rounded-2xl px-2", method === "stripe" ? "bg-card shadow-soft" : "text-muted-foreground")}><StripeMark className="h-7" /></Button>
+        <Button variant="ghost" onClick={() => setMethod("payoneer")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-6 [&_svg]:max-w-full overflow-hidden [&_svg]:w-auto rounded-2xl px-1", method === "payoneer" ? "bg-card shadow-soft" : "text-muted-foreground")}><PayoneerMark className="h-7" /></Button>
+        <Button variant="ghost" aria-label={`Binance / ${t("payCrypto")}`} onClick={() => setMethod("crypto")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-6 [&_svg]:max-w-full overflow-hidden [&_svg]:w-auto flex items-center justify-center rounded-2xl px-2", method === "crypto" ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}><BinanceMark className="h-7 w-auto" /></Button>
       </div>
 
       <section className="mt-5">
