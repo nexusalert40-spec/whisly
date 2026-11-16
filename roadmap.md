@@ -1,4 +1,5 @@
 # Whisly Phase 2
+- [ ] Nov 16 technical SEO: audit every public route, crawling/indexing, canonicals, metadata, headings, image alternatives, structured data, sitemap, HTTPS/duplicates, 404s and real-visitor Core Web Vitals; report findings, then implement approved fixes without changing design or features.
 - [x] Nov 14: official Google Pay TEST button for all three upgrade plans, with truthful test-only receipt (no real upgrade); simulated official-button completion and all plan prices tested
 - [x] Nov 14: homepage open-amount project support across available payment methods, with clear test/manual disclosures; provider switching, crypto addresses and visible Stripe account restriction checked
 - [x] Nov 14: owner-only controls for upgrades, credit sales, gifts and member bans; owner confirmed as nexusalert40@gmail.com; activation waits for that email to register
