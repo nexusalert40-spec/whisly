@@ -6,6 +6,7 @@ import { Logo, WaveFooter } from "@/components/whisly/Logo";
 import { Field, GradientButton } from "@/components/whisly/fields";
 import { passwordSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({

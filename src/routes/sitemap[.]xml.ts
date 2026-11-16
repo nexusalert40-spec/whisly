@@ -1,8 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-const BASE_URL = "https://www.whisly.online";
-// Public, indexable pages only. Signed-in app pages and /auth (noindex) are excluded.
-const PATHS = ["/", "/signup", "/login", "/legal"];
+import { PUBLIC_INDEXABLE_PATHS, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

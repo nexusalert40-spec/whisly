@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { z } from "zod";
 import { verifySupportPayment } from "@/lib/stripe.functions";
 import { useI18n } from "@/lib/i18n";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/support-return")({
   validateSearch: z.object({ session_id: z.string().optional() }),

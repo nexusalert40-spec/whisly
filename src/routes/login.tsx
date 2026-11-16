@@ -8,6 +8,7 @@ import { loginSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { GoogleButton } from "@/components/whisly/GoogleButton";
 import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/login")({
   head: () => ({

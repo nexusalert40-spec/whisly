@@ -74,7 +74,7 @@ const en = {
   lpLogin: "Log in",
   lpJoin: "Join",
   lpKicker: "Listen. Share. Connect.",
-  lpH1: "Every Voice Has a Story.",
+  lpH1: "Share Your Voice. Tell Your Story.",
   lpLead: "Whisly is a social audio network where people record short, true stories in their own voice and listen to others from their country.",
   lpJoinWhisly: "Join Whisly",
   lpExplore: "Explore Stories",

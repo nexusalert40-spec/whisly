@@ -5,6 +5,7 @@ import { GoogleButton } from "@/components/whisly/GoogleButton";
 import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 import { useI18n } from "@/lib/i18n";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
+import { NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({

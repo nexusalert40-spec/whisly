@@ -4,19 +4,19 @@ import { Logo } from "@/components/whisly/Logo";
 import { LanguageSwitcher } from "@/components/whisly/LanguageSwitcher";
 import { DownloadApp } from "@/components/whisly/DownloadApp";
 import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
-import { HeroSlides } from "@/components/whisly/HeroSlides";
+import { FIRST_HERO_IMAGE, HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { ProjectSupport } from "@/components/whisly/ProjectSupport";
 import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
-import listeningImg from "@/assets/listening.jpg";
-import cafeImg from "@/assets/cafe-talk.jpg";
+import listeningImg from "@/assets/listening.jpg?format=webp&quality=80";
+import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=80";
 
-const TITLE = "Whisly — Every Voice Has a Story";
+const TITLE = "Whisly – Share Your Voice, Stories & Thoughts";
 const OG_IMAGE = "https://www.whisly.online/og-image.jpg";
 const DESC =
-  "Whisly is a social audio network: record a real story in your own voice (up to 3 minutes), publish it to your country's feed, and listen, like, save and message other members.";
+  "Share your voice, express your thoughts, and discover stories from people around the world on Whisly, a platform for audio sharing and storytelling.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,7 +36,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: OG_IMAGE },
     ],
-    links: [{ rel: "canonical", href: "https://www.whisly.online/" }],
+    links: [
+      { rel: "canonical", href: "https://www.whisly.online/" },
+      { rel: "preload", as: "image", href: FIRST_HERO_IMAGE, fetchpriority: "high" },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -49,6 +52,21 @@ export const Route = createFileRoute("/")({
             url: "https://www.whisly.online/",
             logo: "https://www.whisly.online/logo.png",
             email: "nexusalert40@gmail.com",
+            sameAs: [
+              "https://x.com/SeyyidAhme41489",
+              "https://www.facebook.com/share/1CP9vw9zDj/",
+              "https://www.tiktok.com/@whisly11",
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "Whisly",
+            url: "https://www.whisly.online/",
+            description: DESC,
+            applicationCategory: "SocialNetworkingApplication",
+            applicationSubCategory: "Audio sharing and storytelling",
+            operatingSystem: "Web",
           },
         ]),
       },
