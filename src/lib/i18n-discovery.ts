@@ -84,7 +84,7 @@ export const DISCOVERY_TR: Record<string, Record<string, string>> = {
     rcRecording: "録音中…", rcReady: "録音ができました", rcStop: "停止", rcRecord: "録音", rcPlay: "再生", rcPause: "一時停止",
     sampleStory1: "朝を変えた小さな習慣", sampleStory2: "ちょうど良い時に現れた友人", sampleStory3: "再び始めて学んだこと",
     sampleStory4: "自分の道を選んだ日", sampleStory5: "今も覚えている会話", sampleStory6: "どこへ行っても心にある故郷の声",
-    sampleStory7: "つらい一週間の後で calm を取り戻す", sampleStory8: "ようやくアイデアを形にした理由", sampleStory9: "受け継ぎたい家族の教え", sampleStory10: "声を上げたことが新しい始まりに",
+    sampleStory7: "つらい一週間の後で穏やかさを取り戻す", sampleStory8: "ようやくアイデアを形にした理由", sampleStory9: "受け継ぎたい家族の教え", sampleStory10: "声を上げたことが新しい始まりに",
   },
   es: {
     discoverTitle: "Creadores elegidos para ti", discoverSubtitle: "Según tu país y tus intereses", discoverSample: "Ejemplo",
