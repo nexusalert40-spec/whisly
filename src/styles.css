@@ -248,6 +248,13 @@
   transform: translateZ(18px);
   transition: height 70ms linear;
 }
+/* Scaling a preserve-3d child on mousedown can move the hit target before mouseup. */
+.recorder-frame button:active:not(:disabled) {
+  transform: none;
+}
+.recorder-frame .recorder-mic:active:not(:disabled) {
+  transform: translateZ(38px);
+}
 @media (max-width: 380px) {
   .recorder-frame { transform: rotateX(2deg); }
 }
