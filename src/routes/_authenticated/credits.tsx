@@ -68,9 +68,9 @@ function Credits() {
       </div>
 
       <div className="mt-5 grid grid-cols-3 gap-1 rounded-3xl bg-secondary p-1.5" aria-label={t("payMethods")}>
-        <Button variant="ghost" onClick={() => setMethod("stripe")} className={cn("rounded-2xl px-2", method === "stripe" ? "bg-card shadow-soft" : "text-muted-foreground")}><StripeMark className="h-5" /></Button>
-        <Button variant="ghost" onClick={() => setMethod("payoneer")} className={cn("rounded-2xl px-1", method === "payoneer" ? "bg-card shadow-soft" : "text-muted-foreground")}><PayoneerMark className="h-5" /></Button>
-        <Button variant="ghost" aria-label={`Binance / ${t("payCrypto")}`} onClick={() => setMethod("crypto")} className={cn("flex items-center justify-center rounded-2xl px-2", method === "crypto" ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}><BinanceMark className="h-5 w-auto" /></Button>
+        <Button variant="ghost" onClick={() => setMethod("stripe")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-6 [&_svg]:max-w-full overflow-hidden [&_svg]:w-auto rounded-2xl px-2", method === "stripe" ? "bg-card shadow-soft" : "text-muted-foreground")}><StripeMark className="h-7" /></Button>
+        <Button variant="ghost" onClick={() => setMethod("payoneer")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-6 [&_svg]:max-w-full overflow-hidden [&_svg]:w-auto rounded-2xl px-1", method === "payoneer" ? "bg-card shadow-soft" : "text-muted-foreground")}><PayoneerMark className="h-7" /></Button>
+        <Button variant="ghost" aria-label={`Binance / ${t("payCrypto")}`} onClick={() => setMethod("crypto")} className={cn("h-14 [&_svg]:size-auto [&_svg]:h-6 [&_svg]:max-w-full overflow-hidden [&_svg]:w-auto flex items-center justify-center rounded-2xl px-2", method === "crypto" ? "bg-card text-primary shadow-soft" : "text-muted-foreground")}><BinanceMark className="h-7 w-auto" /></Button>
       </div>
 
       <section className="mt-5">
@@ -120,7 +120,7 @@ function PayoneerFlow({ pack }: { pack: PackId }) {
       <p className="text-sm leading-6 text-muted-foreground">{t("payoneerInstructions")}</p>
       <p className="rounded-2xl bg-secondary p-3 text-center font-semibold">{CREDIT_PACKS[pack].credits} {t("credits")} · ${CREDIT_PACKS[pack].price} USD</p>
       <a href={PAYONEER_URL} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-full bg-secondary font-semibold text-primary">
-        <PayoneerMark className="h-5" /> {t("openPayoneer")} <ExternalLink className="size-4" />
+        <PayoneerMark className="h-7" /> {t("openPayoneer")} <ExternalLink className="size-4" />
       </a>
       <label className="block text-sm font-medium" htmlFor="payoneer-reference">{t("payoneerReference")}</label>
       <input id="payoneer-reference" value={reference} onChange={(event) => setReference(event.target.value)} maxLength={120} className="h-12 w-full rounded-full border bg-muted/60 px-4 text-sm outline-none focus:border-primary" />

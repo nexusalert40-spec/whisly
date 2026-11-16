@@ -28,7 +28,7 @@ export function StripeCheckoutButton({ checkout }: { checkout: () => Promise<{ u
   return (
     <div className="w-full">
       <GradientButton onClick={start} loading={busy} className="gap-3">
-        <StripeMark className="h-5" />
+        <StripeMark className="h-7" />
         <span>{t("payWithStripe")}</span>
       </GradientButton>
       {errorMessage && <p role="alert" className="mt-3 text-center text-sm font-medium text-destructive">{errorMessage}</p>}
