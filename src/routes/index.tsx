@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.whisly.online/" },
-      { rel: "preload", as: "image", href: FIRST_HERO_IMAGE, imagesrcset: FIRST_HERO_SRCSET, imagesizes: "100vw", fetchpriority: "high" },
+      { rel: "preload", as: "image", href: FIRST_HERO_IMAGE, imageSrcSet: FIRST_HERO_SRCSET, imageSizes: "100vw", fetchPriority: "high" },
     ],
     scripts: [
       {
