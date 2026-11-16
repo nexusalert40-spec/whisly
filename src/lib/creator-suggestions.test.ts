@@ -20,6 +20,12 @@ describe("creator suggestions", () => {
     expect(cards[0]?.category).toBe("family");
   });
 
+  it("prioritizes the chosen interest even when no matching sample has the same country", () => {
+    const cards = rankSampleCreators("DZ", "love");
+    expect(cards[0]?.category).toBe("love");
+    expect(cards[0]?.key).toBe("sofia");
+  });
+
   it("keeps all ten sample identities distinct and never adds engagement numbers", () => {
     expect(new Set(SAMPLE_CREATORS.map((creator) => creator.key)).size).toBe(10);
     for (const creator of SAMPLE_CREATORS) {

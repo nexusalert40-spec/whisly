@@ -70,7 +70,7 @@ export function rankSampleCreators(country: string, category: Category) {
   return [...SAMPLE_CREATORS].sort((a, b) => {
     const score = (creator: SampleCreator) =>
       (creator.countries.includes(code) ? 200 : 0) +
-      (category === "all" ? 20 : creator.category === category ? 100 : 0) +
+      (category === "all" ? 20 : creator.category === category ? 300 : 0) +
       stableScore(`${code}:${category}:${creator.key}`);
     return score(b) - score(a);
   });
