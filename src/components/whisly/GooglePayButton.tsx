@@ -49,7 +49,9 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
       });
       container.current?.replaceChildren(element);
     }).catch((error: unknown) => {
-      if (active) toast.error(error instanceof Error ? error.message : t("gpayUnavailable"));
+      if (!active) return;
+      setStatus("unavailable");
+      toast.error(error instanceof Error ? error.message : t("gpayUnavailable"));
     });
     return () => { active = false; };
   }, [t]);
