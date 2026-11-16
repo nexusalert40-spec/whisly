@@ -90,7 +90,7 @@ function RecordPage() {
       toast.error(tr("rcUnsupported"));
       return;
     }
-    audio.current?.pause();
+    if (audio.current && !audio.current.paused) audio.current.pause();
     voice.stop();
     setPlaying(false);
     setPlayPos(null);
@@ -140,7 +140,7 @@ function RecordPage() {
   }
 
   function reset() {
-    audio.current?.pause();
+    if (audio.current && !audio.current.paused) audio.current.pause();
     voice.stop();
     setPlaying(false);
     setBlob(null);
