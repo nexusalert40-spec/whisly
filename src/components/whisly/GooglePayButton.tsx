@@ -21,7 +21,7 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
   const { t } = useI18n();
   const container = useRef<HTMLDivElement>(null);
   const client = useRef<google.payments.api.PaymentsClient | null>(null);
-  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [busy, setBusy] = useState(false);
   const latest = useRef({ planId, disabled, onSuccess });
   latest.current = { planId, disabled, onSuccess };

@@ -68,16 +68,20 @@ function Upgrade() {
         <p role="status" className="mt-6 rounded-3xl bg-card p-5 text-center text-sm font-medium shadow-soft">{t("upgradesDisabled")}</p>
       ) : (
         <>
-          <div className="mt-6 flex items-center justify-center" aria-label={t("payMethods")}>
-            <span className="rounded-full bg-card px-5 py-3 shadow-soft"><StripeMark className="h-6" /></span>
-          </div>
-          <div className="mt-4"><StripeCheckoutButton checkout={() => createCheckout({ data: { planId: plan } })} /></div>
-          <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{t("oneTimeMembership")}</p>
-          <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />{t("gpayTestDivider")}<span className="h-px flex-1 bg-border" /></div>
-          <div className="rounded-3xl border border-border bg-card p-4 shadow-soft">
-            <p className="mb-3 flex items-center justify-center gap-2 text-center text-xs font-semibold text-muted-foreground"><FlaskConical className="size-4 text-primary" />{t("gpayTestNote")}</p>
+          <section aria-label="Google Pay TEST" className="mt-6 rounded-3xl border-2 border-primary/25 bg-card p-5 shadow-soft">
+            <div className="flex items-center justify-center"><GooglePayMark className="h-16" /></div>
+            <div className="my-4 flex items-center justify-between gap-4 rounded-2xl bg-secondary px-4 py-3 text-start">
+              <span className="text-sm text-muted-foreground">{t("selectedPlan")}</span>
+              <span className="text-end text-sm font-semibold">{PLANS[plan].label} · ${PLANS[plan].price} USD</span>
+            </div>
             <GooglePayButton planId={plan} onSuccess={setReceipt} />
+            <p className="mt-4 flex items-start justify-center gap-2 text-center text-xs font-semibold leading-5 text-muted-foreground"><FlaskConical className="mt-0.5 size-4 shrink-0 text-primary" />{t("gpayTestNote")}</p>
+          </section>
+          <div className="mt-6 rounded-3xl border border-border bg-card p-5 shadow-soft">
+            <div className="mb-4 flex items-center justify-center" aria-label={t("payMethods")}><StripeMark className="h-7" /></div>
+            <StripeCheckoutButton checkout={() => createCheckout({ data: { planId: plan } })} />
           </div>
+          <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{t("oneTimeMembership")}</p>
         </>
       )}
     </main>
