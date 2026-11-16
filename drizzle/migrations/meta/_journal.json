@@ -99,6 +99,13 @@
       "when": 1794654089902,
       "tag": "0013_narrow_app_controls_read_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1794864799763,
+      "tag": "0014_add_opt_in_creator_suggestions",
+      "breakpoints": true
     }
   ]
 }
