@@ -80,10 +80,16 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
   }
 
   return (
-    <div className="relative min-h-12 w-full" aria-busy={busy}>
-      {!ready && <div className="flex h-12 items-center justify-center gap-2 rounded-full bg-foreground text-background"><Loader2 className="size-4 animate-spin" /><span className="text-sm">Google Pay TEST</span></div>}
-      <div ref={container} className="min-h-12 w-full overflow-hidden rounded-full [&>div]:min-h-12" data-testid="google-pay-button" />
-      {busy && <div className="absolute inset-0 flex items-center justify-center rounded-full bg-foreground/80 text-background"><Loader2 className="size-5 animate-spin" /></div>}
+    <div className="relative min-h-14 w-full" aria-busy={busy} aria-disabled={disabled || status !== "ready"}>
+      {status === "loading" && <div role="status" className="flex h-14 items-center justify-center gap-2 rounded-lg bg-foreground text-background"><Loader2 className="size-4 animate-spin" /><span className="text-sm">Google Pay TEST</span></div>}
+      {status === "unavailable" && (
+        <div role="status" className="flex min-h-14 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-secondary p-3 text-center">
+          <GooglePayMark className="h-10" />
+          <span className="text-xs text-muted-foreground">{t("gpayUnavailable")}</span>
+        </div>
+      )}
+      <div ref={container} className={cn("h-14 min-h-14 w-full [&>*]:h-14 [&>*]:min-h-14", status !== "ready" && "hidden", (disabled || busy) && "pointer-events-none opacity-60")} data-testid="google-pay-button" />
+      {busy && <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-foreground/80 text-background"><Loader2 className="size-5 animate-spin" /></div>}
     </div>
   );
 }

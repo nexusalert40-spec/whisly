@@ -80,4 +80,13 @@ describe("Official Google Pay TEST button", () => {
     });
     expect(receipt.reference).toMatch(/^GP-TEST-/);
   });
+
+  it("explains when Google Pay is unavailable instead of showing a permanent loader", async () => {
+    mocks.isReadyToPay.mockResolvedValue({ result: false });
+    render(<GooglePayButton planId="month_1" onSuccess={vi.fn()} />);
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("gpayUnavailable"));
+    expect(mocks.createButton).not.toHaveBeenCalled();
+    expect(screen.getByRole("img", { name: "Google Pay TEST" })).toBeInTheDocument();
+  });
 });
