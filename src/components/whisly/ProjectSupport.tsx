@@ -36,9 +36,9 @@ export function ProjectSupport() {
         {!parsed && <p role="alert" className="mt-2 text-sm text-destructive">{t("supportAmountInvalid")}</p>}
 
         <div className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1 rounded-3xl bg-secondary p-1.5" aria-label={t("payMethods")}>
-          <MethodButton active={method === "stripe"} onClick={() => setMethod("stripe")} label="Stripe"><StripeMark className="h-5" /></MethodButton>
-          <MethodButton active={method === "payoneer"} onClick={() => setMethod("payoneer")} label="Payoneer"><PayoneerMark className="h-5" /></MethodButton>
-          <MethodButton active={method === "crypto"} onClick={() => setMethod("crypto")} label="Binance"><BinanceMark className="h-5" /></MethodButton>
+          <MethodButton active={method === "stripe"} onClick={() => setMethod("stripe")} label="Stripe"><StripeMark className="h-7" /></MethodButton>
+          <MethodButton active={method === "payoneer"} onClick={() => setMethod("payoneer")} label="Payoneer"><PayoneerMark className="h-7" /></MethodButton>
+          <MethodButton active={method === "crypto"} onClick={() => setMethod("crypto")} label="Binance"><BinanceMark className="h-7" /></MethodButton>
         </div>
 
         <div className="mx-auto mt-5 max-w-xl rounded-3xl border border-border bg-background p-5 shadow-soft">
@@ -50,7 +50,7 @@ export function ProjectSupport() {
           )}
           {method === "payoneer" && (
             <>
-              <PayoneerMark className="mx-auto h-7" />
+              <PayoneerMark className="mx-auto h-9" />
               <p className="mt-4 text-sm leading-6 text-muted-foreground">{t("supportPayoneerNote").replace("{amount}", parsed ? String(parsed) : "—")}</p>
               <a href={PAYONEER_URL} target="_blank" rel="noreferrer" className="mt-4 flex h-12 items-center justify-center gap-2 rounded-full bg-secondary font-semibold text-primary">{t("openPayoneer")}<ExternalLink className="size-4" /></a>
             </>
@@ -65,7 +65,7 @@ export function ProjectSupport() {
         </div>
 
         <div className="mx-auto mt-6 max-w-xl rounded-3xl border border-dashed border-border p-4">
-          <p className="flex items-center justify-center gap-2 text-xs font-semibold text-muted-foreground"><GooglePayMark className="h-5" />{t("gpayHomeTestNote")}</p>
+          <p className="flex items-center justify-center gap-2 text-xs font-semibold text-muted-foreground"><GooglePayMark className="h-7" />{t("gpayHomeTestNote")}</p>
           <Link to="/upgrade" className="mt-3 inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background">{t("openUpgradeTest")}</Link>
         </div>
         <PaymentMarksRow className="mt-9" label={t("paymentPartners")} />
@@ -91,7 +91,7 @@ function SupportWallet({ network }: { network: CryptoNetwork }) {
   }
   return (
     <div className="rounded-2xl border border-border bg-card p-4 text-start">
-      <CryptoWalletMark network={network} className="h-5" />
+      <CryptoWalletMark network={network} className="h-7" />
       <p className="mt-2 text-sm font-semibold">{wallet.label}</p>
       <code dir="ltr" className="mt-2 block break-all font-mono text-xs leading-5 text-muted-foreground">{wallet.address}</code>
       <Button type="button" variant="outline" onClick={copy} className="mt-3 h-9 rounded-full">{copied ? <Check className="size-4" /> : <Copy className="size-4" />}{copied ? t("copied") : t("crCopy")}</Button>

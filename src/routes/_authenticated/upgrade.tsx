@@ -69,7 +69,7 @@ function Upgrade() {
       ) : (
         <>
           <section aria-label="Google Pay TEST" className="mt-6 rounded-3xl border-2 border-primary/25 bg-card p-5 shadow-soft">
-            <div className="flex items-center justify-center"><GooglePayMark className="h-16" /></div>
+            <div className="flex items-center justify-center"><GooglePayMark className="h-20" /></div>
             <div className="my-4 flex items-center justify-between gap-4 rounded-2xl bg-secondary px-4 py-3 text-start">
               <span className="text-sm text-muted-foreground">{t("selectedPlan")}</span>
               <span className="text-end text-sm font-semibold">{PLANS[plan].label} · ${PLANS[plan].price} USD</span>
@@ -78,7 +78,7 @@ function Upgrade() {
             <p className="mt-4 flex items-start justify-center gap-2 text-center text-xs font-semibold leading-5 text-muted-foreground"><FlaskConical className="mt-0.5 size-4 shrink-0 text-primary" />{t("gpayTestNote")}</p>
           </section>
           <div className="mt-6 rounded-3xl border border-border bg-card p-5 shadow-soft">
-            <div className="mb-4 flex items-center justify-center" aria-label={t("payMethods")}><StripeMark className="h-7" /></div>
+            <div className="mb-4 flex items-center justify-center" aria-label={t("payMethods")}><StripeMark className="h-9" /></div>
             <StripeCheckoutButton checkout={() => createCheckout({ data: { planId: plan } })} />
           </div>
           <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">{t("oneTimeMembership")}</p>
@@ -93,7 +93,7 @@ function TestReceipt({ receipt, onBack }: { receipt: GooglePayReceipt; onBack: (
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-10 text-center">
       <CheckCircle2 className="mx-auto size-16 text-primary" />
-      <div className="mt-5 flex justify-center"><GooglePayMark className="h-16" /></div>
+      <div className="mt-5 flex justify-center"><GooglePayMark className="h-20" /></div>
       <h1 className="mt-2 text-3xl font-bold">{t("gpayTestSuccess")}</h1>
       <p className="mt-3 leading-6 text-muted-foreground">{t("gpayNoUpgrade")}</p>
       <dl className="mt-7 space-y-4 rounded-3xl border border-border bg-card p-5 text-start shadow-soft">

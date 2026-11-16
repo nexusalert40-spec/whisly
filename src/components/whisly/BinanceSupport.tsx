@@ -36,7 +36,7 @@ export function BinanceSupport() {
     <section id="binance-support" aria-labelledby="binance-support-title" className="scroll-mt-20 border-b border-border bg-card">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 md:grid-cols-2">
         <div>
-          <BinanceMark className="h-7 w-auto" />
+          <BinanceMark className="h-9 w-auto" />
           <h2 id="binance-support-title" className="mt-4 text-3xl font-light sm:text-4xl">{t("binanceSupportTitle")}</h2>
           <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">{t("binanceSupportBody")}</p>
         </div>

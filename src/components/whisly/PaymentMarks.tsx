@@ -104,12 +104,12 @@ const PARTNER_MARKS: Record<PaymentPartner, (p: { className?: string | undefined
 /** Supported payment marks shown together; Google Pay is always labelled TEST. */
 export function PaymentMarksRow({ className, label }: { className?: string | undefined; label?: string | undefined }) {
   return (
-    <div dir="ltr" aria-label={label} className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
+    <div dir="ltr" aria-label={label} className={cn("grid w-full max-w-xl grid-cols-2 gap-3 sm:grid-cols-3 mx-auto", className)}>
       {PAYMENT_PARTNERS.map((id) => {
         const Mark = PARTNER_MARKS[id];
         return (
-          <span key={id} className="inline-flex h-11 items-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft">
-            <Mark className={id === "googlepay" ? "h-10" : "h-5"} />
+          <span key={id} className="flex h-16 items-center justify-center rounded-2xl border border-border bg-card px-4 text-foreground shadow-soft transition-transform hover:-translate-y-0.5">
+            <Mark className={id === "googlepay" ? "h-14" : "h-8"} />
           </span>
         );
       })}
