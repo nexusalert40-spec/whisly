@@ -11,7 +11,7 @@ export function createGooglePayRequest(planId: PlanId): google.payments.api.Paym
   return {
     apiVersion: 2,
     apiVersionMinor: 0,
-    merchantInfo: { merchantName: "Whisly" },
+    merchantInfo: { merchantId: "12345678901234567890", merchantName: "Whisly" },
     allowedPaymentMethods: [{
       type: "CARD",
       parameters: {
