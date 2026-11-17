@@ -76,7 +76,7 @@ describe("Official Google Pay TEST button", () => {
     expect(receipt).toMatchObject({
       planId: "year_1",
       price: "34.99",
-      paymentMethod: "TEST Visa •••• 1111",
+      paymentMethod: "Google Pay",
     });
     expect(receipt.reference).toMatch(/^GP-TEST-/);
   });
