@@ -11,16 +11,17 @@ export function createGooglePayRequest(planId: PlanId): google.payments.api.Paym
   return {
     apiVersion: 2,
     apiVersionMinor: 0,
-    merchantInfo: { merchantId: "12345678901234567890", merchantName: "Whisly" },
+    // TEST environment needs no Google merchant ID; Google substitutes a test one.
+    merchantInfo: { merchantName: "Whisly" } as google.payments.api.MerchantInfo,
     allowedPaymentMethods: [{
       type: "CARD",
       parameters: {
         allowedAuthMethods: ["PAN_ONLY", "CRYPTOGRAM_3DS"],
-        allowedCardNetworks: ["AMEX", "DISCOVER", "MASTERCARD", "VISA"],
+        allowedCardNetworks: ["AMEX", "DISCOVER", "INTERAC", "JCB", "MASTERCARD", "VISA"],
       },
       tokenizationSpecification: {
         type: "PAYMENT_GATEWAY",
-        parameters: { gateway: "example", gatewayMerchantId: "whisly-test" },
+        parameters: { gateway: "example", gatewayMerchantId: "exampleGatewayMerchantId" },
       },
     }],
     transactionInfo: {
@@ -28,6 +29,7 @@ export function createGooglePayRequest(planId: PlanId): google.payments.api.Paym
       totalPrice: plan.price,
       currencyCode: "USD",
       countryCode: "US",
+      checkoutOption: "COMPLETE_IMMEDIATE_PURCHASE",
     },
   };
 }
@@ -56,4 +58,14 @@ export function loadGooglePayScript(): Promise<void> {
     }
   });
   return loader;
+}
+
+/** Turns a Google Pay error into a clear, user-facing reason. */
+export function describeGooglePayError(error: unknown): { kind: "canceled" | "popup" | "invalid" | "api"; detail: string } {
+  const e = (error && typeof error === "object" ? error : {}) as { statusCode?: string; statusMessage?: string; message?: string };
+  const detail = e.statusMessage || e.message || String(error);
+  if (e.statusCode === "CANCELED") return { kind: "canceled", detail };
+  if (/popup|blocked|gesture/i.test(detail)) return { kind: "popup", detail };
+  if (e.statusCode === "DEVELOPER_ERROR" || e.statusCode === "BUYER_ACCOUNT_ERROR") return { kind: "invalid", detail };
+  return { kind: "api", detail };
 }

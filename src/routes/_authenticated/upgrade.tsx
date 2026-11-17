@@ -98,8 +98,11 @@ function TestReceipt({ receipt, onBack }: { receipt: GooglePayReceipt; onBack: (
       <p className="mt-3 leading-6 text-muted-foreground">{t("gpayNoUpgrade")}</p>
       <dl className="mt-7 space-y-4 rounded-3xl border border-border bg-card p-5 text-start shadow-soft">
         <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("selectedPlan")}</dt><dd className="text-end font-semibold">{receipt.planLabel}</dd></div>
-        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("planPrice")}</dt><dd className="font-semibold">${receipt.price} USD</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("planPrice")}</dt><dd className="font-semibold">${receipt.price}</dd></div>
         <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("paymentMethod")}</dt><dd className="text-end font-semibold">{receipt.paymentMethod}</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("gpayCurrency")}</dt><dd className="font-semibold">USD</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("gpayEnvironment")}</dt><dd className="font-semibold">TEST</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t("gpayStatus")}</dt><dd className="text-end font-semibold">{t("gpayStatusValue")}</dd></div>
         <div><dt className="text-muted-foreground">{t("testReference")}</dt><dd dir="ltr" className="mt-1 break-all font-mono text-xs">{receipt.reference}</dd></div>
         <div><dt className="text-muted-foreground">{t("completedAt")}</dt><dd className="mt-1 text-sm">{new Date(receipt.completedAt).toLocaleString()}</dd></div>
       </dl>
