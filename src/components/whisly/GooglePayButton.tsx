@@ -23,6 +23,7 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
   const client = useRef<google.payments.api.PaymentsClient | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const latest = useRef({ planId, disabled, onSuccess });
   latest.current = { planId, disabled, onSuccess };
 
@@ -58,7 +59,8 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
 
   async function pay() {
     const current = latest.current;
-    if (!client.current || current.disabled || busy) return;
+    if (!client.current || current.disabled || busyRef.current) return;
+    busyRef.current = true;
     setBusy(true);
     try {
       const paymentData = await client.current.loadPaymentData(createGooglePayRequest(current.planId));
@@ -73,8 +75,13 @@ export function GooglePayButton({ planId, disabled, onSuccess }: { planId: PlanI
       });
     } catch (error) {
       const status = error && typeof error === "object" && "statusCode" in error ? String(error.statusCode) : "";
-      if (status !== "CANCELED") toast.error(t("gpayFailed"));
+      const detail = error && typeof error === "object" && "statusMessage" in error ? String(error.statusMessage) : "";
+      if (status !== "CANCELED") {
+        console.error("Google Pay error", error);
+        toast.error(window.self !== window.top ? `${t("gpayFailed")} — open the site in its own tab.` : detail ? `${t("gpayFailed")} (${detail})` : t("gpayFailed"));
+      }
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   }
