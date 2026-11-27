@@ -1,24 +1,15 @@
-import { useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { Check, Copy, ExternalLink, Heart } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { StripeCheckoutButton } from "@/components/whisly/StripeCheckoutButton";
-import { BinanceMark, CryptoWalletMark, GooglePayMark, PaymentMarksRow, PayoneerMark, StripeMark } from "@/components/whisly/PaymentMarks";
+import { CryptoWalletMark, PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
-import { CRYPTO_WALLETS, PAYONEER_URL, normaliseWholeSupportAmount, type CryptoNetwork } from "@/lib/plans";
-import { createSupportCheckout } from "@/lib/stripe.functions";
-import { cn } from "@/lib/utils";
+import { CRYPTO_WALLETS, normaliseWholeSupportAmount, type CryptoNetwork } from "@/lib/plans";
 
-type Method = "stripe" | "payoneer" | "crypto";
-
-/** Voluntary site support with an open whole-dollar amount and truthful provider limits. */
+/** Voluntary project support by direct crypto transfer; no account benefit is implied. */
 export function ProjectSupport() {
   const { t } = useI18n();
   const [amount, setAmount] = useState("5");
-  const [method, setMethod] = useState<Method>("stripe");
-  const createCheckout = useServerFn(createSupportCheckout);
   const parsed = normaliseWholeSupportAmount(Number(amount));
 
   return (
@@ -35,47 +26,18 @@ export function ProjectSupport() {
         </div>
         {!parsed && <p role="alert" className="mt-2 text-sm text-destructive">{t("supportAmountInvalid")}</p>}
 
-        <div className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-1 rounded-3xl bg-secondary p-1.5" aria-label={t("payMethods")}>
-          <MethodButton active={method === "stripe"} onClick={() => setMethod("stripe")} label="Stripe"><StripeMark className="h-7" /></MethodButton>
-          <MethodButton active={method === "payoneer"} onClick={() => setMethod("payoneer")} label="Payoneer"><PayoneerMark className="h-7" /></MethodButton>
-          <MethodButton active={method === "crypto"} onClick={() => setMethod("crypto")} label="Binance"><BinanceMark className="h-7" /></MethodButton>
-        </div>
-
-        <div className="mx-auto mt-5 max-w-xl rounded-3xl border border-border bg-background p-5 shadow-soft">
-          {method === "stripe" && (
-            <>
-              <p className="mb-4 text-sm text-muted-foreground">{parsed ? t("supportStripeNote").replace("{amount}", String(parsed)) : t("supportAmountInvalid")}</p>
-              {parsed ? <StripeCheckoutButton checkout={() => createCheckout({ data: { amount: parsed } })} /> : <Button disabled className="h-13 w-full rounded-full">{t("payWithStripe")}</Button>}
-            </>
-          )}
-          {method === "payoneer" && (
-            <>
-              <PayoneerMark className="mx-auto h-9" />
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">{t("supportPayoneerNote").replace("{amount}", parsed ? String(parsed) : "—")}</p>
-              <a href={PAYONEER_URL} target="_blank" rel="noreferrer" className="mt-4 flex h-12 items-center justify-center gap-2 rounded-full bg-secondary font-semibold text-primary">{t("openPayoneer")}<ExternalLink className="size-4" /></a>
-            </>
-          )}
-          {method === "crypto" && (
-            <div className="space-y-3">
-              <p className="text-start text-sm leading-6 text-muted-foreground">{t("supportCryptoNote")}</p>
-              {(Object.keys(CRYPTO_WALLETS) as CryptoNetwork[]).map((network) => <SupportWallet key={network} network={network} />)}
-            </div>
-          )}
+        <div className="mx-auto mt-6 max-w-xl rounded-3xl border border-border bg-background p-5 shadow-soft">
+          <p className="text-start text-sm leading-6 text-muted-foreground">{t("supportCryptoNote")}</p>
+          {parsed && <p className="mt-4 rounded-2xl bg-secondary px-4 py-3 text-sm font-semibold">{t("supportAmount")}: ${parsed} USD</p>}
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {(Object.keys(CRYPTO_WALLETS) as CryptoNetwork[]).map((network) => <SupportWallet key={network} network={network} />)}
+          </div>
           <p className="mt-4 text-xs leading-5 text-muted-foreground">{t("supportNoBenefits")}</p>
-        </div>
-
-        <div className="mx-auto mt-6 max-w-xl rounded-3xl border border-dashed border-border p-4">
-          <p className="flex items-center justify-center gap-2 text-xs font-semibold text-muted-foreground"><GooglePayMark className="h-7" />{t("gpayHomeTestNote")}</p>
-          <Link to="/upgrade" className="mt-3 inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background">{t("openUpgradeTest")}</Link>
         </div>
         <PaymentMarksRow className="mt-9" label={t("paymentPartners")} />
       </div>
     </section>
   );
-}
-
-function MethodButton({ active, onClick, label, children }: { active: boolean; onClick: () => void; label: string; children: ReactNode }) {
-  return <button type="button" aria-label={label} aria-pressed={active} onClick={onClick} className={cn("flex h-14 items-center justify-center rounded-2xl px-2", active ? "bg-card text-foreground shadow-soft" : "text-muted-foreground")}>{children}</button>;
 }
 
 function SupportWallet({ network }: { network: CryptoNetwork }) {
@@ -92,7 +54,7 @@ function SupportWallet({ network }: { network: CryptoNetwork }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-4 text-start">
       <CryptoWalletMark network={network} className="h-7" />
-      <p className="mt-2 text-sm font-semibold">{wallet.label}</p>
+      <p className="mt-3 text-sm font-semibold">{wallet.label}</p>
       <code dir="ltr" className="mt-2 block break-all font-mono text-xs leading-5 text-muted-foreground">{wallet.address}</code>
       <Button type="button" variant="outline" onClick={copy} className="mt-3 h-9 rounded-full">{copied ? <Check className="size-4" /> : <Copy className="size-4" />}{copied ? t("copied") : t("crCopy")}</Button>
     </div>

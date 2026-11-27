@@ -1,14 +1,10 @@
 import { Mail } from "lucide-react";
-import { useLocation } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 /** Floating email/support link; sits above the mobile bottom bar. */
 export function ContactButton() {
   const { t } = useI18n();
-  const { pathname } = useLocation();
   const label = t("contactEditor");
-  // Keep Google Pay's official button and acceptance mark completely unobstructed.
-  if (pathname === "/upgrade") return null;
   return (
     <a
       href="mailto:nexusalert40@gmail.com?subject=Report%20or%20Collaboration"

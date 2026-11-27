@@ -92,21 +92,20 @@ function Security() {
 
   const exportData = () => run("export", async () => {
     const uid = p!.id;
-    const [stories, messages, notifications, payments, crypto, stripe, payoneer, likes, saves] = await Promise.all([
+    const [stories, messages, notifications, payments, crypto, cryptoUpgrades, likes, saves] = await Promise.all([
       supabase.from("stories").select("*").eq("user_id", uid),
       supabase.from("messages").select("*").or(`sender_id.eq.${uid},recipient_id.eq.${uid}`),
       supabase.from("notifications").select("*").eq("user_id", uid),
       supabase.from("payments").select("*").eq("user_id", uid),
       supabase.from("crypto_payments").select("*").eq("user_id", uid),
-      supabase.from("stripe_payments").select("*").eq("user_id", uid),
-      supabase.from("payoneer_payments").select("*").eq("user_id", uid),
+      supabase.from("crypto_upgrade_payments").select("*").eq("user_id", uid),
       supabase.from("likes").select("*").eq("user_id", uid),
       supabase.from("saves").select("*").eq("user_id", uid),
     ]);
     const blob = new Blob([JSON.stringify({
       exported_at: new Date().toISOString(), profile: p, stories: stories.data, messages: messages.data,
       notifications: notifications.data, payments: payments.data, crypto_payments: crypto.data,
-      stripe_payments: stripe.data, payoneer_payments: payoneer.data, likes: likes.data, saves: saves.data,
+      crypto_upgrade_payments: cryptoUpgrades.data, likes: likes.data, saves: saves.data,
     }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

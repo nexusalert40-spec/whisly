@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, LogOut, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/whisly/Logo";
+import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { useI18n } from "@/lib/i18n";
 import { acceptLegalTerms, declineLegalTerms, LEGAL_CONTACT_EMAIL } from "@/lib/legal";
 
@@ -9,7 +10,8 @@ export const Route = createFileRoute("/legal")({
   head: () => ({
     meta: [
       { title: "Privacy Policy & Terms of Use — Whisly" },
-      { name: "description", content: "Read Whisly's terms, privacy practices, community rules, payment conditions, and contact information." },
+      { name: "description", content: "Read Whisly's Terms of Use and Privacy Policy for voice storytelling, audio sharing, public stories, crypto payments, and account privacy." },
+      { name: "keywords", content: "Whisly privacy policy, voice storytelling terms, audio sharing privacy, social audio community rules" },
       { property: "og:title", content: "Privacy Policy & Terms of Use — Whisly" },
       { property: "og:description", content: "Whisly's legal terms, privacy policy, and acceptance options." },
       { property: "og:type", content: "website" },
@@ -66,6 +68,7 @@ function LegalPage() {
         <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className="mt-4 inline-flex max-w-full items-center gap-2 font-medium text-primary underline underline-offset-4">
           <Mail className="size-4 shrink-0" /><span className="break-all">{LEGAL_CONTACT_EMAIL}</span>
         </a>
+        <SocialLinks className="mt-5" />
       </section>
       <footer className="mt-9 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
         <Button size="lg" className="h-12 bg-gradient-brand text-base" onClick={() => acceptLegalTerms(navigate)}><Check />{t("legalAgree")}</Button>

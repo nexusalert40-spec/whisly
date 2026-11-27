@@ -16,10 +16,11 @@ import { LEGAL_UPDATED, requireLegalAcceptance } from "@/lib/legal";
 export const Route = createFileRoute("/signup")({
   head: () => ({
     meta: [
-      { title: "Sign up — Whisly" },
-      { name: "description", content: "Join the Whisly community and share your voice." },
-      { property: "og:title", content: "Sign up — Whisly" },
-      { property: "og:description", content: "Join the Whisly community and share your voice." },
+      { title: "Join Whisly — Share Your Voice & Audio Stories" },
+      { name: "description", content: "Create a free Whisly account to record real-life voice notes, share audio stories, and join a global social audio community." },
+      { name: "keywords", content: "join Whisly, record voice stories, share audio stories, voice sharing community, real-life voice notes" },
+      { property: "og:title", content: "Join Whisly — Share Your Voice & Audio Stories" },
+      { property: "og:description", content: "Create a free Whisly account to record real-life voice notes, share audio stories, and join a global social audio community." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://www.whisly.online/signup" },

@@ -6,7 +6,7 @@ import { DownloadApp } from "@/components/whisly/DownloadApp";
 import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
 import { FIRST_HERO_IMAGE, FIRST_HERO_SRCSET, HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
-import { SocialLinks } from "@/components/whisly/SocialLinks";
+import { OFFICIAL_SOCIAL_LINKS, SocialLinks } from "@/components/whisly/SocialLinks";
 import { ProjectSupport } from "@/components/whisly/ProjectSupport";
 import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
@@ -15,16 +15,17 @@ import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningImg from "@/assets/listening.jpg?format=webp&quality=70";
 import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=70";
 
-const TITLE = "Whisly – Share Your Voice, Stories & Thoughts";
+const TITLE = "Whisly | Voice Storytelling & Real-Life Audio Stories";
 const OG_IMAGE = "https://www.whisly.online/og-image.jpg";
 const DESC =
-  "Share your voice, express your thoughts, and discover stories from people around the world on Whisly, a platform for audio sharing and storytelling.";
+  "Record and share real-life voice notes, listen to authentic audio stories, and connect with a global social audio community on Whisly.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
+      { name: "keywords", content: "Whisly, voice storytelling platform, share audio stories, real-life voice notes, social audio community, podcasting, voice sharing" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
@@ -54,11 +55,7 @@ export const Route = createFileRoute("/")({
             url: "https://www.whisly.online/",
             logo: "https://www.whisly.online/logo.png",
             email: "nexusalert40@gmail.com",
-            sameAs: [
-              "https://x.com/SeyyidAhme41489",
-              "https://www.facebook.com/share/1CP9vw9zDj/",
-              "https://www.tiktok.com/@whisly11",
-            ],
+            sameAs: OFFICIAL_SOCIAL_LINKS.map((link) => link.href),
           },
           {
             "@context": "https://schema.org",
@@ -222,6 +219,7 @@ function Landing() {
                 {t("fdCta")}
                 <ArrowUpRight className="size-4 rtl:-scale-x-100" />
               </a>
+              <SocialLinks className="mt-5" />
             </div>
           </div>
         </section>

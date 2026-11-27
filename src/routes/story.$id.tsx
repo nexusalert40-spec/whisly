@@ -24,6 +24,10 @@ export const Route = createFileRoute("/story/$id")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
+        { name: "keywords", content: `${loaderData.category} voice story, real-life audio story, voice note by ${loaderData.author_name}, Whisly audio sharing` },
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: `${loaderData.title} — Whisly` },
+        { name: "twitter:description", content: desc },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({

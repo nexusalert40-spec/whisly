@@ -1,7 +1,7 @@
 export const SITE_URL = "https://www.whisly.online";
 
 // Static public pages. Story/category URLs are added dynamically in sitemap[.]xml.ts.
-// member-profile, recording, payment-return, or other session-specific URLs here.
+// Never add member profiles, recordings, checkouts, or other session-specific URLs here.
 export const PUBLIC_INDEXABLE_PATHS = ["/", "/signup", "/legal"] as const;
 
 export const NOINDEX_FOLLOW = "noindex, follow";

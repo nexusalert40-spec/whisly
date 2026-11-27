@@ -101,6 +101,42 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_upgrade_payments: {
+        Row: {
+          created_at: string
+          days: number | null
+          id: string
+          network: string
+          plan_id: string
+          reviewed_at: string | null
+          status: string
+          tx_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          days?: number | null
+          id?: string
+          network: string
+          plan_id: string
+          reviewed_at?: string | null
+          status?: string
+          tx_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          days?: number | null
+          id?: string
+          network?: string
+          plan_id?: string
+          reviewed_at?: string | null
+          status?: string
+          tx_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       likes: {
         Row: {
           created_at: string
@@ -713,6 +749,10 @@ export type Database = {
         Returns: string
       }
       review_crypto_payment: {
+        Args: { _approve: boolean; _id: string }
+        Returns: undefined
+      }
+      review_crypto_upgrade_payment: {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
       }

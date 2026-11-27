@@ -28,11 +28,16 @@ export const Route = createFileRoute("/stories/$category")({
     const url = `${SITE_URL}/stories/${params.category}`;
     return {
       meta: [
-        { title: `${seo.name} Voice Stories — Listen on Whisly` },
-        { name: "description", content: `Listen to free 30-second previews of real ${seo.name.toLowerCase()} voice stories about ${seo.blurb}, shared publicly by Whisly creators.` },
-        { property: "og:title", content: `${seo.name} Voice Stories — Whisly` },
-        { property: "og:description", content: `Real voice stories about ${seo.blurb}.` },
+        { title: `${seo.name} Audio Stories & Voice Notes — Whisly` },
+        { name: "description", content: `Listen to 30-second previews of real-life ${seo.name.toLowerCase()} audio stories about ${seo.blurb}, shared by Whisly creators.` },
+        { name: "keywords", content: `${seo.name.toLowerCase()} voice stories, real-life audio stories, voice notes about ${seo.blurb}, social audio community, Whisly` },
+        { property: "og:title", content: `${seo.name} Audio Stories & Voice Notes — Whisly` },
+        { property: "og:description", content: `Real-life audio stories about ${seo.blurb}.` },
+        { property: "og:type", content: "website" },
         { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: `${seo.name} Audio Stories & Voice Notes — Whisly` },
+        { name: "twitter:description", content: `Real-life audio stories about ${seo.blurb}.` },
       ],
       links: [{ rel: "canonical", href: url }],
     };

@@ -7,7 +7,7 @@ describe("search indexing rules", () => {
   });
 
   it("excludes login, password reset, payment returns and member pages", () => {
-    for (const path of ["/login", "/auth", "/reset-password", "/support-return", "/feed", "/profile", "/record"]) {
+    for (const path of ["/login", "/auth", "/reset-password", "/upgrade", "/credits", "/feed", "/profile", "/record"]) {
       expect(PUBLIC_INDEXABLE_PATHS).not.toContain(path);
     }
   });

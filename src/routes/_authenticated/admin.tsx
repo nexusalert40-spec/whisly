@@ -6,7 +6,7 @@ import { ArrowLeft, Ban, Check, RotateCcw, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { CREDIT_PACKS, type PackId } from "@/lib/plans";
+import { CREDIT_PACKS, PLANS, type PackId, type PlanId } from "@/lib/plans";
 import { setMemberBan } from "@/lib/admin.functions";
 import { useAppControls } from "@/hooks/use-app-controls";
 import { useI18n } from "@/lib/i18n";
@@ -17,9 +17,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Owner controls — Whisly" },
-      { name: "description", content: "Owner controls for payments, gifts, withdrawals and member access." },
+      { name: "description", content: "Owner controls for crypto payments, gifts, withdrawals and member access." },
       { property: "og:title", content: "Owner controls — Whisly" },
-      { property: "og:description", content: "Owner controls for payments, gifts, withdrawals and member access." },
+      { property: "og:description", content: "Owner controls for crypto payments, gifts, withdrawals and member access." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -39,9 +39,9 @@ function Admin() {
     queryKey: ["admin-crypto"],
     queryFn: async () => (await supabase.from("crypto_payments").select("*").eq("status", "pending").order("created_at")).data ?? [],
   });
-  const { data: payoneer } = useQuery({
-    queryKey: ["admin-payoneer"],
-    queryFn: async () => (await supabase.from("payoneer_payments").select("*").eq("status", "pending").order("created_at")).data ?? [],
+  const { data: upgrades } = useQuery({
+    queryKey: ["admin-crypto-upgrades"],
+    queryFn: async () => (await supabase.from("crypto_upgrade_payments").select("*").eq("status", "pending").order("created_at")).data ?? [],
   });
   const { data: members } = useQuery({
     queryKey: ["admin-members"],
@@ -56,15 +56,20 @@ function Admin() {
     queryFn: async () => (await supabase.from("withdrawal_requests").select("*").order("created_at", { ascending: false })).data ?? [],
   });
 
-  const review = useMutation({
-    mutationFn: async ({ id, approve, provider }: { id: string; approve: boolean; provider: "crypto" | "payoneer" }) => {
-      const { error } = await supabase.rpc(provider === "crypto" ? "review_crypto_payment" : "review_payoneer_payment", { _id: id, _approve: approve });
+  const reviewCredits = useMutation({
+    mutationFn: async ({ id, approve }: { id: string; approve: boolean }) => {
+      const { error } = await supabase.rpc("review_crypto_payment", { _id: id, _approve: approve });
       if (error) throw error;
     },
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["admin-crypto"] });
-      void qc.invalidateQueries({ queryKey: ["admin-payoneer"] });
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["admin-crypto"] }); },
+    onError: (error) => toast.error(error.message),
+  });
+  const reviewUpgrade = useMutation({
+    mutationFn: async ({ id, approve }: { id: string; approve: boolean }) => {
+      const { error } = await supabase.rpc("review_crypto_upgrade_payment", { _id: id, _approve: approve });
+      if (error) throw error;
     },
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["admin-crypto-upgrades"] }); },
     onError: (error) => toast.error(error.message),
   });
   const saveControls = useMutation({
@@ -130,28 +135,31 @@ function Admin() {
         </ul>
       </section>
 
-      <h2 className="mt-10 text-xl font-bold">Payoneer</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Confirm the reference and exact amount in the Payoneer account before approving.</p>
+      <h2 className="mt-10 text-xl font-bold">{t("adminCryptoUpgrades")}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{t("adminVerifyOnChain")}</p>
       <ul className="mt-3 space-y-2">
-        {payoneer?.length === 0 && <li className="text-muted-foreground">Nothing pending.</li>}
-        {payoneer?.map((payment) => (
-          <li key={payment.id} className="rounded-3xl bg-card p-4 shadow-soft">
-            <p className="font-semibold">{CREDIT_PACKS[payment.pack_id as PackId]?.credits} credits (${CREDIT_PACKS[payment.pack_id as PackId]?.price})</p>
-            <p className="mt-1 break-all font-mono text-sm">{payment.reference}</p>
-            <ReviewButtons disabled={review.isPending} onReview={(approve) => review.mutate({ id: payment.id, approve, provider: "payoneer" })} />
-          </li>
-        ))}
+        {upgrades?.length === 0 && <li className="text-muted-foreground">{t("nothingPending")}</li>}
+        {upgrades?.map((payment) => {
+          const plan = PLANS[payment.plan_id as PlanId];
+          return (
+            <li key={payment.id} className="rounded-3xl bg-card p-4 shadow-soft">
+              <p className="font-semibold">{payment.network === "btc" ? "Trust Wallet · BTC" : "Binance · ETH · Arbitrum One"} — {plan?.label} (${plan?.price})</p>
+              <a className="mt-2 block break-all font-mono text-xs text-primary underline" target="_blank" rel="noreferrer" href={payment.network === "btc" ? `https://mempool.space/tx/${payment.tx_hash}` : `https://arbiscan.io/tx/${payment.tx_hash}`}>{payment.tx_hash}</a>
+              <ReviewButtons disabled={reviewUpgrade.isPending} onReview={(approve) => reviewUpgrade.mutate({ id: payment.id, approve })} />
+            </li>
+          );
+        })}
       </ul>
 
-      <h2 className="mt-8 text-xl font-bold">Crypto</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Check each hash on Arbiscan or a BTC explorer before approving.</p>
+      <h2 className="mt-8 text-xl font-bold">{t("adminCryptoCredits")}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{t("adminVerifyOnChain")}</p>
       <ul className="mt-3 space-y-2">
-        {crypto?.length === 0 && <li className="text-muted-foreground">Nothing pending.</li>}
+        {crypto?.length === 0 && <li className="text-muted-foreground">{t("nothingPending")}</li>}
         {crypto?.map((payment) => (
           <li key={payment.id} className="rounded-3xl bg-card p-4 shadow-soft">
-            <p className="font-semibold">{payment.network === "btc" ? "BTC" : "ETH · Arbitrum"} — {CREDIT_PACKS[payment.pack_id as PackId]?.credits} credits (${CREDIT_PACKS[payment.pack_id as PackId]?.price})</p>
-            <a className="block break-all font-mono text-xs text-primary underline" target="_blank" rel="noreferrer" href={payment.network === "btc" ? `https://mempool.space/tx/${payment.tx_hash}` : `https://arbiscan.io/tx/${payment.tx_hash}`}>{payment.tx_hash}</a>
-            <ReviewButtons disabled={review.isPending} onReview={(approve) => review.mutate({ id: payment.id, approve, provider: "crypto" })} />
+            <p className="font-semibold">{payment.network === "btc" ? "Trust Wallet · BTC" : "Binance · ETH · Arbitrum One"} — {CREDIT_PACKS[payment.pack_id as PackId]?.credits} credits (${CREDIT_PACKS[payment.pack_id as PackId]?.price})</p>
+            <a className="mt-2 block break-all font-mono text-xs text-primary underline" target="_blank" rel="noreferrer" href={payment.network === "btc" ? `https://mempool.space/tx/${payment.tx_hash}` : `https://arbiscan.io/tx/${payment.tx_hash}`}>{payment.tx_hash}</a>
+            <ReviewButtons disabled={reviewCredits.isPending} onReview={(approve) => reviewCredits.mutate({ id: payment.id, approve })} />
           </li>
         ))}
       </ul>

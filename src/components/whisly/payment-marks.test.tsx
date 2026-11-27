@@ -3,23 +3,18 @@ import { describe, expect, it } from "vitest";
 import { PAYMENT_PARTNERS, PaymentMarksRow, CryptoWalletMark } from "./PaymentMarks";
 
 describe("payment provider marks", () => {
-  it("shows Stripe, TEST-only Google Pay, Payoneer, Binance and Trust Wallet", () => {
-    expect([...PAYMENT_PARTNERS]).toEqual(["stripe", "googlepay", "payoneer", "binance", "trustwallet"]);
+  it("offers only Binance and Trust Wallet", () => {
+    expect([...PAYMENT_PARTNERS]).toEqual(["binance", "trustwallet"]);
   });
 
-  it("renders every provider, marks Google Pay TEST and never shows PayPal", () => {
+  it("renders both active crypto brands and no retired payment providers", () => {
     const markup = renderToStaticMarkup(<PaymentMarksRow />);
-    expect(markup).toContain("Stripe");
-    expect(markup).toContain("Google Pay TEST");
-    expect(markup).toContain("G_Pay_Acceptance_Mark");
-    expect(markup).toContain(">TEST</span>");
-    expect(markup).toContain("Payoneer");
     expect(markup).toContain("Binance");
     expect(markup).toContain("Trust Wallet");
-    expect(markup.toLowerCase()).not.toContain("paypal");
+    expect(markup.toLowerCase()).not.toMatch(/stripe|google pay|payoneer|paypal/);
   });
 
-  it("pairs each crypto wallet with its own brand", () => {
+  it("pairs each crypto network with its own brand", () => {
     expect(renderToStaticMarkup(<CryptoWalletMark network="eth_arbitrum" />)).toContain("Binance");
     expect(renderToStaticMarkup(<CryptoWalletMark network="btc" />)).toContain("Trust Wallet");
   });

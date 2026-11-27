@@ -113,6 +113,13 @@
       "when": 1795811966018,
       "tag": "0015_public_story_previews",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795812963289,
+      "tag": "0016_crypto_only_membership_upgrades",
+      "breakpoints": true
     }
   ]
 }
