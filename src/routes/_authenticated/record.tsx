@@ -45,6 +45,8 @@ function RecordPage() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [isPublic, setIsPublic] = useState(false);
   const [category, setCategory] = useState<(typeof CATS)[number]>("life");
   const [phase, setPhase] = useState<Phase>("idle");
   const [seconds, setSeconds] = useState(0);
@@ -182,6 +184,8 @@ function RecordPage() {
         title: storyTitle,
         audio_url: path,
         category,
+        description: description.trim().slice(0, 500),
+        is_public: isPublic,
         duration_seconds: Math.min(seconds, MAX_RECORDING_SECONDS),
       });
       if (error) {
@@ -228,6 +232,11 @@ function RecordPage() {
           </Button>
         ))}
       </div>
+      <textarea value={description} maxLength={500} rows={2} onChange={(event) => setDescription(event.target.value)} placeholder={tr("rcDescPh")} className="mt-3 w-full resize-none rounded-2xl border border-border bg-card px-4 py-3 text-[15px] outline-hidden placeholder:text-muted-foreground" />
+      <label className="mt-3 flex items-start gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm">
+        <input type="checkbox" checked={isPublic} onChange={(event) => setIsPublic(event.target.checked)} className="mt-0.5 size-4 shrink-0 accent-primary" />
+        <span className="min-w-0">{tr("rcPublic")}</span>
+      </label>
 
       <section className="recorder-scene mt-6" aria-label={tr("rcCreate")}>
         <div className="recorder-frame px-3 py-6 sm:px-5">

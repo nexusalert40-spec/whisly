@@ -30,6 +30,9 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRecordRouteImport } from './routes/_authenticated/record'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
 import { Route as AuthenticatedWalletRouteImport } from './routes/_authenticated/wallet'
+import { Route as StoriesIndexRouteImport } from './routes/stories.index'
+import { Route as StoriesCategoryRouteImport } from './routes/stories.$category'
+import { Route as StoryIdRouteImport } from './routes/story.$id'
 import { Route as AuthenticatedAccountPersonalRouteImport } from './routes/_authenticated/account_.personal'
 import { Route as AuthenticatedAccountSecurityRouteImport } from './routes/_authenticated/account_.security'
 
@@ -139,6 +142,21 @@ const AuthenticatedWalletRoute = AuthenticatedWalletRouteImport.update({
   path: '/wallet',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const StoriesIndexRoute = StoriesIndexRouteImport.update({
+  id: '/stories/',
+  path: '/stories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesCategoryRoute = StoriesCategoryRouteImport.update({
+  id: '/stories/$category',
+  path: '/stories/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryIdRoute = StoryIdRouteImport.update({
+  id: '/story/$id',
+  path: '/story/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountPersonalRoute =
   AuthenticatedAccountPersonalRouteImport.update({
     id: '/account_/personal',
@@ -173,6 +191,9 @@ export interface FileRoutesByFullPath {
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/wallet': typeof AuthenticatedWalletRoute
+  '/stories/$category': typeof StoriesCategoryRoute
+  '/story/$id': typeof StoryIdRoute
+  '/stories/': typeof StoriesIndexRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -197,6 +218,9 @@ export interface FileRoutesByTo {
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/wallet': typeof AuthenticatedWalletRoute
+  '/stories/$category': typeof StoriesCategoryRoute
+  '/story/$id': typeof StoryIdRoute
+  '/stories': typeof StoriesIndexRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -223,6 +247,9 @@ export interface FileRoutesById {
   '/_authenticated/record': typeof AuthenticatedRecordRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/_authenticated/wallet': typeof AuthenticatedWalletRoute
+  '/stories/$category': typeof StoriesCategoryRoute
+  '/story/$id': typeof StoryIdRoute
+  '/stories/': typeof StoriesIndexRoute
   '/_authenticated/account_/personal': typeof AuthenticatedAccountPersonalRoute
   '/_authenticated/account_/security': typeof AuthenticatedAccountSecurityRoute
 }
@@ -249,6 +276,9 @@ export interface FileRouteTypes {
     | '/record'
     | '/upgrade'
     | '/wallet'
+    | '/stories/$category'
+    | '/story/$id'
+    | '/stories/'
     | '/account/personal'
     | '/account/security'
   fileRoutesByTo: FileRoutesByTo
@@ -273,6 +303,9 @@ export interface FileRouteTypes {
     | '/record'
     | '/upgrade'
     | '/wallet'
+    | '/stories/$category'
+    | '/story/$id'
+    | '/stories'
     | '/account/personal'
     | '/account/security'
   id:
@@ -298,6 +331,9 @@ export interface FileRouteTypes {
     | '/_authenticated/record'
     | '/_authenticated/upgrade'
     | '/_authenticated/wallet'
+    | '/stories/$category'
+    | '/story/$id'
+    | '/stories/'
     | '/_authenticated/account_/personal'
     | '/_authenticated/account_/security'
   fileRoutesById: FileRoutesById
@@ -312,6 +348,9 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportReturnRoute: typeof SupportReturnRoute
+  StoriesCategoryRoute: typeof StoriesCategoryRoute
+  StoryIdRoute: typeof StoryIdRoute
+  StoriesIndexRoute: typeof StoriesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -463,6 +502,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWalletRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/stories/': {
+      id: '/stories/'
+      path: '/stories'
+      fullPath: '/stories/'
+      preLoaderRoute: typeof StoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories/$category': {
+      id: '/stories/$category'
+      path: '/stories/$category'
+      fullPath: '/stories/$category'
+      preLoaderRoute: typeof StoriesCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story/$id': {
+      id: '/story/$id'
+      path: '/story/$id'
+      fullPath: '/story/$id'
+      preLoaderRoute: typeof StoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account_/personal': {
       id: '/_authenticated/account_/personal'
       path: '/account/personal'
@@ -527,6 +587,9 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportReturnRoute: SupportReturnRoute,
+  StoriesCategoryRoute: StoriesCategoryRoute,
+  StoryIdRoute: StoryIdRoute,
+  StoriesIndexRoute: StoriesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

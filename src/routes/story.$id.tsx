@@ -1,0 +1,59 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getPublicStory } from "@/lib/public-stories.functions";
+import { PreviewPlayer, PublicShell } from "@/components/whisly/PublicStories";
+import { useI18n } from "@/lib/i18n";
+import type { StoryCategory } from "@/lib/stories";
+import { SITE_URL } from "@/lib/seo";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export const Route = createFileRoute("/story/$id")({
+  loader: ({ params }) => {
+    if (!UUID.test(params.id)) throw notFound();
+    return getPublicStory({ data: { id: params.id } });
+  },
+  head: ({ params, loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "Story not found — Whisly" }, { name: "robots", content: "noindex" }] };
+    const url = `${SITE_URL}/story/${params.id}`;
+    const desc = (loaderData.description || `A ${loaderData.category} voice story by ${loaderData.author_name}. Listen to a free 30-second preview on Whisly.`).slice(0, 160);
+    return {
+      meta: [
+        { title: `${loaderData.title} — Voice Story by ${loaderData.author_name} | Whisly` },
+        { name: "description", content: desc },
+        { property: "og:title", content: `${loaderData.title} — Whisly` },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "AudioObject", name: loaderData.title,
+        description: desc, url, uploadDate: loaderData.created_at, genre: loaderData.category,
+        author: { "@type": "Person", name: loaderData.author_name },
+      }) }],
+    };
+  },
+  component: Page,
+  errorComponent: () => <PublicShell><p className="py-10 text-center">This story is unavailable right now.</p></PublicShell>,
+  notFoundComponent: () => <PublicShell><p className="py-10 text-center">This story is private or no longer exists.</p></PublicShell>,
+});
+
+function Page() {
+  const s = Route.useLoaderData();
+  const { t } = useI18n();
+  return (
+    <PublicShell>
+      <article className="mt-6 rounded-2xl border border-border bg-card p-5">
+        <Link to="/stories/$category" params={{ category: s.category }} className="text-sm font-medium text-primary">{t(s.category as StoryCategory)}</Link>
+        <h1 className="mt-1 text-2xl font-bold leading-snug">{s.title}</h1>
+        <p className="text-sm text-muted-foreground">{t("psBy")} {s.author_name}</p>
+        {s.description && <p className="mt-4 whitespace-pre-line text-[15px]">{s.description}</p>}
+        <div className="mt-5"><PreviewPlayer storyId={s.id} /></div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link to="/auth" className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">{t("psFull")}</Link>
+          <Link to="/stories" className="rounded-full bg-secondary px-5 py-2.5 text-sm font-medium">{t("psBrowse")}</Link>
+        </div>
+      </article>
+    </PublicShell>
+  );
+}

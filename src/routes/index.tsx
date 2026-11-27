@@ -97,6 +97,7 @@ function Landing() {
           <Link to="/" aria-label="Whisly home"><Logo size="sm" /></Link>
           <nav className="flex items-center gap-1 text-sm">
             <LanguageSwitcher />
+            <Link to="/stories" className="hidden rounded-full px-4 sm:block py-2 font-medium text-foreground hover:bg-secondary">{t("psBrowse")}</Link>
             <Link to="/auth" className="rounded-full px-4 py-2 font-medium text-foreground hover:bg-secondary">{t("lpLogin")}</Link>
             <Link to="/signup" className="rounded-full bg-foreground px-4 py-2 font-medium text-background">{t("lpJoin")}</Link>
           </nav>

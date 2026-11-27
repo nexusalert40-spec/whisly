@@ -429,8 +429,10 @@ export type Database = {
           category: string
           country: string
           created_at: string
+          description: string
           duration_seconds: number
           id: string
+          is_public: boolean
           likes_count: number
           plays_count: number
           support_amount: number
@@ -442,8 +444,10 @@ export type Database = {
           category: string
           country?: string
           created_at?: string
+          description?: string
           duration_seconds?: number
           id?: string
+          is_public?: boolean
           likes_count?: number
           plays_count?: number
           support_amount?: number
@@ -455,8 +459,10 @@ export type Database = {
           category?: string
           country?: string
           created_at?: string
+          description?: string
           duration_seconds?: number
           id?: string
+          is_public?: boolean
           likes_count?: number
           plays_count?: number
           support_amount?: number
@@ -680,6 +686,18 @@ export type Database = {
         Returns: boolean
       }
       mark_withdrawal_paid: { Args: { _id: string }; Returns: undefined }
+      public_stories: {
+        Args: { _category?: string; _id?: string; _limit?: number }
+        Returns: {
+          author_name: string
+          category: string
+          created_at: string
+          description: string
+          duration_seconds: number
+          id: string
+          title: string
+        }[]
+      }
       recent_activity: {
         Args: never
         Returns: {
@@ -708,6 +726,10 @@ export type Database = {
       }
       set_app_controls: {
         Args: { _credits: boolean; _gifts: boolean; _upgrades: boolean }
+        Returns: undefined
+      }
+      set_story_public: {
+        Args: { _id: string; _public: boolean }
         Returns: undefined
       }
       suggested_creators: {
