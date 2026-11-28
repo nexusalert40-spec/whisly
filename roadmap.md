@@ -1,4 +1,5 @@
 # Whisly Phase 2
+- [ ] Nov 28 final verification: check signed-in crypto checkout, wallet switching/copying, invalid-hash feedback, public/social/SEO routes and phone/desktop layouts; correct any regressions and save the changes.
 - [ ] Nov 27 payments: remove Stripe, Google Pay and Payoneer from all website flows; leave only Binance/ETH Arbitrum One and Trust Wallet/BTC, including manually reviewed membership upgrades.
 - [ ] Nov 27 social: add official YouTube and LinkedIn links alongside the active X, Facebook and TikTok accounts in footer/about/contact and Organization metadata.
 - [ ] Nov 27 SEO: refine unique public metadata, natural voice-story keywords, Open Graph/Twitter tags and accurate JSON-LD; verify sitemap and robots.

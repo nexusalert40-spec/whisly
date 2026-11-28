@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -13,7 +13,15 @@ import { useI18n } from "@/lib/i18n";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 
+export async function requireOwnerAccess() {
+  const { data, error: authError } = await supabase.auth.getUser();
+  if (authError || !data.user) throw redirect({ to: "/auth" });
+  const { data: isOwner, error } = await supabase.rpc("has_role", { _user_id: data.user.id, _role: "admin" });
+  if (error || isOwner !== true) throw redirect({ to: "/account" });
+}
+
 export const Route = createFileRoute("/_authenticated/admin")({
+  beforeLoad: requireOwnerAccess,
   head: () => ({
     meta: [
       { title: "Owner controls — Whisly" },

@@ -30,9 +30,10 @@ export function CryptoPaymentForm(props: Props) {
     queryKey: [queryKey, profile?.id],
     enabled: !!profile,
     queryFn: async () => {
+      if (!profile) return [];
       const query = props.kind === "credits"
-        ? supabase.from("crypto_payments").select("id,network,tx_hash,status,created_at").eq("user_id", profile!.id).order("created_at", { ascending: false })
-        : supabase.from("crypto_upgrade_payments").select("id,network,tx_hash,status,created_at").eq("user_id", profile!.id).order("created_at", { ascending: false });
+        ? supabase.from("crypto_payments").select("id,network,tx_hash,status,created_at").eq("user_id", profile.id).order("created_at", { ascending: false })
+        : supabase.from("crypto_upgrade_payments").select("id,network,tx_hash,status,created_at").eq("user_id", profile.id).order("created_at", { ascending: false });
       const { data, error } = await query;
       if (error) throw error;
       return data ?? [];
@@ -76,18 +77,20 @@ export function CryptoPaymentForm(props: Props) {
           const selected = network === item;
           return (
             <div key={item} className={cn("rounded-3xl border-2 bg-card p-4 shadow-soft transition", selected ? "border-primary" : "border-transparent")}>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                aria-label={wallet.label}
                 aria-pressed={selected}
                 onClick={() => { setNetwork(item); setHash(""); }}
-                className="flex w-full items-center justify-between gap-3 text-start"
+                className="h-auto w-full justify-between gap-3 whitespace-normal p-0 text-start hover:bg-transparent [&_svg[role=img]]:h-7 [&_svg[role=img]]:w-auto"
               >
                 <span>
                   <CryptoWalletMark network={item} className="h-7" />
                   <span className="mt-2 block font-semibold">{wallet.label}</span>
                 </span>
                 <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full", selected ? "bg-primary text-primary-foreground" : "bg-secondary")}>{selected && <Check className="size-4" />}</span>
-              </button>
+              </Button>
               <div className="mt-3 flex items-start gap-2 rounded-2xl bg-secondary p-3">
                 <code dir="ltr" className="min-w-0 flex-1 break-all font-mono text-xs leading-5 text-muted-foreground">{wallet.address}</code>
                 <Button type="button" variant="ghost" size="icon" aria-label={`${t("crCopy")}: ${wallet.label}`} onClick={() => void copyAddress(wallet.address)} className="size-9 shrink-0 rounded-full text-primary">
