@@ -15,11 +15,11 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "Sign in to Whisly" },
       { property: "og:description", content: "Sign in or create your Whisly account with Google or email." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.whisly.online/auth" },
+      { property: "og:url", content: "https://whisly.online/auth" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: NOINDEX_FOLLOW },
     ],
-    links: [{ rel: "canonical", href: "https://www.whisly.online/auth" }],
+    links: [{ rel: "canonical", href: "https://whisly.online/auth" }],
   }),
   component: Welcome,
 });

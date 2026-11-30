@@ -23,9 +23,9 @@ export const Route = createFileRoute("/signup")({
       { property: "og:description", content: "Create a free Whisly account to record real-life voice notes, share audio stories, and join a global social audio community." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://www.whisly.online/signup" },
+      { property: "og:url", content: "https://whisly.online/signup" },
     ],
-    links: [{ rel: "canonical", href: "https://www.whisly.online/signup" }],
+    links: [{ rel: "canonical", href: "https://whisly.online/signup" }],
   }),
   component: Signup,
 });

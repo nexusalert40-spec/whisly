@@ -16,11 +16,11 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:title", content: "Reset password — Whisly" },
       { property: "og:description", content: "Choose a new password for your Whisly account." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.whisly.online/reset-password" },
+      { property: "og:url", content: "https://whisly.online/reset-password" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: NOINDEX_FOLLOW },
     ],
-    links: [{ rel: "canonical", href: "https://www.whisly.online/reset-password" }],
+    links: [{ rel: "canonical", href: "https://whisly.online/reset-password" }],
   }),
   component: ResetPassword,
 });

@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Share real-life voice notes, discover authentic audio stories, and connect through Whisly's social audio community." },
       { name: "keywords", content: "Whisly, voice storytelling platform, share audio stories, real-life voice notes, social audio community, podcasting, voice sharing" },
       { name: "google", content: "notranslate" },
-      { name: "google-site-verification", content: "C5NIXmexTgdzFBnqZy9Q_3kU6JG6MvYebZdVjGihAt4" },
+      { name: "google-site-verification", content: "X-cX_5rUvMwp_16a-W_UjSUs2NNcVKRGMLHKemgSHLA" },
       { name: "google-adsense-account", content: "ca-pub-6664238068715238" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Whisly" },

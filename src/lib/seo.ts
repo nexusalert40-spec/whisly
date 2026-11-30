@@ -1,4 +1,4 @@
-export const SITE_URL = "https://www.whisly.online";
+export const SITE_URL = "https://whisly.online";
 
 // Static public pages. Story/category URLs are added dynamically in sitemap[.]xml.ts.
 // Never add member profiles, recordings, checkouts, or other session-specific URLs here.

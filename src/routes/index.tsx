@@ -16,7 +16,7 @@ import listeningImg from "@/assets/listening.jpg?format=webp&quality=70";
 import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=70";
 
 const TITLE = "Whisly | Voice Storytelling & Real-Life Audio Stories";
-const OG_IMAGE = "https://www.whisly.online/og-image.jpg";
+const OG_IMAGE = "https://whisly.online/og-image.jpg";
 const DESC =
   "Record and share real-life voice notes, listen to authentic audio stories, and connect with a global social audio community on Whisly.";
 
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.whisly.online/" },
+      { property: "og:url", content: "https://whisly.online/" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -40,20 +40,20 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
-      { rel: "canonical", href: "https://www.whisly.online/" },
+      { rel: "canonical", href: "https://whisly.online/" },
       { rel: "preload", as: "image", href: FIRST_HERO_IMAGE, imageSrcSet: FIRST_HERO_SRCSET, imageSizes: "100vw", fetchPriority: "high" },
     ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify([
-          { "@context": "https://schema.org", "@type": "WebSite", name: "Whisly", url: "https://www.whisly.online/" },
+          { "@context": "https://schema.org", "@type": "WebSite", name: "Whisly", url: "https://whisly.online/" },
           {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Whisly",
-            url: "https://www.whisly.online/",
-            logo: "https://www.whisly.online/logo.png",
+            url: "https://whisly.online/",
+            logo: "https://whisly.online/logo.png",
             email: "nexusalert40@gmail.com",
             sameAs: OFFICIAL_SOCIAL_LINKS.map((link) => link.href),
           },
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: "Whisly",
-            url: "https://www.whisly.online/",
+            url: "https://whisly.online/",
             description: DESC,
             applicationCategory: "SocialNetworkingApplication",
             applicationSubCategory: "Audio sharing and storytelling",
