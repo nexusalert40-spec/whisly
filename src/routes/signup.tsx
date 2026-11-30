@@ -7,33 +7,43 @@ import { Field, GradientButton } from "@/components/whisly/fields";
 import { CountrySelect } from "@/components/whisly/CountrySelect";
 import { signupSchema } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { GoogleButton } from "@/components/whisly/GoogleButton";
+import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 import { useI18n } from "@/lib/i18n";
+import { Checkbox } from "@/components/ui/checkbox";
+import { LEGAL_UPDATED, requireLegalAcceptance } from "@/lib/legal";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
     meta: [
-      { title: "Sign up — Whisly" },
-      { name: "description", content: "Join the Whisly community and share your voice." },
-      { property: "og:title", content: "Sign up — Whisly" },
-      { property: "og:description", content: "Join the Whisly community and share your voice." },
+      { title: "Join Whisly — Share Your Voice & Audio Stories" },
+      { name: "description", content: "Create a free Whisly account to record real-life voice notes, share audio stories, and join a global social audio community." },
+      { name: "keywords", content: "join Whisly, record voice stories, share audio stories, voice sharing community, real-life voice notes" },
+      { property: "og:title", content: "Join Whisly — Share Your Voice & Audio Stories" },
+      { property: "og:description", content: "Create a free Whisly account to record real-life voice notes, share audio stories, and join a global social audio community." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://whisly.online/signup" },
     ],
+    links: [{ rel: "canonical", href: "https://whisly.online/signup" }],
   }),
   component: Signup,
 });
 
 function Signup() {
   const { t, applyCountry } = useI18n();
+  useRedirectIfSignedIn();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "", country: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    try { requireLegalAcceptance(accepted); } catch { toast.error(t("legalRequired")); return; }
     const parsed = signupSchema.safeParse(form);
     if (!parsed.success) {
       setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])));
@@ -41,12 +51,12 @@ function Signup() {
     }
     setErrors({});
     setLoading(true);
-    const { error } = await supabase.auth.signUp({
-      email: parsed.data.email,
+    const { data, error } = await supabase.auth.signUp({
+      email: parsed.data.email.toLowerCase(),
       password: parsed.data.password,
       options: {
-        emailRedirectTo: window.location.origin,
-        data: { full_name: parsed.data.name, country: parsed.data.country },
+        emailRedirectTo: `${window.location.origin}/auth`,
+        data: { full_name: parsed.data.name, country: parsed.data.country, legal_version: LEGAL_UPDATED, legal_accepted_at: new Date().toISOString() },
       },
     });
     setLoading(false);
@@ -54,10 +64,20 @@ function Signup() {
       toast.error(
         /pwned|leaked|weak/i.test(error.message)
           ? "This password is too common. Choose another one."
-          : error.message,
+          : /registered|exists/i.test(error.message)
+            ? "This email already has an account. Log in instead."
+            : /rate|many/i.test(error.message)
+              ? "Too many attempts. Wait a minute and try again."
+              : error.message,
       );
       return;
     }
+    // Existing email: the backend hides it by returning a user with no identities.
+    if (data.user && data.user.identities?.length === 0) {
+      toast.error("This email already has an account. Log in or use Continue with Google.");
+      return;
+    }
+    if (data.session) return; // signed in immediately; redirect hook forwards to the feed
     setSent(true);
   }
 
@@ -96,12 +116,17 @@ function Signup() {
             <Field label="Password" icon={<Lock />} password placeholder="Enter your password" autoComplete="new-password" value={form.password} onChange={set("password")} error={errors["password"]} />
             <Field label="Confirm password" icon={<Lock />} password placeholder="Confirm your password" autoComplete="new-password" value={form.confirm} onChange={set("confirm")} error={errors["confirm"]} />
           </div>
-          <GradientButton type="submit" loading={loading} className="mt-6">
+          <div className="mt-5 flex items-start gap-3">
+            <Checkbox id="signup-agreement" checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} />
+            <label htmlFor="signup-agreement" className="text-sm leading-5">{t("legalConsent")} <Link to="/legal" className="text-primary underline">{t("legalTitle")}</Link></label>
+          </div>
+          <GradientButton type="submit" loading={loading} disabled={!accepted} className="mt-6">
             Register
           </GradientButton>
           <div className="mt-5 flex items-center gap-4 px-6 text-sm font-semibold text-muted-foreground">
             <span className="h-px flex-1 bg-border" /> OR <span className="h-px flex-1 bg-border" />
           </div>
+          <div className="mt-4"><GoogleButton label="Sign up with Google" /></div>
           <p className="mt-4 text-center">
             Already have an account?{" "}
             <Link to="/login" className="font-semibold text-primary">

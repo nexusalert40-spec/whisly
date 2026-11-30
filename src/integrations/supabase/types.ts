@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_controls: {
+        Row: {
+          credits_enabled: boolean
+          gifts_enabled: boolean
+          id: boolean
+          updated_at: string
+          upgrades_enabled: boolean
+        }
+        Insert: {
+          credits_enabled?: boolean
+          gifts_enabled?: boolean
+          id?: boolean
+          updated_at?: string
+          upgrades_enabled?: boolean
+        }
+        Update: {
+          credits_enabled?: boolean
+          gifts_enabled?: boolean
+          id?: boolean
+          updated_at?: string
+          upgrades_enabled?: boolean
+        }
+        Relationships: []
+      }
+      credit_transfers: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          recipient_id: string
+          sender_id: string
+          story_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          recipient_id: string
+          sender_id: string
+          story_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          recipient_id?: string
+          sender_id?: string
+          story_id?: string | null
+        }
+        Relationships: []
+      }
       crypto_payments: {
         Row: {
           created_at: string
@@ -50,6 +101,42 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_upgrade_payments: {
+        Row: {
+          created_at: string
+          days: number | null
+          id: string
+          network: string
+          plan_id: string
+          reviewed_at: string | null
+          status: string
+          tx_hash: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          days?: number | null
+          id?: string
+          network: string
+          plan_id: string
+          reviewed_at?: string | null
+          status?: string
+          tx_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          days?: number | null
+          id?: string
+          network?: string
+          plan_id?: string
+          reviewed_at?: string | null
+          status?: string
+          tx_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       likes: {
         Row: {
           created_at: string
@@ -72,6 +159,35 @@ export type Database = {
             columns: ["story_id"]
             isOneToOne: false
             referencedRelation: "stories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_bans: {
+        Row: {
+          banned_by: string | null
+          created_at: string
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          banned_by?: string | null
+          created_at?: string
+          reason?: string
+          user_id: string
+        }
+        Update: {
+          banned_by?: string | null
+          created_at?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_bans_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -197,45 +313,123 @@ export type Database = {
           },
         ]
       }
+      payoneer_payments: {
+        Row: {
+          created_at: string
+          credits: number | null
+          id: string
+          pack_id: string
+          reference: string
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          credits?: number | null
+          id?: string
+          pack_id: string
+          reference: string
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          credits?: number | null
+          id?: string
+          pack_id?: string
+          reference?: string
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           account_level: string
           avatar_url: string | null
+          bio: string
+          birth_date: string | null
+          city: string | null
           country: string | null
           created_at: string
           credits: number
+          discoverable: boolean
           email: string | null
           first_name: string
+          gender: string | null
           id: string
           last_name: string
           name: string
+          phone: string | null
+          preferred_language: string | null
+          show_bio: boolean
+          show_birth_date: boolean
+          show_city: boolean
+          show_country: boolean
+          show_gender: boolean
+          show_support_activity: boolean
           subscription_expiry_date: string | null
+          username: string | null
+          withdrawable_credits: number
         }
         Insert: {
           account_level?: string
           avatar_url?: string | null
+          bio?: string
+          birth_date?: string | null
+          city?: string | null
           country?: string | null
           created_at?: string
           credits?: number
+          discoverable?: boolean
           email?: string | null
           first_name?: string
+          gender?: string | null
           id: string
           last_name?: string
           name?: string
+          phone?: string | null
+          preferred_language?: string | null
+          show_bio?: boolean
+          show_birth_date?: boolean
+          show_city?: boolean
+          show_country?: boolean
+          show_gender?: boolean
+          show_support_activity?: boolean
           subscription_expiry_date?: string | null
+          username?: string | null
+          withdrawable_credits?: number
         }
         Update: {
           account_level?: string
           avatar_url?: string | null
+          bio?: string
+          birth_date?: string | null
+          city?: string | null
           country?: string | null
           created_at?: string
           credits?: number
+          discoverable?: boolean
           email?: string | null
           first_name?: string
+          gender?: string | null
           id?: string
           last_name?: string
           name?: string
+          phone?: string | null
+          preferred_language?: string | null
+          show_bio?: boolean
+          show_birth_date?: boolean
+          show_city?: boolean
+          show_country?: boolean
+          show_gender?: boolean
+          show_support_activity?: boolean
           subscription_expiry_date?: string | null
+          username?: string | null
+          withdrawable_credits?: number
         }
         Relationships: []
       }
@@ -271,8 +465,10 @@ export type Database = {
           category: string
           country: string
           created_at: string
+          description: string
           duration_seconds: number
           id: string
+          is_public: boolean
           likes_count: number
           plays_count: number
           support_amount: number
@@ -284,8 +480,10 @@ export type Database = {
           category: string
           country?: string
           created_at?: string
+          description?: string
           duration_seconds?: number
           id?: string
+          is_public?: boolean
           likes_count?: number
           plays_count?: number
           support_amount?: number
@@ -297,8 +495,10 @@ export type Database = {
           category?: string
           country?: string
           created_at?: string
+          description?: string
           duration_seconds?: number
           id?: string
+          is_public?: boolean
           likes_count?: number
           plays_count?: number
           support_amount?: number
@@ -347,6 +547,87 @@ export type Database = {
           },
         ]
       }
+      stripe_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          credits: number | null
+          currency: string
+          id: string
+          item_id: string
+          kind: string
+          processed_at: string | null
+          status: string
+          stripe_payment_intent: string | null
+          stripe_session_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          credits?: number | null
+          currency?: string
+          id?: string
+          item_id: string
+          kind: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credits?: number | null
+          currency?: string
+          id?: string
+          item_id?: string
+          kind?: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      support_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          id: string
+          processed_at: string | null
+          status: string
+          stripe_payment_intent: string | null
+          stripe_session_id: string
+          supporter_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          id?: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id: string
+          supporter_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          processed_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string
+          supporter_id?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -365,14 +646,63 @@ export type Database = {
         }
         Relationships: []
       }
+      withdrawal_requests: {
+        Row: {
+          amount_usd: number
+          created_at: string
+          credits: number
+          fee_usd: number | null
+          id: string
+          payout_details: string
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount_usd: number
+          created_at?: string
+          credits: number
+          fee_usd?: number | null
+          id?: string
+          payout_details: string
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount_usd?: number
+          created_at?: string
+          credits?: number
+          fee_usd?: number | null
+          id?: string
+          payout_details?: string
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      accept_withdrawal_quote: {
+        Args: { _accept: boolean; _id: string }
+        Returns: undefined
+      }
       can_message: { Args: { _recipient: string }; Returns: boolean }
+      can_view_discoverable_creator: {
+        Args: { _folder: string }
+        Returns: boolean
+      }
       current_user_country: { Args: never; Returns: string }
+      ensure_profile: { Args: never; Returns: undefined }
       fulfil_payment: { Args: { _order_id: string }; Returns: boolean }
+      fulfil_stripe_payment: {
+        Args: { _payment_intent: string; _session_id: string }
+        Returns: boolean
+      }
       get_display_names: {
         Args: { _ids: string[] }
         Returns: {
@@ -391,6 +721,19 @@ export type Database = {
         }
         Returns: boolean
       }
+      mark_withdrawal_paid: { Args: { _id: string }; Returns: undefined }
+      public_stories: {
+        Args: { _category?: string; _id?: string; _limit?: number }
+        Returns: {
+          author_name: string
+          category: string
+          created_at: string
+          description: string
+          duration_seconds: number
+          id: string
+          title: string
+        }[]
+      }
       recent_activity: {
         Args: never
         Returns: {
@@ -401,10 +744,59 @@ export type Database = {
         }[]
       }
       record_play: { Args: { _story_id: string }; Returns: undefined }
+      request_withdrawal: {
+        Args: { _amount: number; _payout_details: string }
+        Returns: string
+      }
       review_crypto_payment: {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
       }
+      review_crypto_upgrade_payment: {
+        Args: { _approve: boolean; _id: string }
+        Returns: undefined
+      }
+      review_payoneer_payment: {
+        Args: { _approve: boolean; _id: string }
+        Returns: undefined
+      }
+      review_withdrawal: {
+        Args: { _approve: boolean; _fee: number; _id: string }
+        Returns: undefined
+      }
+      set_app_controls: {
+        Args: { _credits: boolean; _gifts: boolean; _upgrades: boolean }
+        Returns: undefined
+      }
+      set_story_public: {
+        Args: { _id: string; _public: boolean }
+        Returns: undefined
+      }
+      suggested_creators: {
+        Args: { _category?: string }
+        Returns: {
+          avatar_url: string
+          creator_id: string
+          display_name: string
+          story_category: string
+          story_id: string
+          story_likes: number
+          story_plays: number
+          story_title: string
+          total_likes: number
+          total_plays: number
+          username: string
+        }[]
+      }
+      transfer_credits: {
+        Args: { _amount: number; _recipient_id: string }
+        Returns: number
+      }
+      transfer_credits_by_username: {
+        Args: { _amount: number; _username: string }
+        Returns: number
+      }
+      username_available: { Args: { _username: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

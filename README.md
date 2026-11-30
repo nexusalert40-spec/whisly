@@ -34,19 +34,19 @@ Geo-Targeted Feed (referencing 1000003049.png): The main feed must automatically
 
 Categories: Implement functional filter tabs on the feed (All, Love, Life, Other).
 
-4. Monetization & Payments (PayPal Integration):
+4. Monetization & Payments:
 
-Gateway: Integrate the PayPal API (associated with the merchant email: jhonberoti@gmail.com). Prepare the .env variables for the PayPal Client ID and Secret.
+Gateways: Stripe Checkout for credit packs and one-time membership extensions, Payoneer payment references for manually reviewed credit purchases, and manually reviewed cryptocurrency transaction hashes.
 
-Payment Flow 1 (Account Upgrades/Registration Extension): Users must be able to purchase extensions for their registration duration and upgrade their accounts directly within the app.
+Payment Flow 1 (Account Upgrades/Registration Extension): Users can purchase extensions for their membership duration directly within the app through Stripe.
 
-Payment Flow 2 (Creator Support): On the feed (referencing 1000003049.png), there is a "Support" (Gift) button on each story card. Clicking this must trigger a micro-transaction flow via PayPal allowing users to send financial support/donations to the creator of that specific story.
+Payment Flow 2 (Creator Support): On the feed, the Support (Gift) button transfers credits from the signed-in user's balance to the story creator.
 
-Security: Ensure all payment confirmations are handled securely via backend webhooks to prevent frontend manipulation of subscription dates or support amounts.
+Security: Stripe sessions, account ownership, amounts, and payment status are verified server-side before fulfilment. Manual payments require an admin role. Only security-definer backend functions can change credit balances, membership dates, or support totals.
 
 Execution Constraints:
 
-Please generate the project structure, write clean, modular, and well-commented code. Start by building the UI components exactly as shown in the attached images, then connect the state management, Supabase Auth/DB, and finally the PayPal logic. Be highly cautious with error handling and loading states.
+Please generate the project structure, write clean, modular, and well-commented code. Start by building the UI components exactly as shown in the attached images, then connect the state management, Supabase Auth/DB, and finally the payment logic. Be highly cautious with error handling and loading states.
 
 This project was built with [Lovable](https://lovable.dev).
 

@@ -25,5 +25,5 @@ export const loginSchema = z.object({
 });
 
 export async function signInWithGoogle() {
-  return lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+  return lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
 }

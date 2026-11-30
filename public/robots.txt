@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://whisly.lovable.app/sitemap.xml
+Sitemap: https://whisly.online/sitemap.xml

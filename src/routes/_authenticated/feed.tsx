@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Fragment, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import {
   AudioLines, Bell, Check, MessageCircle, CircleUserRound, Feather, Flame, HandHeart, Heart, Home, Loader2, Plus, Search, ShieldAlert, Smile, Users,
 } from "lucide-react";
@@ -19,6 +20,8 @@ import { useI18n } from "@/lib/i18n";
 import { useAvatarUrl, useOnlineUsers } from "@/lib/avatar";
 import { LiveActivity } from "@/components/whisly/LiveActivity";
 import { TeaserCard } from "@/components/whisly/TeaserCard";
+import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
+import { loadSuggestedCreators, mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import { deleteStory, loadStories, toggleLike, toggleSave, type Category } from "@/lib/stories";
 import { cn } from "@/lib/utils";
 
@@ -63,6 +66,16 @@ function Feed() {
     enabled: !!profile?.country,
     queryFn: () => loadStories({ country: profile!.country!, category: tab, viewerId: profile!.id }),
   });
+  const { data: realCreators = [] } = useQuery({
+    queryKey: ["creator-suggestions", profile?.country, tab],
+    enabled: !!profile?.country,
+    queryFn: () => loadSuggestedCreators(tab),
+    staleTime: 60_000,
+  });
+  const suggestions = useMemo(
+    () => mergeCreatorSuggestions(realCreators, profile?.country ?? "", tab),
+    [realCreators, profile?.country, tab],
+  );
 
   const patch = (id: string, fn: (s: FeedStory) => FeedStory) =>
     qc.setQueryData<FeedStory[]>(key, (old) => old?.map((s) => (s.id === id ? fn(s) : s)));
@@ -72,7 +85,7 @@ function Feed() {
     onMutate: (s) => patch(s.id, (x) => ({ ...x, liked: !x.liked, likes_count: x.likes_count + (x.liked ? -1 : 1) })),
     onError: (_e, s) => {
       patch(s.id, () => s);
-      toast.error("Couldn't update like");
+      toast.error(t("errLike"));
     },
   });
   const save = useMutation({
@@ -80,13 +93,13 @@ function Feed() {
     onMutate: (s) => patch(s.id, (x) => ({ ...x, saved: !x.saved })),
     onError: (_e, s) => {
       patch(s.id, () => s);
-      toast.error("Couldn't save story");
+      toast.error(t("errSave"));
     },
   });
   const del = useMutation({
     mutationFn: deleteStory,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["feed"] }),
-    onError: () => toast.error("Couldn't delete story"),
+    onError: () => toast.error(t("errDeleteStory")),
   });
 
   const iconBtn = "rounded-full p-1.5 transition hover:bg-secondary hover:text-primary";
@@ -114,6 +127,7 @@ function Feed() {
           <div className="lg:invisible"><Logo /></div>
           <div className="flex items-center gap-1 text-foreground sm:gap-2">
             <LanguageSwitcher />
+            <HelpButton topic="Feed" />
             <Link to="/messages" search={{}} aria-label={t("messages")} className={cn(iconBtn, "relative hidden lg:block")}>
               <MessageCircle className="size-6" strokeWidth={1.8} />
               <Badge n={unread.messages} />
@@ -163,6 +177,8 @@ function Feed() {
             {t("storiesFrom")} <b className="text-foreground">{countryLabel(profile.country)}</b>
           </p>
         )}
+
+        <CreatorSuggestions suggestions={suggestions} />
 
         <section className="mt-3 space-y-4">
           {isLoading && (

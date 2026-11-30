@@ -57,6 +57,69 @@
       "when": 1793475478321,
       "tag": "0007_avatar_read",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793743469776,
+      "tag": "0008_account_personal_info",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794578019510,
+      "tag": "0009_profile_phone_protect_ensure",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794588239989,
+      "tag": "0010_add_stripe_and_payoneer_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794653269009,
+      "tag": "0011_add_owner_controls_wallets_and_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794653441157,
+      "tag": "0012_add_username_credit_transfers",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794654089902,
+      "tag": "0013_narrow_app_controls_read_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1794864799763,
+      "tag": "0014_add_opt_in_creator_suggestions",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795811966018,
+      "tag": "0015_public_story_previews",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795812963289,
+      "tag": "0016_crypto_only_membership_upgrades",
+      "breakpoints": true
     }
   ]
 }

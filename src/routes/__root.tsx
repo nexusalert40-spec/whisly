@@ -83,16 +83,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#f6f3fd" },
+      { name: "theme-color", content: "#F7F5F5" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "Whisly" },
       { name: "format-detection", content: "telephone=no" },
-      { title: "Whisly — Record and share voice stories" },
-      { name: "description", content: "Whisly is a voice-story app: record real moments in your own voice and listen to stories from people in your country." },
-      { name: "keywords", content: "voice stories, audio stories, share your story, voice recording app, storytelling community, listen to stories, Whisly" },
-      { name: "google-site-verification", content: "C5NIXmexTgdzFBnqZy9Q_3kU6JG6MvYebZdVjGihAt4" },
+      { title: "Whisly — Voice Storytelling & Audio Sharing" },
+      { name: "description", content: "Share real-life voice notes, discover authentic audio stories, and connect through Whisly's social audio community." },
+      { name: "keywords", content: "Whisly, voice storytelling platform, share audio stories, real-life voice notes, social audio community, podcasting, voice sharing" },
+      { name: "google", content: "notranslate" },
+      { name: "google-site-verification", content: "X-cX_5rUvMwp_16a-W_UjSUs2NNcVKRGMLHKemgSHLA" },
+      { name: "google-adsense-account", content: "ca-pub-6664238068715238" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Whisly" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -102,19 +104,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-    ],
-    scripts: [
-      {
-        async: true,
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8012316494094103",
-        crossOrigin: "anonymous",
-      },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
@@ -125,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" translate="no" className="notranslate">
       <head>
         <HeadContent />
       </head>
@@ -145,6 +143,14 @@ function RootComponent() {
   useEffect(() => {
     initInstallPrompt();
     registerAppServiceWorker();
+    // Auto ads mutate the DOM; load only after React's first commit.
+    if (!document.querySelector('script[src*="pagead/js/adsbygoogle.js"]')) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6664238068715238";
+      script.crossOrigin = "anonymous";
+      document.head.appendChild(script);
+    }
   }, []);
 
   // Single auth listener: refresh routes + cached data on identity changes.

@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Coins, Crown, Headphones, Heart, Loader2, LogOut, Mic } from "lucide-react";
+import { ArrowLeft, Settings, Coins, Crown, Headphones, Heart, Loader2, LogOut, Mic } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
 import { BottomNav } from "@/components/whisly/BottomNav";
@@ -11,7 +12,7 @@ import { useAvatarUrl } from "@/lib/avatar";
 import { useProfile } from "@/hooks/use-profile";
 import { countryLabel } from "@/lib/countries";
 import { useI18n } from "@/lib/i18n";
-import { deleteStory, loadStories } from "@/lib/stories";
+import { deleteStory, loadStories, toggleLike, toggleSave } from "@/lib/stories";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/profile")({
@@ -46,7 +47,17 @@ function Profile() {
       qc.invalidateQueries({ queryKey: ["my-stories"] });
       qc.invalidateQueries({ queryKey: ["feed"] });
     },
-    onError: () => toast.error("Couldn't delete story"),
+    onError: () => toast.error(t("errDeleteStory")),
+  });
+  const like = useMutation({
+    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleLike(story, profile.id) : Promise.reject(new Error(t("signInRequired"))),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["my-stories"] }); void qc.invalidateQueries({ queryKey: ["feed"] }); },
+    onError: () => toast.error(t("errLike")),
+  });
+  const save = useMutation({
+    mutationFn: (story: NonNullable<typeof stories>[number]) => profile ? toggleSave(story, profile.id) : Promise.reject(new Error(t("signInRequired"))),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["my-stories"] }); void qc.invalidateQueries({ queryKey: ["feed"] }); },
+    onError: () => toast.error(t("errSave")),
   });
 
   async function signOut() {
@@ -70,13 +81,17 @@ function Profile() {
     <main className="mx-auto min-h-screen max-w-4xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10">
       <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Link to="/feed" aria-label="Back" className="hidden rounded-full p-2 transition hover:bg-secondary lg:block">
+          <Link to="/feed" aria-label={t("back")} className="hidden rounded-full p-2 transition hover:bg-secondary lg:block">
             <ArrowLeft className="size-5 rtl:rotate-180" />
           </Link>
           <Logo />
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <LanguageSwitcher />
+          <HelpButton topic="Profile" />
+          <Link to="/account" aria-label={t("acAccount")} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary">
+            <Settings className="size-4" /> <span className="hidden sm:inline">{t("acAccount")}</span>
+          </Link>
           <button onClick={signOut} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary">
             <LogOut className="size-4 rtl:rotate-180" /> <span className="hidden sm:inline">{t("signOut")}</span>
           </button>
@@ -142,8 +157,8 @@ function Profile() {
             isOwner
             avatarSrc={avatarSrc}
             viewerId={profile?.id}
-            onLike={() => {}}
-            onSave={() => {}}
+            onLike={() => like.mutate(s)}
+            onSave={() => save.mutate(s)}
             onDelete={() => confirm(t("deleteConfirm")) && del.mutate(s.id)}
           />
         ))}
