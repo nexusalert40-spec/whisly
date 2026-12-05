@@ -60,7 +60,7 @@ export function PreviewPlayer({ storyId }: { storyId: string }) {
         audio.current = el;
       } catch { setState("error"); return; }
     }
-    audio.current.play().then(() => setState("playing")).catch(() => setState("error"));
+    audio.current.play().then(() => { setState("playing"); window.__lovableEvents?.track?.("project.story_listened", { mode: "preview" }); }).catch(() => setState("error"));
   }
 
   const pct = Math.min(100, (pos / PREVIEW_SECONDS) * 100);

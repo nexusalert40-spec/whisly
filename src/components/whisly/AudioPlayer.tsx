@@ -52,7 +52,7 @@ export function AudioPlayer({ src, seed, duration, onFirstPlay }: { src?: string
       // Pause any other playing story.
       document.querySelectorAll("audio").forEach((el) => el !== a && el.pause());
       if (!counted.current) { counted.current = true; onFirstPlay?.(); }
-      a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      a.play().then(() => { setPlaying(true); window.__lovableEvents?.track?.("project.story_listened", { mode: "full" }); }).catch(() => setPlaying(false));
     }
   }
 

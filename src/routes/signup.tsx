@@ -77,6 +77,7 @@ function Signup() {
       toast.error("This email already has an account. Log in or use Continue with Google.");
       return;
     }
+    window.__lovableEvents?.track?.("project.signup_completed", { method: "email" });
     if (data.session) return; // signed in immediately; redirect hook forwards to the feed
     setSent(true);
   }
