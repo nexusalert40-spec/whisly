@@ -15,10 +15,10 @@ import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningImg from "@/assets/listening.jpg?format=webp&quality=70";
 import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=70";
 
-const TITLE = "Whisly | Voice Storytelling & Real-Life Audio Stories";
+const TITLE = "Whisly — Every Voice Has a Story | Voice Storytelling";
 const OG_IMAGE = "https://whisly.online/og-image.jpg";
 const DESC =
-  "Record and share real-life voice notes, listen to authentic audio stories, and connect with a global social audio community on Whisly.";
+  "Whisly is a social audio network where real people record and share real-life voice stories in under 3 minutes. Listen to real voice notes — then tell yours.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
