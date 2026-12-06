@@ -34,3 +34,8 @@
 - [x] Phase 3: wallet, gift-credit withdrawals, transfers, member quote acceptance and manual owner payout review implemented; signed-in end-to-end verification remains with the payment checks above
 - [ ] Phase 4: follow/block/report users, message search, notification preferences, activity insights
 - [ ] Phase 5: discover, trending, search, help center, admin moderation tools
+
+# December 6 images and search
+- [ ] Replace editorial portraits and homepage lifestyle photos with inspected CC0 photos; check phone/desktop loading.
+- [ ] Improve public discovery links and crawler metadata; verify Google canonical property and sitemap.
+- [ ] Bing verification/submission — waiting for owner choice and connection.

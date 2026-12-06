@@ -12,11 +12,15 @@ import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
 import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
 import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
-import listeningImg from "@/assets/listening.jpg?format=webp&quality=70";
-import cafeImg from "@/assets/cafe-talk.jpg?format=webp&quality=70";
+import listeningAsset from "@/assets/lifestyle/sunlit-walk.webp.asset.json";
+import shareAsset from "@/assets/lifestyle/shared-friends.webp.asset.json";
+import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
+const listeningImg = listeningAsset.url;
+import cafeAsset from "@/assets/lifestyle/cafe-moment.webp.asset.json";
+const cafeImg = cafeAsset.url;
 
 const TITLE = "Whisly — Every Voice Has a Story | Voice Storytelling";
-const OG_IMAGE = "https://whisly.online/og-image.jpg";
+const OG_IMAGE = `${SITE_URL}${shareAsset.url}`;
 const DESC =
   "Whisly is a social audio network where real people record and share real-life voice stories in under 3 minutes. Listen to real voice notes — then tell yours.";
 
@@ -25,6 +29,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
+      { name: "robots", content: INDEX_PUBLIC },
       { name: "keywords", content: "Whisly, voice storytelling platform, share audio stories, real-life voice notes, social audio community, podcasting, voice sharing" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
@@ -33,7 +38,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Whisly logo — Every Voice Has a Story" },
+      { property: "og:image:alt", content: "Friends enjoying a relaxed conversation outdoors — Whisly" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
@@ -114,7 +119,7 @@ function Landing() {
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link to="/signup" className={btnPrimary}>{t("lpJoinWhisly")}</Link>
-              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-background/40 bg-background/10 px-7 font-medium backdrop-blur transition hover:bg-background/20">{t("lpExplore")}</Link>
+              <Link to="/stories" className="inline-flex h-12 items-center justify-center rounded-full border border-background/40 bg-background/10 px-7 font-medium backdrop-blur transition hover:bg-background/20">{t("lpExplore")}</Link>
             </div>
           </div>
         </section>
@@ -128,8 +133,8 @@ function Landing() {
         {/* Community */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-3">
-            <img src={cafeImg} alt={t("lpAlt1")} loading="lazy" decoding="async" width={896} height={1120} className="aspect-[4/5] w-full rounded-2xl object-cover" />
-            <img src={listeningImg} alt={t("lpAlt2")} loading="lazy" decoding="async" width={896} height={1120} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={cafeImg} alt={t("naturalCafeAlt")} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={listeningImg} alt={t("naturalOutdoorAlt")} loading="lazy" decoding="async" width={640} height={800} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover" />
           </div>
           <div>
             <p className="text-sm font-medium text-primary">{t("lpRealPeople")}</p>
@@ -185,7 +190,7 @@ function Landing() {
             <p className="mx-auto mt-3 max-w-lg text-muted-foreground">{t("lpFeelB")}</p>
             <ul className="mt-8 flex flex-wrap justify-center gap-2">
               {CATEGORIES.map((c) => (
-                <li key={c} className="rounded-full border border-border px-4 py-2 text-sm">{t(c)}</li>
+                <li key={c}><Link to="/stories/$category" params={{ category: c }} className="inline-flex rounded-full border border-border px-4 py-2 text-sm transition hover:bg-secondary">{t(c)}</Link></li>
               ))}
             </ul>
           </div>
@@ -242,7 +247,7 @@ function Landing() {
             <p className="mx-auto mt-3 max-w-md opacity-90">{t("lpFree")}</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-card px-7 font-medium text-foreground">{t("lpJoinWhisly")}</Link>
-              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 font-medium">{t("lpLogin")}</Link>
+              <Link to="/stories" className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 font-medium">{t("lpLogin")}</Link>
             </div>
           </div>
           <div className="mx-auto mt-12 max-w-md"><DownloadApp /></div>
@@ -279,7 +284,7 @@ function CardPreview() {
   return (
     <div aria-hidden="true" className="mx-auto w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-soft">
       <div className="flex items-center gap-3">
-        <img src={listeningImg} alt="" loading="lazy" width={896} height={1120} className="size-10 rounded-full object-cover" />
+        <img src={listeningImg} alt="" loading="lazy" width={640} height={800} className="size-10 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium">{t("lpStoryteller")}</p>
           <p className="text-xs text-muted-foreground">{t("lpYourCountry")} · {t("family")}</p>

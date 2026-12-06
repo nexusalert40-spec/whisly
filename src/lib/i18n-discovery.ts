@@ -1,4 +1,10 @@
 export const DISCOVERY_EN = {
+  naturalCafeAlt: "A woman enjoying a quiet coffee break in a café",
+  naturalOutdoorAlt: "A woman walking through a sunlit field",
+  naturalFriendsAlt: "Friends chatting together at an outdoor table",
+  naturalLaughAlt: "Friends laughing together while looking at a phone",
+  naturalTogetherAlt: "Friends smiling together in a circle",
+  naturalPhoto: "Photo",
   discoverTitle: "Creators selected for you",
   discoverSubtitle: "Shaped by your country and interests",
   discoverSample: "Sample",
@@ -27,6 +33,9 @@ export const DISCOVERY_EN = {
 
 export const DISCOVERY_TR: Record<string, Record<string, string>> = {
   ar: {
+    naturalCafeAlt: "امرأة تستمتع باستراحة قهوة هادئة في مقهى", naturalOutdoorAlt: "امرأة تمشي في حقل مضاء بالشمس",
+    naturalFriendsAlt: "أصدقاء يتحدثون حول طاولة في الهواء الطلق", naturalLaughAlt: "صديقات يضحكن أثناء مشاهدة الهاتف",
+    naturalTogetherAlt: "أصدقاء يبتسمون معًا في دائرة", naturalPhoto: "صورة",
     discoverTitle: "حسابات مختارة لك", discoverSubtitle: "اقتراحات حسب بلدك واهتماماتك", discoverSample: "نموذج",
     discoverSampleNote: "هذه الملفات نماذج توضيحية وليست حسابات أعضاء. تحل الحسابات الحقيقية مكانها بعد تحقيق استماعات وإعجابات فعلية.",
     discoverTrending: "رائج", discoverPortrait: "صورة", discoverOptIn: "الظهور في اقتراحات الحسابات",

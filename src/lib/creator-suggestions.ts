@@ -1,15 +1,15 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Category } from "@/lib/stories";
-import creator01 from "@/assets/creators/creator-01.webp";
-import creator02 from "@/assets/creators/creator-02.webp";
-import creator03 from "@/assets/creators/creator-03.webp";
-import creator04 from "@/assets/creators/creator-04.webp";
-import creator05 from "@/assets/creators/creator-05.webp";
-import creator06 from "@/assets/creators/creator-06.webp";
-import creator07 from "@/assets/creators/creator-07.webp";
-import creator08 from "@/assets/creators/creator-08.webp";
-import creator09 from "@/assets/creators/creator-09.webp";
-import creator10 from "@/assets/creators/creator-10.webp";
+import creator01 from "@/assets/lifestyle/creator-01.webp.asset.json";
+import creator02 from "@/assets/lifestyle/creator-02.webp.asset.json";
+import creator03 from "@/assets/lifestyle/creator-03.webp.asset.json";
+import creator04 from "@/assets/lifestyle/creator-04.webp.asset.json";
+import creator05 from "@/assets/lifestyle/creator-05.webp.asset.json";
+import creator06 from "@/assets/lifestyle/creator-06.webp.asset.json";
+import creator07 from "@/assets/lifestyle/creator-07.webp.asset.json";
+import creator08 from "@/assets/lifestyle/creator-08.webp.asset.json";
+import creator09 from "@/assets/lifestyle/creator-09.webp.asset.json";
+import creator10 from "@/assets/lifestyle/creator-10.webp.asset.json";
 
 export type SampleTitleKey =
   | "sampleStory1" | "sampleStory2" | "sampleStory3" | "sampleStory4" | "sampleStory5"
@@ -47,16 +47,16 @@ const ASIA = ["JP", "MY", "SG", "ID", "IN", "KR", "TH", "PH"];
 
 /** Editorial examples, always labelled as samples. They never carry invented engagement. */
 export const SAMPLE_CREATORS: readonly SampleCreator[] = [
-  { key: "amelia", name: "Amelia Brooks", image: creator01, titleKey: "sampleStory1", category: "life", countries: [...NORTH_AMERICA, "GB", "AU", "NZ"] },
-  { key: "malik", name: "Malik Thompson", image: creator02, titleKey: "sampleStory2", category: "friendship", countries: [...NORTH_AMERICA, ...EUROPE, ...MENA] },
-  { key: "hana", name: "Hana Sato", image: creator03, titleKey: "sampleStory3", category: "other", countries: ["JP", ...ASIA] },
-  { key: "arjun", name: "Arjun Mehta", image: creator04, titleKey: "sampleStory4", category: "freedom", countries: ["IN", ...ASIA, "GB", "US"] },
-  { key: "sofia", name: "Sofia Martinez", image: creator05, titleKey: "sampleStory5", category: "love", countries: ["ES", ...LATAM, "US", "FR", "IT", "PT"] },
-  { key: "aisha", name: "Aisha Coleman", image: creator06, titleKey: "sampleStory6", category: "family", countries: [...MENA, ...NORTH_AMERICA, "GB", "FR"] },
-  { key: "ren", name: "Ren Takahashi", image: creator07, titleKey: "sampleStory7", category: "negative", countries: ["JP", ...ASIA] },
-  { key: "lucas", name: "Lucas Bernard", image: creator08, titleKey: "sampleStory8", category: "life", countries: ["FR", "BE", "CH", "CA", ...EUROPE] },
-  { key: "layla", name: "Layla Haddad", image: creator09, titleKey: "sampleStory9", category: "family", countries: MENA },
-  { key: "mei", name: "Mei Lin", image: creator10, titleKey: "sampleStory10", category: "freedom", countries: ["MY", "SG", "ID", ...ASIA] },
+  { key: "amelia", name: "Amelia Brooks", image: creator01.url, titleKey: "sampleStory1", category: "life", countries: [...NORTH_AMERICA, "GB", "AU", "NZ"] },
+  { key: "malik", name: "Malik Thompson", image: creator02.url, titleKey: "sampleStory2", category: "friendship", countries: [...NORTH_AMERICA, ...EUROPE, ...MENA] },
+  { key: "hana", name: "Hana Sato", image: creator03.url, titleKey: "sampleStory3", category: "other", countries: ["JP", ...ASIA] },
+  { key: "arjun", name: "Arjun Mehta", image: creator04.url, titleKey: "sampleStory4", category: "freedom", countries: ["IN", ...ASIA, "GB", "US"] },
+  { key: "sofia", name: "Sofia Martinez", image: creator05.url, titleKey: "sampleStory5", category: "love", countries: ["ES", ...LATAM, "US", "FR", "IT", "PT"] },
+  { key: "aisha", name: "Aisha Coleman", image: creator06.url, titleKey: "sampleStory6", category: "family", countries: [...MENA, ...NORTH_AMERICA, "GB", "FR"] },
+  { key: "ren", name: "Ren Takahashi", image: creator07.url, titleKey: "sampleStory7", category: "negative", countries: ["JP", ...ASIA] },
+  { key: "lucas", name: "Lucas Bernard", image: creator08.url, titleKey: "sampleStory8", category: "life", countries: ["FR", "BE", "CH", "CA", ...EUROPE] },
+  { key: "layla", name: "Layla Haddad", image: creator09.url, titleKey: "sampleStory9", category: "family", countries: MENA },
+  { key: "mei", name: "Mei Lin", image: creator10.url, titleKey: "sampleStory10", category: "freedom", countries: ["MY", "SG", "ID", ...ASIA] },
 ] as const;
 
 function stableScore(text: string) {

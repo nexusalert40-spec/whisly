@@ -3,7 +3,7 @@ import { getPublicStory } from "@/lib/public-stories.functions";
 import { PreviewPlayer, PublicShell } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
 import type { StoryCategory } from "@/lib/stories";
-import { SITE_URL } from "@/lib/seo";
+import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/story/$id")({
     const desc = (loaderData.description || `A ${loaderData.category} voice story by ${loaderData.author_name}. Listen to a free 30-second preview on Whisly.`).slice(0, 160);
     return {
       meta: [
+        { name: "robots", content: INDEX_PUBLIC },
         { title: `${loaderData.title} — Voice Story by ${loaderData.author_name} | Whisly` },
         { name: "description", content: desc },
         { property: "og:title", content: `${loaderData.title} — Whisly` },

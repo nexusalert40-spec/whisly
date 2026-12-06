@@ -2,12 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getPublicStories } from "@/lib/public-stories.functions";
 import { CategoryTabs, PublicShell, PublicStoryList } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
-import { SITE_URL } from "@/lib/seo";
+import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/stories/")({
   loader: () => getPublicStories({ data: { category: null } }),
   head: () => ({
     meta: [
+      { name: "robots", content: INDEX_PUBLIC },
       { title: "Real-Life Voice Stories & Audio Previews — Whisly" },
       { name: "description", content: "Listen to 30-second previews of real-life audio stories shared by creators in Whisly's voice storytelling and social audio community." },
       { name: "keywords", content: "real-life audio stories, public voice stories, voice storytelling platform, listen to voice notes, social audio community" },

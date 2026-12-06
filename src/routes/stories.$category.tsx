@@ -3,7 +3,7 @@ import { getPublicStories } from "@/lib/public-stories.functions";
 import { CategoryTabs, PublicShell, PublicStoryList } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
 import { CATEGORIES, type StoryCategory } from "@/lib/stories";
-import { SITE_URL } from "@/lib/seo";
+import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 export const CATEGORY_SEO: Record<StoryCategory, { name: string; blurb: string }> = {
   love: { name: "Love", blurb: "romance, heartbreak and the people we care about" },
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/stories/$category")({
     const url = `${SITE_URL}/stories/${params.category}`;
     return {
       meta: [
+        { name: "robots", content: INDEX_PUBLIC },
         { title: `${seo.name} Audio Stories & Voice Notes — Whisly` },
         { name: "description", content: `Listen to 30-second previews of real-life ${seo.name.toLowerCase()} audio stories about ${seo.blurb}, shared by Whisly creators.` },
         { name: "keywords", content: `${seo.name.toLowerCase()} voice stories, real-life audio stories, voice notes about ${seo.blurb}, social audio community, Whisly` },
