@@ -36,6 +36,6 @@
 - [ ] Phase 5: discover, trending, search, help center, admin moderation tools
 
 # December 6 images and search
-- [ ] Replace editorial portraits and homepage lifestyle photos with inspected CC0 photos; check phone/desktop loading.
+- [x] Replace editorial portraits and homepage lifestyle photos with inspected CC0 photos; brightened editorial imagery, added a fresh sunset photo and a non-repeating opening photo on each homepage visit; checked phone/desktop loading.
 - [ ] Improve public discovery links and crawler metadata; verify Google canonical property and sitemap.
 - [ ] Bing verification/submission — waiting for owner choice and connection.

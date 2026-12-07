@@ -47,7 +47,7 @@ function SampleCreatorCard({ creator }: { creator: Extract<CreatorSuggestion, { 
           height="144"
           loading="lazy"
           decoding="async"
-          className="size-[104px] rounded-full object-cover"
+          className="size-[104px] rounded-full object-cover brightness-105 saturate-110"
         />
         <span className="absolute bottom-1 right-1 size-5 rounded-full border-[3px] border-card bg-online animate-online" aria-hidden="true" />
         <span className="absolute inset-x-2 -bottom-2 rounded-full bg-card/95 px-2 py-0.5 text-center text-[10px] font-bold uppercase tracking-wide text-primary shadow-soft">

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { HERO_LAST_SLIDE_KEY, nextHeroSlide } from "@/lib/hero-rotation";
 import s1 from "@/assets/lifestyle/friends-1-1200.webp.asset.json";
 import s1Small from "@/assets/lifestyle/friends-1-480.webp.asset.json";
 import s1Medium from "@/assets/lifestyle/friends-1-960.webp.asset.json";
@@ -10,9 +11,9 @@ import s2Medium from "@/assets/lifestyle/friends-2-960.webp.asset.json";
 import s3 from "@/assets/lifestyle/friends-3-1200.webp.asset.json";
 import s3Small from "@/assets/lifestyle/friends-3-480.webp.asset.json";
 import s3Medium from "@/assets/lifestyle/friends-3-960.webp.asset.json";
-import s4 from "@/assets/lifestyle/friends-4-1200.webp.asset.json";
-import s4Small from "@/assets/lifestyle/friends-4-480.webp.asset.json";
-import s4Medium from "@/assets/lifestyle/friends-4-960.webp.asset.json";
+import s4 from "@/assets/lifestyle/friends-sunset-1200.webp.asset.json";
+import s4Small from "@/assets/lifestyle/friends-sunset-480.webp.asset.json";
+import s4Medium from "@/assets/lifestyle/friends-sunset-960.webp.asset.json";
 
 const srcset = (small: string, medium: string, large: string) => `${small} 480w, ${medium} 960w, ${large} 1200w`;
 const s1Srcset = srcset(s1Small.url, s1Medium.url, s1.url);
@@ -30,9 +31,29 @@ export const SLIDES = [
 export function HeroSlides() {
   const { t } = useI18n();
   const [playing, setPlaying] = useState(false);
+  const rotationStarted = useRef(false);
   // Keep only the outgoing and incoming photographs mounted. This preserves the
   // crossfade without downloading the whole slideshow during the first paint.
   const [{ active, previous }, setSlide] = useState<{ active: number; previous: number | null }>({ active: 0, previous: null });
+
+  useEffect(() => {
+    if (rotationStarted.current) return;
+    rotationStarted.current = true;
+    let lastSlide: number | null = null;
+    try {
+      const saved = window.localStorage.getItem(HERO_LAST_SLIDE_KEY);
+      lastSlide = saved === null ? null : Number(saved);
+    } catch {
+      // Storage can be unavailable in privacy-restricted browsers.
+    }
+    const next = nextHeroSlide(lastSlide, SLIDES.length);
+    setSlide((current) => current.active === next ? current : { active: next, previous: current.active });
+    try {
+      window.localStorage.setItem(HERO_LAST_SLIDE_KEY, String(next));
+    } catch {
+      // Rotation still works for this visit when the choice cannot be saved.
+    }
+  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -72,7 +93,7 @@ export function HeroSlides() {
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
             decoding="async"
-            className={`motion-anim absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ${i === active ? "opacity-100" : "opacity-0"}`}
+            className={`motion-anim absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 transition-opacity duration-[1500ms] ${i === active ? "opacity-100" : "opacity-0"}`}
             style={i === active && playing ? { animation: "kenburns 6s ease-out forwards" } : undefined}
           />
         );
