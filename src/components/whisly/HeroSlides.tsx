@@ -25,7 +25,7 @@ export const SLIDES = [
   { src: s2.url, srcSet: srcset(s2Small.url, s2Medium.url, s2.url), alt: "naturalLaughAlt" },
   { src: s3.url, srcSet: srcset(s3Small.url, s3Medium.url, s3.url), alt: "naturalOutdoorAlt" },
   { src: s4.url, srcSet: srcset(s4Small.url, s4Medium.url, s4.url), alt: "naturalTogetherAlt" },
-];
+] as const;
 
 export function HeroSlides() {
   const { t } = useI18n();
