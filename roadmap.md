@@ -37,5 +37,6 @@
 
 # December 6 images and search
 - [x] Replace editorial portraits and homepage lifestyle photos with inspected CC0 photos; brightened editorial imagery, added a fresh sunset photo and a non-repeating opening photo on each homepage visit; checked phone/desktop loading.
-- [ ] Improve public discovery links and crawler metadata; verify Google canonical property and sitemap.
+- [x] Dec 8: replaced the ten sample portraits with consistent CC0 smiling headshots; added breadcrumb/collection structured data, explicit index rules and cross-links on all public pages; removed unused old images.
+- [ ] After the next publish: delete the old `creator-*` CDN pointers and re-check live pages.
 - [ ] Bing verification/submission — waiting for owner choice and connection.

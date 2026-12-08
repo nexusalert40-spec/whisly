@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { GoogleButton } from "@/components/whisly/GoogleButton";
 import { useRedirectIfSignedIn } from "@/hooks/use-redirect-if-signed-in";
 import { useI18n } from "@/lib/i18n";
+import { INDEX_PUBLIC } from "@/lib/seo";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LEGAL_UPDATED, requireLegalAcceptance } from "@/lib/legal";
 
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/signup")({
       { name: "keywords", content: "join Whisly, record voice stories, share audio stories, voice sharing community, real-life voice notes" },
       { property: "og:title", content: "Join Whisly — Share Your Voice & Audio Stories" },
       { property: "og:description", content: "Create a free Whisly account to record real-life voice notes, share audio stories, and join a global social audio community." },
+      { name: "robots", content: INDEX_PUBLIC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://whisly.online/signup" },
@@ -139,6 +141,8 @@ function Signup() {
       <p className="relative z-10 mt-6 text-center text-sm text-foreground/80">
         {t("legalFooterPrefix")}{" "}
         <Link to="/legal" className="font-semibold text-primary underline-offset-4 hover:underline">{t("legalTitle")}</Link>
+        {" · "}
+        <Link to="/stories" className="font-semibold text-primary underline-offset-4 hover:underline">{t("psTitle")}</Link>
       </p>
       <WaveFooter />
     </main>

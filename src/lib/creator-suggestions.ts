@@ -1,15 +1,15 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Category } from "@/lib/stories";
-import creator01 from "@/assets/lifestyle/creator-01.webp.asset.json";
-import creator02 from "@/assets/lifestyle/creator-02.webp.asset.json";
-import creator03 from "@/assets/lifestyle/creator-03.webp.asset.json";
-import creator04 from "@/assets/lifestyle/creator-04.webp.asset.json";
-import creator05 from "@/assets/lifestyle/creator-05.webp.asset.json";
-import creator06 from "@/assets/lifestyle/creator-06.webp.asset.json";
-import creator07 from "@/assets/lifestyle/creator-07.webp.asset.json";
-import creator08 from "@/assets/lifestyle/creator-08.webp.asset.json";
-import creator09 from "@/assets/lifestyle/creator-09.webp.asset.json";
-import creator10 from "@/assets/lifestyle/creator-10.webp.asset.json";
+import creator01 from "@/assets/lifestyle/portrait-01.webp.asset.json";
+import creator02 from "@/assets/lifestyle/portrait-02.webp.asset.json";
+import creator03 from "@/assets/lifestyle/portrait-03.webp.asset.json";
+import creator04 from "@/assets/lifestyle/portrait-04.webp.asset.json";
+import creator05 from "@/assets/lifestyle/portrait-05.webp.asset.json";
+import creator06 from "@/assets/lifestyle/portrait-06.webp.asset.json";
+import creator07 from "@/assets/lifestyle/portrait-07.webp.asset.json";
+import creator08 from "@/assets/lifestyle/portrait-08.webp.asset.json";
+import creator09 from "@/assets/lifestyle/portrait-09.webp.asset.json";
+import creator10 from "@/assets/lifestyle/portrait-10.webp.asset.json";
 
 export type SampleTitleKey =
   | "sampleStory1" | "sampleStory2" | "sampleStory3" | "sampleStory4" | "sampleStory5"
@@ -49,14 +49,14 @@ const ASIA = ["JP", "MY", "SG", "ID", "IN", "KR", "TH", "PH"];
 export const SAMPLE_CREATORS: readonly SampleCreator[] = [
   { key: "amelia", name: "Amelia Brooks", image: creator01.url, titleKey: "sampleStory1", category: "life", countries: [...NORTH_AMERICA, "GB", "AU", "NZ"] },
   { key: "malik", name: "Malik Thompson", image: creator02.url, titleKey: "sampleStory2", category: "friendship", countries: [...NORTH_AMERICA, ...EUROPE, ...MENA] },
-  { key: "hana", name: "Hana Sato", image: creator03.url, titleKey: "sampleStory3", category: "other", countries: ["JP", ...ASIA] },
-  { key: "arjun", name: "Arjun Mehta", image: creator04.url, titleKey: "sampleStory4", category: "freedom", countries: ["IN", ...ASIA, "GB", "US"] },
+  { key: "hana", name: "Hannah Clarke", image: creator03.url, titleKey: "sampleStory3", category: "other", countries: ["JP", ...ASIA] },
+  { key: "arjun", name: "Adrian Novak", image: creator04.url, titleKey: "sampleStory4", category: "freedom", countries: ["IN", ...ASIA, "GB", "US"] },
   { key: "sofia", name: "Sofia Martinez", image: creator05.url, titleKey: "sampleStory5", category: "love", countries: ["ES", ...LATAM, "US", "FR", "IT", "PT"] },
   { key: "aisha", name: "Aisha Coleman", image: creator06.url, titleKey: "sampleStory6", category: "family", countries: [...MENA, ...NORTH_AMERICA, "GB", "FR"] },
-  { key: "ren", name: "Ren Takahashi", image: creator07.url, titleKey: "sampleStory7", category: "negative", countries: ["JP", ...ASIA] },
+  { key: "ren", name: "Ryan Walsh", image: creator07.url, titleKey: "sampleStory7", category: "negative", countries: ["JP", ...ASIA] },
   { key: "lucas", name: "Lucas Bernard", image: creator08.url, titleKey: "sampleStory8", category: "life", countries: ["FR", "BE", "CH", "CA", ...EUROPE] },
-  { key: "layla", name: "Layla Haddad", image: creator09.url, titleKey: "sampleStory9", category: "family", countries: MENA },
-  { key: "mei", name: "Mei Lin", image: creator10.url, titleKey: "sampleStory10", category: "freedom", countries: ["MY", "SG", "ID", ...ASIA] },
+  { key: "layla", name: "Lena Hoffman", image: creator09.url, titleKey: "sampleStory9", category: "family", countries: MENA },
+  { key: "mei", name: "Marcus Bell", image: creator10.url, titleKey: "sampleStory10", category: "freedom", countries: ["MY", "SG", "ID", ...ASIA] },
 ] as const;
 
 function stableScore(text: string) {

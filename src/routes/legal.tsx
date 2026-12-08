@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/whisly/Logo";
 import { SocialLinks } from "@/components/whisly/SocialLinks";
 import { useI18n } from "@/lib/i18n";
+import { INDEX_PUBLIC } from "@/lib/seo";
 import { acceptLegalTerms, declineLegalTerms, LEGAL_CONTACT_EMAIL } from "@/lib/legal";
 
 export const Route = createFileRoute("/legal")({
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/legal")({
       { name: "keywords", content: "Whisly privacy policy, voice storytelling terms, audio sharing privacy, social audio community rules" },
       { property: "og:title", content: "Privacy Policy & Terms of Use — Whisly" },
       { property: "og:description", content: "Whisly's legal terms, privacy policy, and acceptance options." },
+      { name: "robots", content: INDEX_PUBLIC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://whisly.online/legal" },
@@ -69,6 +71,7 @@ function LegalPage() {
           <Mail className="size-4 shrink-0" /><span className="break-all">{LEGAL_CONTACT_EMAIL}</span>
         </a>
         <SocialLinks className="mt-5" />
+        <Link to="/stories" className="mt-5 block font-medium text-primary underline underline-offset-4">{t("psTitle")}</Link>
       </section>
       <footer className="mt-9 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
         <Button size="lg" className="h-12 bg-gradient-brand text-base" onClick={() => acceptLegalTerms(navigate)}><Check />{t("legalAgree")}</Button>

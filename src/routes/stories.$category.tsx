@@ -3,7 +3,7 @@ import { getPublicStories } from "@/lib/public-stories.functions";
 import { CategoryTabs, PublicShell, PublicStoryList } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
 import { CATEGORIES, type StoryCategory } from "@/lib/stories";
-import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
+import { breadcrumbJsonLd, INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 export const CATEGORY_SEO: Record<StoryCategory, { name: string; blurb: string }> = {
   love: { name: "Love", blurb: "romance, heartbreak and the people we care about" },
@@ -41,6 +41,10 @@ export const Route = createFileRoute("/stories/$category")({
         { name: "twitter:description", content: `Real-life audio stories about ${seo.blurb}.` },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify([
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: `${seo.name} Audio Stories & Voice Notes`, url, isPartOf: { "@type": "WebSite", name: "Whisly", url: `${SITE_URL}/` } },
+        breadcrumbJsonLd([{ name: "Whisly", path: "/" }, { name: "Voice Stories", path: "/stories" }, { name: seo.name, path: `/stories/${params.category}` }]),
+      ]) }],
     };
   },
   component: Page,

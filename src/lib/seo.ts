@@ -11,3 +11,17 @@ export const NOINDEX_FOLLOW = "noindex, follow";
 export function absoluteSiteUrl(path: string) {
   return `${SITE_URL}${path === "/" ? "/" : path}`;
 }
+
+/** BreadcrumbList JSON-LD for public pages; `trail` is ordered from the homepage down. */
+export function breadcrumbJsonLd(trail: readonly { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteSiteUrl(item.path),
+    })),
+  };
+}

@@ -3,7 +3,7 @@ import { getPublicStory } from "@/lib/public-stories.functions";
 import { PreviewPlayer, PublicShell } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
 import type { StoryCategory } from "@/lib/stories";
-import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
+import { breadcrumbJsonLd, INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -31,11 +31,19 @@ export const Route = createFileRoute("/story/$id")({
         { name: "twitter:description", content: desc },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "AudioObject", name: loaderData.title,
-        description: desc, url, uploadDate: loaderData.created_at, genre: loaderData.category,
-        author: { "@type": "Person", name: loaderData.author_name },
-      }) }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify([
+        {
+          "@context": "https://schema.org", "@type": "AudioObject", name: loaderData.title,
+          description: desc, url, uploadDate: loaderData.created_at, genre: loaderData.category,
+          author: { "@type": "Person", name: loaderData.author_name },
+        },
+        breadcrumbJsonLd([
+          { name: "Whisly", path: "/" },
+          { name: "Voice Stories", path: "/stories" },
+          { name: loaderData.category, path: `/stories/${loaderData.category}` },
+          { name: loaderData.title, path: `/story/${params.id}` },
+        ]),
+      ]) }],
     };
   },
   component: Page,

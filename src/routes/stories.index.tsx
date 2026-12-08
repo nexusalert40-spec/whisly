@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getPublicStories } from "@/lib/public-stories.functions";
 import { CategoryTabs, PublicShell, PublicStoryList } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
-import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
+import { breadcrumbJsonLd, INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/stories/")({
   loader: () => getPublicStories({ data: { category: null } }),
@@ -21,6 +21,10 @@ export const Route = createFileRoute("/stories/")({
       { name: "twitter:description", content: "Listen to 30-second previews of real-life audio stories shared by Whisly creators." },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/stories` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify([
+      { "@context": "https://schema.org", "@type": "CollectionPage", name: "Real-Life Voice Stories & Audio Previews", url: `${SITE_URL}/stories`, isPartOf: { "@type": "WebSite", name: "Whisly", url: `${SITE_URL}/` } },
+      breadcrumbJsonLd([{ name: "Whisly", path: "/" }, { name: "Voice Stories", path: "/stories" }]),
+    ]) }],
   }),
   component: Page,
   errorComponent: () => <PublicShell><p className="py-10 text-center">Stories are unavailable right now.</p></PublicShell>,

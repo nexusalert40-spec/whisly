@@ -19,6 +19,12 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         <Link to="/auth" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">{t("lpLogin")}</Link>
       </header>
       {children}
+      <nav aria-label="Whisly" className="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-border pt-5 text-sm text-muted-foreground">
+        <Link to="/" className="hover:text-foreground">Whisly</Link>
+        <Link to="/stories" className="hover:text-foreground">{t("psTitle")}</Link>
+        <Link to="/signup" className="hover:text-foreground">{t("lpJoin")}</Link>
+        <Link to="/legal" className="hover:text-foreground">{t("legalTitle")}</Link>
+      </nav>
     </main>
   );
 }
