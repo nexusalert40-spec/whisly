@@ -16,3 +16,16 @@ describe("search indexing rules", () => {
     expect(NOINDEX_FOLLOW).toBe("noindex, follow");
   });
 });
+
+describe("sitemapOrigin", () => {
+  it("lists URLs on the published host the sitemap was requested from", async () => {
+    const { sitemapOrigin } = await import("./seo");
+    expect(sitemapOrigin("https://whisly.lovable.app/sitemap.xml")).toBe("https://whisly.lovable.app");
+    expect(sitemapOrigin("https://whisly.online/sitemap.xml")).toBe("https://whisly.online");
+  });
+  it("falls back to the main domain for any other host", async () => {
+    const { sitemapOrigin } = await import("./seo");
+    expect(sitemapOrigin("http://localhost:8080/sitemap.xml")).toBe("https://whisly.online");
+    expect(sitemapOrigin("https://evil.example/sitemap.xml")).toBe("https://whisly.online");
+  });
+});
