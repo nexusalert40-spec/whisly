@@ -8,7 +8,6 @@ import { FIRST_HERO_IMAGE, FIRST_HERO_SRCSET, HeroSlides } from "@/components/wh
 import { StoryReel } from "@/components/whisly/StoryReel";
 import { OFFICIAL_SOCIAL_LINKS, SocialLinks } from "@/components/whisly/SocialLinks";
 import { ProjectSupport } from "@/components/whisly/ProjectSupport";
-import { PaymentMarksRow } from "@/components/whisly/PaymentMarks";
 import { useI18n } from "@/lib/i18n";
 import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
 import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
@@ -230,13 +229,6 @@ function Landing() {
         </section>
 
         <ProjectSupport />
-
-        <section className="border-b border-border bg-background" aria-labelledby="partners-title">
-          <div className="mx-auto max-w-6xl px-5 py-12">
-            <h2 id="partners-title" className="text-center text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">{t("paymentPartners")}</h2>
-            <PaymentMarksRow className="mt-6" label={t("paymentPartners")} />
-          </div>
-        </section>
 
         <PrivacyFAQ />
 

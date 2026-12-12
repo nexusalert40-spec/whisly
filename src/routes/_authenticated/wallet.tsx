@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowDownToLine, ArrowLeft, ArrowUpRight, Coins, Gift, Send, WalletCards } from "lucide-react";
+import { ArrowDownToLine, ArrowLeft, ArrowUpRight, Coins, Gift, WalletCards } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/whisly/Logo";
-import { HelpButton } from "@/components/whisly/HelpButton";
 import { GradientButton } from "@/components/whisly/fields";
 import { Button } from "@/components/ui/button";
 import { useProfile } from "@/hooks/use-profile";
-import { useAppControls } from "@/hooks/use-app-controls";
+import { ComingSoon } from "@/components/whisly/ComingSoon";
 import { supabase } from "@/integrations/supabase/client";
 import { displayNames } from "@/lib/social";
 import { useI18n } from "@/lib/i18n";
@@ -26,9 +25,9 @@ export const Route = createFileRoute("/_authenticated/wallet")({
   head: () => ({
     meta: [
       { title: "My Whisly Wallet — Whisly" },
-      { name: "description", content: "Send Whisly credits, review gift earnings and request a manual withdrawal." },
+      { name: "description", content: "Review your existing Whisly balance, gift earnings and transaction history." },
       { property: "og:title", content: "My Whisly Wallet — Whisly" },
-      { property: "og:description", content: "Send Whisly credits, review gift earnings and request a manual withdrawal." },
+      { property: "og:description", content: "Review your existing Whisly balance, gift earnings and transaction history." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -41,9 +40,6 @@ function WalletPage() {
   const { t } = useI18n();
   const qc = useQueryClient();
   const { data: profile } = useProfile();
-  const { data: controls } = useAppControls();
-  const [username, setUsername] = useState("");
-  const [sendAmount, setSendAmount] = useState("1");
   const [withdrawAmount, setWithdrawAmount] = useState("100");
   const [payoutDetails, setPayoutDetails] = useState("");
   const credits = profile?.credits ?? 0;
@@ -77,21 +73,6 @@ function WalletPage() {
       qc.invalidateQueries({ queryKey: ["wallet-withdrawals"] }),
     ]);
   };
-  const transfer = useMutation({
-    mutationFn: async () => {
-      const amount = Number(sendAmount);
-      if (!Number.isInteger(amount) || amount < 1 || amount > credits) throw new Error(t("notEnoughCredits"));
-      const { error } = await supabase.rpc("transfer_credits_by_username", { _username: username, _amount: amount });
-      if (error) throw new Error(error.message);
-      return amount;
-    },
-    onSuccess: async (amount) => {
-      toast.success(t("transferSent").replace("{amount}", String(amount)));
-      setUsername(""); setSendAmount("1");
-      await refresh();
-    },
-    onError: (error) => toast.error(error.message),
-  });
   const withdraw = useMutation({
     mutationFn: async () => {
       const amount = Number(withdrawAmount);
@@ -123,7 +104,6 @@ function WalletPage() {
       <header className="flex items-center gap-3">
         <Link to="/account" aria-label={t("back")} className="rounded-full p-2 text-primary hover:bg-secondary"><ArrowLeft className="size-6 rtl:rotate-180" /></Link>
         <Logo />
-        <HelpButton topic="Pay" className="ms-auto" />
       </header>
       <h1 className="mt-6 text-3xl font-bold">{t("acWallet")}</h1>
       <p className="mt-1 text-muted-foreground">{t("walletRate")}</p>
@@ -135,18 +115,7 @@ function WalletPage() {
       <p className="mt-3 rounded-2xl bg-secondary p-3 text-xs leading-5 text-muted-foreground">{t("withdrawableExplanation")}</p>
       <Link to="/credits" className="mt-3 inline-flex text-sm font-semibold text-primary">{t("buyCreditsTitle")} <ArrowUpRight className="size-4" /></Link>
 
-      <section className="mt-8 rounded-3xl bg-card p-5 shadow-soft" aria-labelledby="send-credits-title">
-        <h2 id="send-credits-title" className="flex items-center gap-2 text-xl font-bold"><Send className="size-5 text-primary" />{t("sendCredits")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("sendCreditsNote")}</p>
-        {controls && !controls.gifts_enabled ? <p className="mt-4 rounded-2xl bg-secondary p-4 text-sm">{t("giftsDisabled")}</p> : <>
-          <label htmlFor="recipient-username" className="mt-4 block text-sm font-semibold">{t("recipientUsername")}</label>
-          <input id="recipient-username" dir="ltr" value={username} onChange={(event) => setUsername(event.target.value)} placeholder="@username" className="mt-2 h-12 w-full rounded-full border bg-muted/60 px-4 outline-none focus:border-primary" />
-          <label htmlFor="transfer-amount" className="mt-4 block text-sm font-semibold">{t("creditAmount")}</label>
-          <input id="transfer-amount" type="number" min="1" max={credits} step="1" value={sendAmount} onChange={(event) => setSendAmount(event.target.value)} className="mt-2 h-12 w-full rounded-full border bg-muted/60 px-4 outline-none focus:border-primary" />
-          <p className="mt-2 text-xs text-muted-foreground">1 Whisly = $1 USD</p>
-          <GradientButton className="mt-4" loading={transfer.isPending} disabled={!username.trim()} onClick={() => transfer.mutate()}>{t("sendCredits")}</GradientButton>
-        </>}
-      </section>
+      <div className="mt-8"><ComingSoon kind="gifts" /></div>
 
       <section className="mt-8 rounded-3xl bg-card p-5 shadow-soft" aria-labelledby="withdraw-title">
         <h2 id="withdraw-title" className="flex items-center gap-2 text-xl font-bold"><ArrowDownToLine className="size-5 text-primary" />{t("requestWithdrawal")}</h2>

@@ -4,6 +4,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { languageForCountry } from "./country-language";
+import { AVAILABILITY_EN, AVAILABILITY_TR } from "./i18n-availability";
 import { EXTRA } from "./i18n-extra";
 import { ACCOUNT_EN } from "./i18n-account";
 import { WALLET_EN, WALLET_TR } from "./i18n-wallet";
@@ -23,6 +24,7 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]["code"];
 
 const en = {
+  ...AVAILABILITY_EN,
   ...WALLET_EN,
   ...DISCOVERY_EN,
   rcUnsupported: "Recording isn't supported in this browser",
@@ -106,10 +108,10 @@ const en = {
   lpS2T: "Publish",
   lpS2B: "Add a title and a category. Publishing makes your story available to signed-in members in your country. You can delete it any time.",
   lpS3T: "Listen & connect",
-  lpS3B: "Like, save and gift credits to stories that move you, and message storytellers privately.",
+  lpS3B: "Like and save stories that move you, and message storytellers privately. Sending gifts is coming soon.",
   lpDeserve: "Some Stories Deserve to Be Heard.",
   lpAudioH: "Audio at the heart of every post.",
-  lpAudioB: "Every story card shows who is speaking, where they are, a live waveform and simple ways to respond: like, save, share, report, or send a gift of credits to the storyteller.",
+  lpAudioB: "Every story card shows who is speaking, where they are, a live waveform and simple ways to respond: like, save, share or report. Sending gifts is coming soon.",
   lpIllu: "Illustration of the card layout — not a real member's story.",
   lpFeel: "Listen by how you feel.",
   lpFeelB: "Browse stories by category, or describe your mood and Whisly suggests stories that fit.",
@@ -146,7 +148,7 @@ const en = {
   rlK2: "02 · Listen",
   rlL2: "Hear real people from your country, in 9 languages.",
   rlK3: "03 · Connect",
-  rlL3: "Like, message and send credit gifts to storytellers.",
+  rlL3: "Like and message storytellers. Sending credit gifts is coming soon.",
   rlK4: "Join free",
   pause: "Pause",
   play: "Play",
@@ -247,7 +249,7 @@ const en = {
   privacy4Title: "4. Purposes and legal grounds",
   privacy4Body: "We use information to create and secure accounts, show country-relevant stories, host and play recordings, record interactions, process verified purchases, respond to requests, investigate abuse, and meet legal obligations. Where applicable, legal grounds include performance of the service agreement, legitimate interests in security and service operation balanced against your rights, compliance with law, and consent where required. Microphone permission or acceptance of these Terms does not constitute blanket consent for unrelated advertising or sensitive-data processing. You may withdraw consent-based processing without affecting its previous lawfulness.",
   privacy5Title: "5. Who can see information and service providers",
-  privacy5Body: "Your display name, published voice stories, and associated engagement information can be visible to authorized users under the app's access rules; stories are generally limited to your country and your own account. Country filtering and private storage are access controls, not a guarantee that listeners cannot copy or share information. We use Lovable Cloud for hosting, authentication, database services, and file storage, Google for optional sign-in, and Binance / Trust Wallet for available payments. These providers process the data necessary for their services. Full payment credentials are handled by the payment provider rather than stored by Whisly. Information may also be disclosed when legally required, to protect rights and safety, or in a lawful business transfer subject to appropriate safeguards. We do not sell your voice recordings; any materially different data use would require an updated disclosure and consent where required.",
+  privacy5Body: "Your display name, published voice stories, and associated engagement information can be visible to authorized users under the app's access rules; stories are generally limited to your country and your own account. Country filtering and private storage are access controls, not a guarantee that listeners cannot copy or share information. We use Lovable Cloud for hosting, authentication, database services, and file storage, Google for optional sign-in; payments and sending gifts are currently unavailable. These providers process the data necessary for their services. Full payment credentials are handled by the payment provider rather than stored by Whisly. Information may also be disclosed when legally required, to protect rights and safety, or in a lawful business transfer subject to appropriate safeguards. We do not sell your voice recordings; any materially different data use would require an updated disclosure and consent where required.",
   privacy6Title: "6. Cookies, browser storage and advertising",
   privacy6Body: "Authentication cookies or equivalent browser storage keep you signed in, and local storage remembers your selected language. These necessary functions are different from advertising tracking. Whisly loads Google AdSense, which may process device information, IP addresses and cookies under Google’s advertising policies. Acceptance of these Terms is not consent to personalized advertising; advertising consent must be obtained where required by applicable law. You can manage browser storage in your browser settings; clearing it may sign you out or reset preferences.",
   privacy7Title: "7. Retention and deletion",
@@ -294,7 +296,7 @@ const en = {
   homeStep2Title: "Record a story",
   homeStep2Body: "Tap the mic and speak for up to 3 minutes: a memory, a lesson, a confession, a hope.",
   homeStep3Title: "Listen and respond",
-  homeStep3Body: "Play stories from your country, like or save the ones that stay with you, and gift credits to a creator.",
+  homeStep3Body: "Play stories from your country, and like or save the ones that stay with you. Sending gifts is coming soon.",
   homeCategories: "Every story is filed under love, life, friendship, negative behaviors, freedom, family or other, so you can find the mood you are in.",
   homeMood: "Not sure what to hear? Describe how you feel and Whisly picks the stories that match.",
   homeFor: "Whisly is for anyone with a story worth hearing, and for everyone who would rather listen to a real voice than read another post.",
@@ -371,7 +373,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("whisly-lang-manual");
     setLangState(l);
   }, []);
-  const t = useCallback((k: keyof Dict) => DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? (WALLET_TR[lang]?.[k] as string | undefined) ?? (DISCOVERY_TR[lang]?.[k] as string | undefined) ?? en[k], [lang]);
+  const t = useCallback((k: keyof Dict) => (AVAILABILITY_TR[lang]?.[k as keyof typeof AVAILABILITY_EN] as string | undefined) ?? DICTS[lang][k] ?? (EXTRA[lang]?.[k] as string | undefined) ?? (WALLET_TR[lang]?.[k] as string | undefined) ?? (DISCOVERY_TR[lang]?.[k] as string | undefined) ?? en[k], [lang]);
   return <I18nCtx.Provider value={{ lang, setLang, applyCountry, t }}>{children}</I18nCtx.Provider>;
 }
 

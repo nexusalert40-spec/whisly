@@ -130,7 +130,7 @@ export function StoryCard({
         </button>
         <button onClick={() => (isOwner ? toast(t("you")) : setSupport(true))} className={action}>
           <Gift className="size-6 text-primary" strokeWidth={1.75} />
-          {t("support")}
+          {t("soon")}
         </button>
         <button onClick={onSave} className={action}>
           <Bookmark className={cn("size-6 text-primary", story.saved && "fill-primary")} strokeWidth={1.75} />

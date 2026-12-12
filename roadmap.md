@@ -40,3 +40,6 @@
 - [x] Dec 8: replaced the ten sample portraits with consistent CC0 smiling headshots; added breadcrumb/collection structured data, explicit index rules and cross-links on all public pages; removed unused old images.
 - [ ] After the next publish: delete the old `creator-*` CDN pointers and re-check live pages.
 - [ ] Bing verification/submission — waiting for owner choice and connection.
+
+# December 12 availability
+- [ ] Remove customer payment provider options and replace payment/gift entry points with localized Coming soon notices; verify homepage and gift/checkout notices without altering existing balances/history.
