@@ -28,6 +28,7 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRecordRouteImport } from './routes/_authenticated/record'
 import { Route as AuthenticatedUpgradeRouteImport } from './routes/_authenticated/upgrade'
 import { Route as AuthenticatedWalletRouteImport } from './routes/_authenticated/wallet'
+import { Route as MembersHandleRouteImport } from './routes/members.$handle'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesCategoryRouteImport } from './routes/stories.$category'
 import { Route as StoryIdRouteImport } from './routes/story.$id'
@@ -129,6 +130,11 @@ const AuthenticatedWalletRoute = AuthenticatedWalletRouteImport.update({
   path: '/wallet',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const MembersHandleRoute = MembersHandleRouteImport.update({
+  id: '/members/$handle',
+  path: '/members/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoriesIndexRoute = StoriesIndexRouteImport.update({
   id: '/stories/',
   path: '/stories/',
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/wallet': typeof AuthenticatedWalletRoute
+  '/members/$handle': typeof MembersHandleRoute
   '/stories/$category': typeof StoriesCategoryRoute
   '/story/$id': typeof StoryIdRoute
   '/stories/': typeof StoriesIndexRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/record': typeof AuthenticatedRecordRoute
   '/upgrade': typeof AuthenticatedUpgradeRoute
   '/wallet': typeof AuthenticatedWalletRoute
+  '/members/$handle': typeof MembersHandleRoute
   '/stories/$category': typeof StoriesCategoryRoute
   '/story/$id': typeof StoryIdRoute
   '/stories': typeof StoriesIndexRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/_authenticated/record': typeof AuthenticatedRecordRoute
   '/_authenticated/upgrade': typeof AuthenticatedUpgradeRoute
   '/_authenticated/wallet': typeof AuthenticatedWalletRoute
+  '/members/$handle': typeof MembersHandleRoute
   '/stories/$category': typeof StoriesCategoryRoute
   '/story/$id': typeof StoryIdRoute
   '/stories/': typeof StoriesIndexRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/record'
     | '/upgrade'
     | '/wallet'
+    | '/members/$handle'
     | '/stories/$category'
     | '/story/$id'
     | '/stories/'
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/record'
     | '/upgrade'
     | '/wallet'
+    | '/members/$handle'
     | '/stories/$category'
     | '/story/$id'
     | '/stories'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/_authenticated/record'
     | '/_authenticated/upgrade'
     | '/_authenticated/wallet'
+    | '/members/$handle'
     | '/stories/$category'
     | '/story/$id'
     | '/stories/'
@@ -322,6 +334,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  MembersHandleRoute: typeof MembersHandleRoute
   StoriesCategoryRoute: typeof StoriesCategoryRoute
   StoryIdRoute: typeof StoryIdRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
@@ -462,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWalletRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/members/$handle': {
+      id: '/members/$handle'
+      path: '/members/$handle'
+      fullPath: '/members/$handle'
+      preLoaderRoute: typeof MembersHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stories/': {
       id: '/stories/'
       path: '/stories'
@@ -544,6 +564,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  MembersHandleRoute: MembersHandleRoute,
   StoriesCategoryRoute: StoriesCategoryRoute,
   StoryIdRoute: StoryIdRoute,
   StoriesIndexRoute: StoriesIndexRoute,
