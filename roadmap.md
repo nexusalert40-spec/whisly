@@ -43,3 +43,5 @@
 
 # December 12 availability
 - [ ] Remove customer payment provider options and replace payment/gift entry points with localized Coming soon notices; verify homepage and gift/checkout notices without altering existing balances/history.
+
+- [ ] Check domains, clarify Whisly’s idea and enable opt-in public member pages and search discovery.

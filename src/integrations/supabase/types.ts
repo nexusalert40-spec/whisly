@@ -22,6 +22,7 @@ export type Database = {
           updated_at: string
           upgrades_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
           credits_enabled?: boolean
           gifts_enabled?: boolean
@@ -47,6 +48,7 @@ export type Database = {
           sender_id: string
           story_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -77,6 +79,7 @@ export type Database = {
           tx_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits?: number | null
@@ -113,6 +116,7 @@ export type Database = {
           tx_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           days?: number | null
@@ -143,6 +147,7 @@ export type Database = {
           story_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           story_id: string
@@ -170,6 +175,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           banned_by?: string | null
           created_at?: string
@@ -201,6 +207,7 @@ export type Database = {
           recipient_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -230,6 +237,7 @@ export type Database = {
           story_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           amount?: number | null
@@ -275,6 +283,7 @@ export type Database = {
           story_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -324,6 +333,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits?: number | null
@@ -373,8 +383,10 @@ export type Database = {
           show_support_activity: boolean
           subscription_expiry_date: string | null
           username: string | null
+          web_public: boolean
           withdrawable_credits: number
         }
+        ComputedFields: never
         Insert: {
           account_level?: string
           avatar_url?: string | null
@@ -401,6 +413,7 @@ export type Database = {
           show_support_activity?: boolean
           subscription_expiry_date?: string | null
           username?: string | null
+          web_public?: boolean
           withdrawable_credits?: number
         }
         Update: {
@@ -429,6 +442,7 @@ export type Database = {
           show_support_activity?: boolean
           subscription_expiry_date?: string | null
           username?: string | null
+          web_public?: boolean
           withdrawable_credits?: number
         }
         Relationships: []
@@ -439,6 +453,7 @@ export type Database = {
           story_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           story_id: string
@@ -475,6 +490,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_url: string
           category: string
@@ -523,6 +539,7 @@ export type Database = {
           reporter_id: string
           story_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -562,6 +579,7 @@ export type Database = {
           stripe_session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -604,6 +622,7 @@ export type Database = {
           stripe_session_id: string
           supporter_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -634,6 +653,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -658,6 +678,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_usd: number
           created_at?: string
@@ -696,8 +717,11 @@ export type Database = {
         Args: { _folder: string }
         Returns: boolean
       }
-      current_user_country: { Args: never; Returns: string }
-      ensure_profile: { Args: never; Returns: undefined }
+      current_user_country: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ensure_profile: { Args: Record<PropertyKey, never>; Returns: undefined }
       fulfil_payment: { Args: { _order_id: string }; Returns: boolean }
       fulfil_stripe_payment: {
         Args: { _payment_intent: string; _session_id: string }
@@ -735,7 +759,7 @@ export type Database = {
         }[]
       }
       recent_activity: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           actor: string
           amount: number
@@ -797,6 +821,15 @@ export type Database = {
         Returns: number
       }
       username_available: { Args: { _username: string }; Returns: boolean }
+      web_profiles: {
+        Args: { _after?: string; _handle?: string; _limit?: number }
+        Returns: {
+          about: string
+          handle: string
+          portrait: string
+          story_ids: string[]
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

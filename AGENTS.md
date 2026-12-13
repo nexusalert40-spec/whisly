@@ -35,3 +35,4 @@
 - Public story pages (`/stories`, `/stories/$category`, `/story/$id`) show only stories with `is_public` (creator opt-in, default off) via the `public_stories` RPC; audio previews get a short signed URL from `getStoryPreviewUrl` only for public stories and the player stops at 30s, because member audio is private by default. `/sitemap.xml` lists home, categories and public stories dynamically.
 
 - Customer payment and gift entry points render the shared ComingSoon notice instead of checkout or transfer controls; retain balances and historical review records without promoting retired providers.
+- Public member cards, /members/$handle and sitemap entries use web_profiles only; web_public is explicit web consent separate from in-country suggestions. Sign only avatar paths filtered by that RPC to protect private uploads.

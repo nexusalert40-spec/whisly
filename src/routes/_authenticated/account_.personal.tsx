@@ -64,7 +64,7 @@ function Personal() {
       birth_date: p.birth_date ?? "", gender: p.gender ?? "", bio: p.bio ?? "", country: p.country ?? "",
       preferred_language: p.preferred_language ?? "", phone: p.phone ?? "",
     });
-    setVis({ show_country: p.show_country, show_city: p.show_city, show_bio: p.show_bio, show_birth_date: p.show_birth_date, show_gender: p.show_gender, show_support_activity: p.show_support_activity, discoverable: p.discoverable });
+    setVis({ show_country: p.show_country, show_city: p.show_city, show_bio: p.show_bio, show_birth_date: p.show_birth_date, show_gender: p.show_gender, show_support_activity: p.show_support_activity, web_public: p.web_public, discoverable: p.discoverable });
   }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Offer free usernames built from the names while the field is empty.
@@ -101,6 +101,7 @@ function Personal() {
       return;
     }
     const v = r.data;
+    if (vis["web_public"] && !v.username) { toast.error(t("webNote")); return; }
     setBusy(true);
     try {
       if (v.username) {
@@ -215,6 +216,12 @@ function Personal() {
           ))}
         </ul>
         <p className="mt-2 rounded-2xl bg-secondary px-3 py-2 text-xs leading-5 text-muted-foreground">{t("discoverOptInHint")}</p>
+        <label className="mt-5 flex items-center justify-between gap-3 text-sm font-semibold">
+          {t("webPublish")}
+          <input type="checkbox" className="size-5 shrink-0 accent-primary" checked={!!vis["web_public"]} onChange={e=>setVis(old=>({...old,web_public:e.target.checked}))} />
+        </label>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("webNote")}</p>
+        {p?.web_public && p.username && <Link className="mt-2 block text-primary" to="/members/$handle" params={{handle:p.username}}>@{p.username}</Link>}
       </section>
 
       <button onClick={save} disabled={busy} className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-cta font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">

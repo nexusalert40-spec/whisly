@@ -120,6 +120,13 @@
       "when": 1795812963289,
       "tag": "0016_crypto_only_membership_upgrades",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797159809691,
+      "tag": "0017_opt_in_web_profiles",
+      "breakpoints": true
     }
   ]
 }

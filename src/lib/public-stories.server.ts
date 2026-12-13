@@ -28,3 +28,18 @@ export async function previewUrlFor(storyId: string) {
   const signed = await supabaseAdmin.storage.from("audio").createSignedUrl(data.audio_url, 600);
   return signed.data?.signedUrl ?? null;
 }
+
+export async function webProfiles(handle?: string, after = '', limit = 12) {
+  const {data,error} = await anonClient().rpc('web_profiles', { _after: after, _limit: limit, ...(handle ? {_handle:handle} : {}) });
+  if (error) throw new Error('Member list unavailable');
+  return data ?? [];
+}
+
+export async function publicMembers(handle?: string) {
+  const rows = await webProfiles(handle);
+  // Only the consent-filtered RPC may supply paths. Never accept a file path from a visitor.
+  const paths = rows.map(r=>r.portrait).filter(p=>p && !p.startsWith('preset:'));
+  const signed = paths.length ? (await (await import('@/integrations/supabase/client.server')).supabaseAdmin.storage.from('avatars').createSignedUrls(paths, 600)).data : [];
+  return rows.map(r=>({handle:r.handle, about:r.about || '', storyIds:r.story_ids,
+    image:r.portrait?.startsWith('preset:') ? r.portrait : signed?.find(s=>s.path===r.portrait)?.signedUrl ?? null}));
+}
