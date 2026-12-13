@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- App email uses the managed sender and server-only template helper; `/lovable/` routes authenticate their own callers and bypass app redirects, with no local email queue or suppression tables.
 - Legal documents live on the public `/legal` page; acceptance navigates to registration and decline closes or leaves the site without changing an account, because browser tab closure can be restricted.
 - Signed-in pages live under `src/routes/_authenticated/` (client-only gate); the layout also forces `/onboarding` when a profile has no country, because the feed is country-scoped.
 - Money-related fields (profiles.credits/account_level/subscription_expiry_date/email, stories.likes_count/support_amount) are never writable by the browser: column-level UPDATE grants plus the `profiles_protect_fields` trigger (resets them for authenticated/anon) + security-definer RPCs own them, because table-wide grants can be re-applied by the platform.
