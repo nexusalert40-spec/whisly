@@ -37,3 +37,5 @@
 
 - Customer payment and gift entry points render the shared ComingSoon notice instead of checkout or transfer controls; retain balances and historical review records without promoting retired providers.
 - Public member cards, /members/$handle and sitemap entries use web_profiles only; web_public is explicit web consent separate from in-country suggestions. Sign only avatar paths filtered by that RPC to protect private uploads.
+
+- BottomNav owns the single social realtime subscription; other badges observe the same user-scoped query so opening a thread updates both navigation and inbox counts.

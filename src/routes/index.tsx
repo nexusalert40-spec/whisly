@@ -1,3 +1,6 @@
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { getCommunity } from "@/lib/public-stories.functions";
+import { presetAvatarUrl } from "@/lib/avatar";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Bookmark, Gift, Globe, Headphones, Heart, Lock, Mail, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
@@ -24,6 +27,9 @@ const DESC =
   "Whisly is a social audio network where real people record and share real-life voice stories in under 3 minutes. Listen to real voice notes — then tell yours.";
 
 export const Route = createFileRoute("/")({
+  loader: () => getCommunity({ data: "" }).catch(() => null),
+  notFoundComponent: LandingFallback,
+  errorComponent: LandingFallback,
   head: () => ({
     meta: [
       { title: TITLE },
@@ -89,6 +95,55 @@ const CATEGORIES = ["love", "life", "friendship", "family", "freedom", "negative
 const btnPrimary = "inline-flex h-12 items-center justify-center rounded-full bg-gradient-cta px-7 font-medium text-primary-foreground shadow-glow transition hover:brightness-105";
 const btnGhost = "inline-flex h-12 items-center justify-center rounded-full border border-border bg-card px-7 font-medium text-foreground transition hover:bg-secondary";
 
+function LandingFallback() {
+  const { t } = useI18n();
+  return <main className="grid min-h-dvh place-content-center gap-4 p-6">
+    <Logo size="lg" />
+    <Link to="/signup" className={btnPrimary}>{t("lpJoinWhisly")}</Link>
+    <Link to="/stories" className={btnGhost}>{t("lpExplore")}</Link>
+  </main>;
+}
+
+function Community() {
+  const { t } = useI18n();
+  const first = Route.useLoaderData();
+  const directory = useInfiniteQuery({
+    queryKey: ["public-members"],
+    initialPageParam: "",
+    queryFn: ({ pageParam }) => getCommunity({ data: pageParam }),
+    getNextPageParam: page => page.next,
+    ...(first ? { initialData: { pages: [first], pageParams: [""] } } : {}),
+    staleTime: 30_000,
+    refetchInterval: 300_000,
+  });
+  const members = directory.data?.pages.flatMap(page => page.members) ?? [];
+  return (
+    <section aria-labelledby="community-heading" className="mt-9 rounded-3xl border bg-card p-5 shadow-soft sm:p-8">
+      <h2 id="community-heading" className="text-2xl font-semibold">{t("webMembers")}</h2>
+      {members.length > 0 && <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {members.map(({ handle, image, about }) => {
+          const src = image?.startsWith("preset:") ? presetAvatarUrl(image) : image;
+          return <Link key={handle} to="/members/$handle" params={{ handle }} className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border p-3 text-center transition hover:bg-secondary">
+            {src ? <img src={src} loading="lazy" width={64} height={64} alt="" className="size-16 rounded-full object-cover" /> :
+              <span className="grid size-16 place-items-center rounded-full bg-gradient-plus text-xl font-semibold uppercase text-primary-foreground">{handle[0]}</span>}
+            <strong dir="ltr" className="max-w-full truncate text-sm">@{handle}</strong>
+            {about && <p dir="auto" className="line-clamp-2 text-xs wrap-anywhere text-muted-foreground">{about}</p>}
+          </Link>;
+        })}
+      </div>}
+      {directory.isError ? <p role="alert">{t("communityError")} <button className="text-primary" onClick={() => directory.refetch()}>{t("retry")}</button></p> :
+        directory.isSuccess && !members.length && <p className="mt-2 text-sm text-muted-foreground">{t("communityEmpty")}</p>}
+      {directory.hasNextPage && <button className="mt-4 font-medium text-primary" disabled={directory.isFetching} onClick={() => directory.fetchNextPage()}>{t("communityMore")}</button>}
+      <p className="mt-5 max-w-2xl leading-relaxed">{t("communityInvite")}</p>
+      <div className="mt-4 flex items-center gap-3 rounded-2xl bg-secondary p-4 text-sm"><Gift className="size-5 shrink-0 text-primary" />{t("communityGifts")}</div>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <Link className={btnPrimary} to="/signup">{t("lpJoinWhisly")}</Link>
+        <Link className={btnGhost} to="/stories">{t("lpExplore")}</Link>
+      </div>
+    </section>
+  );
+}
+
 function Landing() {
   const { t } = useI18n();
   return (
@@ -127,6 +182,7 @@ function Landing() {
 
         <div className="mx-auto max-w-6xl px-5 py-10">
           <CreatorSuggestions suggestions={mergeCreatorSuggestions([], "", "life")} />
+          <Community />
         </div>
 
         {/* Community */}

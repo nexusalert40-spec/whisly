@@ -35,8 +35,8 @@ export async function webProfiles(handle?: string, after = '', limit = 12) {
   return data ?? [];
 }
 
-export async function publicMembers(handle?: string) {
-  const rows = await webProfiles(handle);
+export async function publicMembers(handle?: string, after = "", limit = 12) {
+  const rows = await webProfiles(handle, after, limit);
   // Only the consent-filtered RPC may supply paths. Never accept a file path from a visitor.
   const paths = rows.map(r=>r.portrait).filter(p=>p && !p.startsWith('preset:'));
   const signed = paths.length ? (await (await import('@/integrations/supabase/client.server')).supabaseAdmin.storage.from('avatars').createSignedUrls(paths, 600)).data : [];

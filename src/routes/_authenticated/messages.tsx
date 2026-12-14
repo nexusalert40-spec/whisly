@@ -8,7 +8,8 @@ import { z } from "zod";
 import { BottomNav } from "@/components/whisly/BottomNav";
 import { useProfile } from "@/hooks/use-profile";
 import { useI18n } from "@/lib/i18n";
-import { displayNames, loadInbox, loadThread, markThreadRead, sendMessage, useUnread } from "@/lib/social";
+import { displayNames, loadInbox, loadThread, markThreadRead, sendMessage } from "@/lib/social";
+import { incomingUnread } from "@/lib/read-state";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -31,7 +32,7 @@ function Messages() {
   const { with: peer } = Route.useSearch();
   const { data: profile } = useProfile();
   const me = profile?.id;
-  useUnread(me);
+
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-4 pb-28 pt-5">
       {me && (peer ? <Thread me={me} peer={peer} /> : <Inbox me={me} />)}
@@ -80,12 +81,23 @@ function Thread({ me, peer }: { me: string; peer: string }) {
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth" });
-    if (msgs) {
-      void markThreadRead(me, peer).then(() => {
-        void qc.invalidateQueries({ queryKey: ["unread"] });
-        void qc.invalidateQueries({ queryKey: ["notifications"] });
-      }).catch(() => toast.error(t("socialReadError")));
-    }
+  }, [msgs?.at(-1)?.id]);
+
+  useEffect(() => {
+    if (!msgs || !incomingUnread(msgs, me, peer)) return;
+    const acknowledge = () => {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", acknowledge);
+      void markThreadRead(me, peer).catch(() => toast.error(t("socialReadError"))).finally(() => {
+        for (const key of ["unread", "inbox", "notifications"]) {
+          void qc.invalidateQueries({ queryKey: [key, me] });
+        }
+        void qc.invalidateQueries({ queryKey: ["thread", me, peer] });
+      });
+    };
+    document.addEventListener("visibilitychange", acknowledge);
+    acknowledge();
+    return () => document.removeEventListener("visibilitychange", acknowledge);
   }, [msgs, me, peer, qc]);
 
   const send = useMutation({

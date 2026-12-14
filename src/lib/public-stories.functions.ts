@@ -21,10 +21,12 @@ export const getStoryPreviewUrl = createServerFn({ method: "GET" })
   .handler(async ({ data }) => ({ url: await previewUrlFor(data.id) }));
 
 import { publicMembers } from './public-stories.server';
-export const getCommunity = createServerFn({method:'GET'}).handler(async()=>{
-  const [members,stories] = await Promise.all([publicMembers().catch(()=>[]), fetchPublicStories(null,3).catch(()=>[])]);
-  return {members,stories};
-});
+export const getCommunity = createServerFn({ method: 'GET' })
+  .inputValidator(d => z.string().regex(/^[a-z0-9_.]{0,30}$/).parse(d))
+  .handler(async ({ data }) => {
+    const rows = await publicMembers(undefined, data, 25);
+    return { members: rows.slice(0, 24), next: rows.length > 24 ? rows[23]?.handle ?? null : null };
+  });
 
 export const getWebProfile = createServerFn({method:'GET'})
   .inputValidator(d=>z.string().regex(/^[a-z0-9_.]{3,30}$/).parse(d))

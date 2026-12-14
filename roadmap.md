@@ -46,3 +46,4 @@
 - [ ] Remove customer payment provider options and replace payment/gift entry points with localized Coming soon notices; verify homepage and gift/checkout notices without altering existing balances/history.
 
 - [ ] Check domains, clarify Whisly’s idea and enable opt-in public member pages and search discovery.
+- [x] Verified read counters with simulated unread data and checked the empty public directory, registration, exploration and future support messaging on mobile.

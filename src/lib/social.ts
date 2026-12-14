@@ -38,10 +38,10 @@ export async function loadThread(me: string, peer: string) {
     .from("messages")
     .select("*")
     .or(`and(sender_id.eq.${me},recipient_id.eq.${peer}),and(sender_id.eq.${peer},recipient_id.eq.${me})`)
-    .order("created_at", { ascending: true })
+    .order("created_at", { ascending: false })
     .limit(500);
   if (error) throw error;
-  return data as Message[];
+  return data.reverse() as Message[];
 }
 
 export async function sendMessage(me: string, peer: string, body: string) {
@@ -63,8 +63,9 @@ export async function loadNotifications(me: string) {
   return data.map((n) => ({ ...n, actorName: n.actor_id ? names.get(n.actor_id) || null : null }));
 }
 
-export async function markAllNotificationsRead(me: string) {
-  const { error } = await supabase.from("notifications").update({ read: true }).eq("user_id", me).eq("read", false);
+export async function markAllNotificationsRead(me: string, ids?: string[]) {
+  const query = supabase.from("notifications").update({ read: true }).eq("user_id", me).eq("read", false);
+  const { error } = await (ids ? query.in("id", ids) : query);
   if (error) throw error;
 }
 
@@ -78,30 +79,42 @@ async function unreadCounts(me: string) {
   return { notifications: n.count ?? 0, messages: m.count ?? 0 };
 }
 
-/**
- * Badge counts + a realtime listener: any new message / like / gift for the
- * viewer refreshes badges, inbox, threads and the notification list.
- */
-export function useUnread(me: string | undefined) {
+// Only the shared navigation owns the subscription. Other badges observe the same query.
+export function useSocialUpdates(me: string | undefined) {
   const qc = useQueryClient();
   useEffect(() => {
     if (!me) return;
-    const ch = supabase
-      .channel(`user-${me}-${Math.random().toString(36).slice(2)}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${me}` }, () => {
-        void qc.invalidateQueries({ queryKey: ["unread"] });
-        void qc.invalidateQueries({ queryKey: ["notifications"] });
-        void qc.invalidateQueries({ queryKey: ["profile"] });
-      })
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `recipient_id=eq.${me}` }, () => {
-        void qc.invalidateQueries({ queryKey: ["unread"] });
-        void qc.invalidateQueries({ queryKey: ["inbox"] });
-        void qc.invalidateQueries({ queryKey: ["thread"] });
-      })
-      .subscribe();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        timer = undefined;
+        for (const key of ["unread", "notifications", "inbox", "thread"]) {
+          void qc.invalidateQueries({ queryKey: [key, me] });
+        }
+      }, 100);
+    };
+    const ch = supabase.channel(`user-${me}-${Math.random().toString(36).slice(2)}`);
+    for (const event of ["INSERT", "UPDATE"] as const) {
+      ch.on("postgres_changes", { event, schema: "public", table: "notifications", filter: `user_id=eq.${me}` }, () => {
+        refresh();
+        if (event === "INSERT") void qc.invalidateQueries({ queryKey: ["profile"] });
+      });
+      ch.on("postgres_changes", { event, schema: "public", table: "messages", filter: `recipient_id=eq.${me}` }, refresh);
+    }
+    let connected = false;
+    ch.subscribe(status => {
+      if (status !== "SUBSCRIBED") return;
+      if (connected || Date.now() - (qc.getQueryState(["unread", me])?.dataUpdatedAt ?? 0) > 10000) refresh();
+      connected = true;
+    });
     return () => {
+      clearTimeout(timer);
       void supabase.removeChannel(ch);
     };
   }, [me, qc]);
+}
+
+export function useUnread(me: string | undefined) {
   return useQuery({ queryKey: ["unread", me], enabled: !!me, queryFn: () => me ? unreadCounts(me) : Promise.resolve({ notifications: 0, messages: 0 }) }).data ?? { notifications: 0, messages: 0 };
 }

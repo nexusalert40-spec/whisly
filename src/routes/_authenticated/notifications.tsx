@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { pendingAlerts } from "@/lib/read-state";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,8 +33,25 @@ function Notifications() {
   const { data: profile } = useProfile();
   const me = profile?.id;
   const qc = useQueryClient();
-  useUnread(me);
+  const counts = useUnread(me);
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ["notifications", me], enabled: !!me, queryFn: () => me ? loadNotifications(me) : Promise.resolve([]) });
+
+  useEffect(() => {
+    if (!me || !data) return;
+    const ids = pendingAlerts(data);
+    if (!ids.length) return;
+    const acknowledge = () => {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", acknowledge);
+      void markAllNotificationsRead(me, ids).then(() => {
+        void qc.invalidateQueries({ queryKey: ["notifications", me] });
+        void qc.invalidateQueries({ queryKey: ["unread", me] });
+      }).catch(() => toast.error(t("socialReadError")));
+    };
+    document.addEventListener("visibilitychange", acknowledge);
+    acknowledge();
+    return () => document.removeEventListener("visibilitychange", acknowledge);
+  }, [me, data, qc]);
 
   const readAll = useMutation({
     mutationFn: async () => { if (me) await markAllNotificationsRead(me); },
@@ -49,7 +68,7 @@ function Notifications() {
       <header className="flex flex-wrap items-center gap-3">
         <Link to="/feed" aria-label={t("back")} className="text-primary"><ArrowLeft className="size-7" /></Link>
         <h1 className="flex-1 text-2xl font-bold">{t("notifications")}</h1>
-        <Button variant="ghost" disabled={readAll.isPending || !data?.some((n) => !n.read)} onClick={() => readAll.mutate()} className="text-sm font-medium text-primary">{t("markAllRead")}</Button>
+        <Button variant="ghost" disabled={readAll.isPending || (!counts.notifications && !data?.some((n) => !n.read))} onClick={() => readAll.mutate()} className="text-sm font-medium text-primary">{t("markAllRead")}</Button>
         <HelpButton topic="Notif" />
       </header>
       <section className="mt-5 space-y-2">
