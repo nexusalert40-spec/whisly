@@ -1,4 +1,7 @@
 export const DISCOVERY_EN = {
+  featuredAudioHeading: "Listen to a story",
+  featuredAudioNote: "A featured audio sample with a fictional profile, not a registered member account.",
+  featuredAudioJoin: "Join Whisly and tell your story",
   naturalCafeAlt: "A woman enjoying a quiet coffee break in a café",
   naturalOutdoorAlt: "A woman walking through a sunlit field",
   naturalFriendsAlt: "Friends chatting together at an outdoor table",
@@ -42,6 +45,9 @@ export const DISCOVERY_EN = {
 
 export const DISCOVERY_TR: Record<string, Record<string, string>> = {
   ar: {
+    featuredAudioHeading: "استمع إلى قصة",
+    featuredAudioNote: "نموذج صوتي مع ملف شخصي خيالي، وليس حساب عضو مسجل.",
+    featuredAudioJoin: "انضم إلى ويسلي واحكِ قصتك",
     naturalCafeAlt: "امرأة تستمتع باستراحة قهوة هادئة في مقهى", naturalOutdoorAlt: "امرأة تمشي في حقل مضاء بالشمس",
     naturalFriendsAlt: "أصدقاء يتحدثون حول طاولة في الهواء الطلق", naturalLaughAlt: "صديقات يضحكن أثناء مشاهدة الهاتف",
     naturalTogetherAlt: "أصدقاء يبتسمون ويتحدثون معًا تحت ضوء الشمس الذهبي", naturalPhoto: "صورة",

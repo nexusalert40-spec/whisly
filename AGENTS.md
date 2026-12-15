@@ -28,6 +28,7 @@
 - Load DOM-mutating AdSense after hydration and retain its account verification meta in the head to avoid auto-ad hydration failures.
 - Email registration and first-time country onboarding require explicit legal acknowledgement and store its version/time in auth metadata; this is an acknowledgement, not an authorization role.
 - Public audio previews may use only separately approved public samples, never protected member audio; store waitlist requests use an explicitly disclosed email link until store listings are available.
+- Owner-provided homepage audio samples use CDN asset pointers, manual playback and explicit fictional-profile labels; never create fake member records for editorial samples.
 - English is the default UI language; only a manual pick (homepage switcher or settings) changes it, and the page opts out of browser auto-translation because translated DOM breaks React. Later translations live in `src/lib/i18n-extra.ts`, merged before English.
 
 - The profile query self-heals with the `ensure_profile()` RPC when a signed-in user has no profiles row, because rows went missing once and every account page depends on it.

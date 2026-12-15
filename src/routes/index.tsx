@@ -16,6 +16,7 @@ import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
 import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningAsset from "@/assets/lifestyle/sunlit-walk.webp.asset.json";
 import shareAsset from "@/assets/lifestyle/shared-friends.webp.asset.json";
+import featuredAudio from "@/assets/the-lie-i-still-carry.mp3.asset.json";
 import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 const listeningImg = listeningAsset.url;
 import cafeAsset from "@/assets/lifestyle/cafe-moment.webp.asset.json";
@@ -181,6 +182,7 @@ function Landing() {
         <StoryReel />
 
         <div className="mx-auto max-w-6xl px-5 py-10">
+          <FeaturedAudio />
           <CreatorSuggestions suggestions={mergeCreatorSuggestions([], "", "life")} />
           <Community />
         </div>
@@ -323,6 +325,27 @@ function Landing() {
         <p className="mx-auto mt-8 max-w-6xl px-5 text-xs text-muted-foreground">© {new Date().getFullYear()} Whisly</p>
       </footer>
     </div>
+  );
+}
+
+function FeaturedAudio() {
+  const { t } = useI18n();
+  return (
+    <section aria-labelledby="featured-audio-title" className="mb-10 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
+      <p className="mb-4 text-sm font-medium text-primary">{t("featuredAudioHeading")}</p>
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary font-medium text-primary">EB</span>
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">Ethan Brooks</p>
+          <p className="text-sm text-muted-foreground">@ethan.brooks</p>
+        </div>
+        <span className="rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground">{t("discoverSample")}</span>
+      </div>
+      <h2 id="featured-audio-title" className="mt-5 text-2xl font-medium">The Lie I Still Carry</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{t("featuredAudioNote")}</p>
+      <audio aria-label="The Lie I Still Carry" controls preload="none" className="mt-5 w-full" src={featuredAudio.url} />
+      <Link to="/signup" className="mt-5 inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+    </section>
   );
 }
 
