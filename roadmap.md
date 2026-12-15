@@ -46,4 +46,4 @@
 - [ ] Remove customer payment provider options and replace payment/gift entry points with localized Coming soon notices; verify homepage and gift/checkout notices without altering existing balances/history.
 
 - [ ] Check domains, clarify Whisly’s idea and enable opt-in public member pages and search discovery.
-- [x] Verified read counters with simulated unread data and checked the empty public directory, registration, exploration and future support messaging on mobile.
+- [x] Dec 15 final verification: 57 tests and typecheck passed; simulated unread notifications cleared independently, opening a conversation cleared its navigation/inbox counts and stayed cleared after Back. Checked community links and Coming soon gifts at 360px and 1280px; microphone recording, advancing timer, stop, playback and pause passed without publishing a story. Real two-user delivery and live deployment remain separate checks.
