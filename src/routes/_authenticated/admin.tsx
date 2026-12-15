@@ -167,7 +167,8 @@ function Admin() {
           <li key={payment.id} className="rounded-3xl bg-card p-4 shadow-soft">
             <p className="font-semibold">{payment.network === "btc" ? "Trust Wallet · BTC" : "Binance · ETH · Arbitrum One"} — {CREDIT_PACKS[payment.pack_id as PackId]?.credits} credits (${CREDIT_PACKS[payment.pack_id as PackId]?.price})</p>
             <a className="mt-2 block break-all font-mono text-xs text-primary underline" target="_blank" rel="noreferrer" href={payment.network === "btc" ? `https://mempool.space/tx/${payment.tx_hash}` : `https://arbiscan.io/tx/${payment.tx_hash}`}>{payment.tx_hash}</a>
-            <ReviewButtons disabled={reviewCredits.isPending} onReview={(approve) => reviewCredits.mutate({ id: payment.id, approve })} />
+            <p className="mt-2 text-sm text-muted-foreground">{t("paymentSoonBody")}</p>
+            <ReviewButtons disabled={reviewCredits.isPending} approveDisabled onReview={(approve) => reviewCredits.mutate({ id: payment.id, approve })} />
           </li>
         ))}
       </ul>
@@ -210,10 +211,10 @@ function WithdrawalReview({ request }: { request: Withdrawal }) {
   </li>;
 }
 
-function ReviewButtons({ onReview, disabled }: { onReview: (approve: boolean) => void; disabled: boolean }) {
+function ReviewButtons({ onReview, disabled, approveDisabled = false }: { onReview: (approve: boolean) => void; disabled: boolean; approveDisabled?: boolean }) {
   return (
     <div className="mt-3 flex gap-2">
-      <button disabled={disabled} onClick={() => onReview(true)} className="flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50"><Check className="size-4" /> Approve</button>
+      <button disabled={disabled || approveDisabled} onClick={() => onReview(true)} className="flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50"><Check className="size-4" /> Approve</button>
       <button disabled={disabled} onClick={() => onReview(false)} className="flex items-center gap-1 rounded-full bg-secondary px-4 py-2 text-sm font-semibold disabled:opacity-50"><X className="size-4" /> Reject</button>
     </div>
   );

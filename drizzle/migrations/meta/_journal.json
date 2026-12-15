@@ -127,6 +127,13 @@
       "when": 1797159809691,
       "tag": "0017_opt_in_web_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797293524359,
+      "tag": "0018_close_selected_credit_grant_bypasses",
+      "breakpoints": true
     }
   ]
 }

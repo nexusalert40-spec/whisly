@@ -43,6 +43,7 @@
 - [ ] Bing verification/submission — waiting for owner choice and connection.
 
 # December 12 availability
+- [x] Dec 15 selected security fixes: blocked credit approval and transfer/gift balance bypasses in Lovable Cloud; all four live rejection tests preserved the caller's balance, all 61 tests passed, and the admin review screen keeps rejection enabled and approval disabled. Marked only the four selected findings fixed; nine outside the selection remain untouched. Publish required for the admin-screen change only; database protections are already applied.
 - [ ] Remove customer payment provider options and replace payment/gift entry points with localized Coming soon notices; verify homepage and gift/checkout notices without altering existing balances/history.
 
 - [ ] Check domains, clarify Whisly’s idea and enable opt-in public member pages and search discovery.
