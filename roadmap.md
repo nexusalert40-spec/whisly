@@ -1,4 +1,5 @@
 # Whisly Phase 2
+- [x] Dec 16: credited supplied audio to Meli bsafon without inventing a member account; added the uploaded 10-second video with a poster and manual playback. Video/audio play and pause, signup link and no overflow verified at 360px and 1280px. Publish required for the live site.
 - [ ] Email setup for whisly.online: managed sender scaffolded; publish and complete DNS verification before testing delivery or adding specific email triggers.
 - [ ] Nov 28 final verification: check signed-in crypto checkout, wallet switching/copying, invalid-hash feedback, public/social/SEO routes and phone/desktop layouts; correct any regressions and save the changes.
 - [ ] Nov 27 payments: remove Stripe, Google Pay and Payoneer from all website flows; leave only Binance/ETH Arbitrum One and Trust Wallet/BTC, including manually reviewed membership upgrades.

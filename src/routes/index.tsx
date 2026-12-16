@@ -17,6 +17,8 @@ import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningAsset from "@/assets/lifestyle/sunlit-walk.webp.asset.json";
 import shareAsset from "@/assets/lifestyle/shared-friends.webp.asset.json";
 import featuredAudio from "@/assets/the-lie-i-still-carry.mp3.asset.json";
+import introductionVideo from "@/assets/whisly-story-introduction.mp4.asset.json";
+import introductionPoster from "@/assets/whisly-story-introduction-poster.jpg.asset.json";
 import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 const listeningImg = listeningAsset.url;
 import cafeAsset from "@/assets/lifestyle/cafe-moment.webp.asset.json";
@@ -182,6 +184,7 @@ function Landing() {
         <StoryReel />
 
         <div className="mx-auto max-w-6xl px-5 py-10">
+          <FeaturedVideo />
           <FeaturedAudio />
           <CreatorSuggestions suggestions={mergeCreatorSuggestions([], "", "life")} />
           <Community />
@@ -328,21 +331,35 @@ function Landing() {
   );
 }
 
+function FeaturedVideo() {
+  const { t } = useI18n();
+  return (
+    <section aria-labelledby="featured-video-title" className="mb-10 overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
+      <div className="p-5 sm:p-7">
+        <p className="text-sm font-medium text-primary">{t("featuredVideoKicker")}</p>
+        <h2 id="featured-video-title" className="mt-2 text-2xl font-medium sm:text-3xl">{t("featuredVideoHeading")}</h2>
+        <p className="mt-3 text-muted-foreground">{t("featuredVideoBody")}</p>
+      </div>
+      <video aria-label={t("featuredVideoLabel")} controls playsInline preload="none" poster={introductionPoster.url} width={1280} height={720} className="aspect-video w-full bg-foreground object-contain" src={introductionVideo.url} />
+      <div className="p-5 sm:p-7">
+        <Link to="/signup" className="inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+      </div>
+    </section>
+  );
+}
+
 function FeaturedAudio() {
   const { t } = useI18n();
   return (
     <section aria-labelledby="featured-audio-title" className="mb-10 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
       <p className="mb-4 text-sm font-medium text-primary">{t("featuredAudioHeading")}</p>
       <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary font-medium text-primary">EB</span>
+        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary font-medium text-primary">MB</span>
         <div className="min-w-0 flex-1">
-          <p className="font-medium">Ethan Brooks</p>
-          <p className="text-sm text-muted-foreground">@ethan.brooks</p>
+          <p className="font-medium">Meli bsafon</p>
         </div>
-        <span className="rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground">{t("discoverSample")}</span>
       </div>
       <h2 id="featured-audio-title" className="mt-5 text-2xl font-medium">The Lie I Still Carry</h2>
-      <p className="mt-2 text-sm text-muted-foreground">{t("featuredAudioNote")}</p>
       <audio aria-label="The Lie I Still Carry" controls preload="none" className="mt-5 w-full" src={featuredAudio.url} />
       <Link to="/signup" className="mt-5 inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
     </section>

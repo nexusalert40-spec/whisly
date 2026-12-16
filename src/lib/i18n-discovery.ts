@@ -1,6 +1,9 @@
 export const DISCOVERY_EN = {
   featuredAudioHeading: "Listen to a story",
-  featuredAudioNote: "A featured audio sample with a fictional profile, not a registered member account.",
+  featuredVideoKicker: "Listen. Share. Connect.",
+  featuredVideoHeading: "Your voice. Your story. Whisly.",
+  featuredVideoBody: "A moment from your life could be the story someone needs to hear. Join Whisly and share it in your own voice.",
+  featuredVideoLabel: "Whisly introduction video",
   featuredAudioJoin: "Join Whisly and tell your story",
   naturalCafeAlt: "A woman enjoying a quiet coffee break in a café",
   naturalOutdoorAlt: "A woman walking through a sunlit field",
@@ -46,7 +49,10 @@ export const DISCOVERY_EN = {
 export const DISCOVERY_TR: Record<string, Record<string, string>> = {
   ar: {
     featuredAudioHeading: "استمع إلى قصة",
-    featuredAudioNote: "نموذج صوتي مع ملف شخصي خيالي، وليس حساب عضو مسجل.",
+    featuredVideoKicker: "استمع. شارك. تواصل.",
+    featuredVideoHeading: "صوتك. قصتك. ويسلي.",
+    featuredVideoBody: "قد تكون لحظة من حياتك هي القصة التي يحتاج شخص ما لسماعها. انضم إلى ويسلي وشاركها بصوتك.",
+    featuredVideoLabel: "فيديو تعريفي بويسلي",
     featuredAudioJoin: "انضم إلى ويسلي واحكِ قصتك",
     naturalCafeAlt: "امرأة تستمتع باستراحة قهوة هادئة في مقهى", naturalOutdoorAlt: "امرأة تمشي في حقل مضاء بالشمس",
     naturalFriendsAlt: "أصدقاء يتحدثون حول طاولة في الهواء الطلق", naturalLaughAlt: "صديقات يضحكن أثناء مشاهدة الهاتف",
