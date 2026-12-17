@@ -134,6 +134,20 @@
       "when": 1797293524359,
       "tag": "0018_close_selected_credit_grant_bypasses",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797520934559,
+      "tag": "0019_featured_story_likes_and_comments",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797520951415,
+      "tag": "0020_featured_story_policy_speed",
+      "breakpoints": true
     }
   ]
 }

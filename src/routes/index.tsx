@@ -1,6 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getCommunity } from "@/lib/public-stories.functions";
 import { presetAvatarUrl } from "@/lib/avatar";
+import { FeaturedStoryActions } from "@/components/whisly/FeaturedStoryActions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Bookmark, Gift, Globe, Headphones, Heart, Lock, Mail, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
@@ -352,10 +353,10 @@ function FeaturedVideo() {
 }
 
 const FEATURED_STORIES = [
-  { id: "the-lie-i-still-carry", name: "Meli bsafon", initials: "MB", title: "The Lie I Still Carry", src: featuredAudio.url },
-  { id: "betrayal", name: "Joel Humbersson", initials: "JH", title: "Betrayal", src: betrayalAudio.url },
-  { id: "greed", name: "Gabriel Lanchos", initials: "GL", title: "Greed Leads to Fraud in My Wallet", src: greedAudio.url },
-  { id: "army", name: "Peter Hampffman", initials: "PH", title: "A Tragedy in the Army", src: armyAudio.url },
+  { id: "the-lie-i-still-carry", name: "Meli bsafon", avatar: "preset:a3", title: "The Lie I Still Carry", src: featuredAudio.url },
+  { id: "betrayal", name: "Joel Humbersson", avatar: "preset:a7", title: "Betrayal", src: betrayalAudio.url },
+  { id: "greed", name: "Gabriel Lanchos", avatar: "preset:a4", title: "Greed Leads to Fraud in My Wallet", src: greedAudio.url },
+  { id: "army", name: "Peter Hampffman", avatar: "preset:a6", title: "A Tragedy in the Army", src: armyAudio.url },
 ] as const;
 
 function FeaturedAudio() {
@@ -367,11 +368,12 @@ function FeaturedAudio() {
         {FEATURED_STORIES.map((story) => (
           <li key={story.id} className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary font-medium text-primary">{story.initials}</span>
+              <img src={presetAvatarUrl(story.avatar) ?? undefined} alt="" loading="lazy" width={96} height={96} className="size-12 shrink-0 rounded-full object-cover" />
               <p className="min-w-0 flex-1 truncate font-medium">{story.name}</p>
             </div>
             <h3 className="mt-5 text-2xl font-medium">{story.title}</h3>
             <audio aria-label={story.title} controls preload="none" className="mt-5 w-full" src={story.src} />
+            <FeaturedStoryActions storyKey={story.id} title={story.title} />
           </li>
         ))}
       </ul>

@@ -141,6 +141,66 @@ export type Database = {
         }
         Relationships: []
       }
+      featured_story_comments: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          story_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          story_key: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          story_key?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "featured_story_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      featured_story_likes: {
+        Row: {
+          created_at: string
+          story_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          story_key: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          story_key?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "featured_story_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       likes: {
         Row: {
           created_at: string
@@ -722,6 +782,25 @@ export type Database = {
         Returns: string
       }
       ensure_profile: { Args: Record<PropertyKey, never>; Returns: undefined }
+      featured_story_comment_list: {
+        Args: { _key: string }
+        Returns: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+          removable: boolean
+        }[]
+      }
+      featured_story_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          comments: number
+          liked: boolean
+          likes: number
+          story_key: string
+        }[]
+      }
       fulfil_payment: { Args: { _order_id: string }; Returns: boolean }
       fulfil_stripe_payment: {
         Args: { _payment_intent: string; _session_id: string }
