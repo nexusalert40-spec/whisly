@@ -2,21 +2,18 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { createSettledValueLoader } from "./lib/settled-value-loader";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
-let serverEntryPromise: Promise<ServerEntry> | undefined;
-
-async function getServerEntry(): Promise<ServerEntry> {
-  if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then(
-      (m) => (m.default ?? m) as ServerEntry,
-    );
-  }
-  return serverEntryPromise;
-}
+// Cache the loaded entry only after fulfillment. Sharing the in-flight promise
+// between Worker requests triggers handle_cross_request_promise_resolution.
+const getServerEntry = createSettledValueLoader(async (): Promise<ServerEntry> => {
+  const m = await import("@tanstack/react-start/server-entry");
+  return (m.default ?? m) as ServerEntry;
+});
 
 // h3 swallows in-handler throws into a normal 500 Response with body
 // {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.

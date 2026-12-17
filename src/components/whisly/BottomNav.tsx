@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Bell, Home, MessageCircle, Plus, UserRound } from "lucide-react";
 import { useProfile } from "@/hooks/use-profile";
 import { useI18n } from "@/lib/i18n";
-import { useUnread } from "@/lib/social";
+import { useSocialUpdates, useUnread } from "@/lib/social";
 import { cn } from "@/lib/utils";
 
 export function Badge({ n }: { n: number }) {
@@ -18,6 +18,7 @@ export function Badge({ n }: { n: number }) {
 export function BottomNav({ active }: { active: "home" | "profile" | "messages" | "notifications" }) {
   const { t } = useI18n();
   const { data: profile } = useProfile();
+  useSocialUpdates(profile?.id);
   const unread = useUnread(profile?.id);
   const item = (on: boolean) =>
     cn("flex flex-col items-center gap-1 rounded-2xl px-3 py-1 transition hover:text-primary", on ? "text-primary" : "text-foreground/80");

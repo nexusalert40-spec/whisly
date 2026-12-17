@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { acceptLegalTerms, declineLegalTerms } from "./legal";
+import { acceptLegalTerms, declineLegalTerms, requireLegalAcceptance } from "./legal";
 
 describe("Legal decisions", () => {
+  it("requires explicit agreement before registration", () => {
+    expect(() => requireLegalAcceptance(false)).toThrow();
+    expect(() => requireLegalAcceptance(true)).not.toThrow();
+  });
   it("sends acceptance to registration", () => {
     const navigate = vi.fn();
     acceptLegalTerms(navigate);

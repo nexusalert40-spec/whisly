@@ -1,18 +1,33 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import a1 from "@/assets/avatars/a1.jpg";
+import a2 from "@/assets/avatars/a2.jpg";
+import a3 from "@/assets/avatars/a3.jpg";
+import a4 from "@/assets/avatars/a4.jpg";
+import a5 from "@/assets/avatars/a5.jpg";
+import a6 from "@/assets/avatars/a6.jpg";
+import a7 from "@/assets/avatars/a7.jpg";
+import a8 from "@/assets/avatars/a8.jpg";
+
+/** Ready-made avatars, stored on the profile as `preset:<id>` instead of an uploaded file. */
+export const PRESET_AVATARS: Record<string, string> = { a1, a2, a3, a4, a5, a6, a7, a8 };
+export const isPresetAvatar = (path: string | null | undefined) => !!path && path.startsWith("preset:");
+export const presetAvatarUrl = (path: string) => PRESET_AVATARS[path.slice(7)] ?? null;
 
 /** Signed URL for a private avatar path (`<user_id>/…`). */
 export function useAvatarUrl(path: string | null | undefined) {
+  const preset = isPresetAvatar(path);
   const { data } = useQuery({
     queryKey: ["avatar-url", path],
-    enabled: !!path,
+    enabled: !!path && !preset,
     staleTime: 50 * 60 * 1000,
     queryFn: async () => {
       const { data } = await supabase.storage.from("avatars").createSignedUrl(path!, 3600);
       return data?.signedUrl ?? null;
     },
   });
+  if (preset) return presetAvatarUrl(path!);
   return data ?? null;
 }
 

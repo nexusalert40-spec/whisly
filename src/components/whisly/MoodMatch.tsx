@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2, HeartHandshake as Sparkles } from "lucide-react";
 import { StoryCard, type FeedStory } from "@/components/whisly/StoryCard";
 import { useI18n } from "@/lib/i18n";
 import { recommendStoriesForMood } from "@/lib/mood.functions";

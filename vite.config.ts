@@ -6,15 +6,29 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
+import { imagetools } from "vite-imagetools";
+import { loadEnv, type ConfigEnv } from "vite";
+import path from "node:path";
 
-export default defineConfig({
+export default (env: ConfigEnv) => {
+  // Server secrets stay in process.env; the shared config injects only VITE_* into the client.
+  Object.assign(process.env, loadEnv(env.mode, process.cwd(), ""));
+  return defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
   vite: {
+    resolve: {
+      alias: [
+        { find: "entities/lib/decode.js", replacement: path.resolve("node_modules/entities/lib/decode.js") },
+        { find: "entities/lib/encode.js", replacement: path.resolve("node_modules/entities/lib/encode.js") },
+        { find: /^entities$/, replacement: path.resolve("node_modules/entities") },
+      ],
+    },
     plugins: [
+      imagetools(),
       VitePWA({
         // Registration happens only in src/lib/pwa.ts (guarded against preview/dev).
         injectRegister: null,
@@ -38,4 +52,5 @@ export default defineConfig({
       }),
     ],
   },
-});
+  })(env);
+};

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.signup_completed": {
+      "event_schema_version": 1,
+      "description": "A visitor finished creating a new account.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "enum": [
+              "email",
+              "google"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      }
+    },
+    "project.story_listened": {
+      "event_schema_version": 1,
+      "description": "Playback of a story started (full for members, preview for public visitors).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "full",
+              "preview"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

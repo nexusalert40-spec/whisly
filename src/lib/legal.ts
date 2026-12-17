@@ -1,5 +1,9 @@
 export const LEGAL_CONTACT_EMAIL = "nexusalert40@gmail.com";
-export const LEGAL_UPDATED = "2026-10-30";
+export const LEGAL_UPDATED = "2026-11-08";
+
+export function requireLegalAcceptance(accepted: boolean) {
+  if (!accepted) throw new Error("Please accept the Terms of Use and Privacy Policy");
+}
 
 /** Keep consent navigation explicit and testable without modifying accounts. */
 export function acceptLegalTerms(navigate: (options: { to: "/signup" }) => unknown) {
