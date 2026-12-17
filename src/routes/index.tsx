@@ -17,6 +17,9 @@ import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningAsset from "@/assets/lifestyle/sunlit-walk.webp.asset.json";
 import shareAsset from "@/assets/lifestyle/shared-friends.webp.asset.json";
 import featuredAudio from "@/assets/the-lie-i-still-carry.mp3.asset.json";
+import betrayalAudio from "@/assets/betrayal.mp3.asset.json";
+import greedAudio from "@/assets/greed-leads-to-fraud-in-my-wallet.mp3.asset.json";
+import armyAudio from "@/assets/a-tragedy-in-the-army.mp3.asset.json";
 import introductionVideo from "@/assets/whisly-story-introduction.mp4.asset.json";
 import introductionPoster from "@/assets/whisly-story-introduction-poster.jpg.asset.json";
 import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
@@ -348,19 +351,30 @@ function FeaturedVideo() {
   );
 }
 
+const FEATURED_STORIES = [
+  { id: "the-lie-i-still-carry", name: "Meli bsafon", initials: "MB", title: "The Lie I Still Carry", src: featuredAudio.url },
+  { id: "betrayal", name: "Joel Humbersson", initials: "JH", title: "Betrayal", src: betrayalAudio.url },
+  { id: "greed", name: "Gabriel Lanchos", initials: "GL", title: "Greed Leads to Fraud in My Wallet", src: greedAudio.url },
+  { id: "army", name: "Peter Hampffman", initials: "PH", title: "A Tragedy in the Army", src: armyAudio.url },
+] as const;
+
 function FeaturedAudio() {
   const { t } = useI18n();
   return (
-    <section aria-labelledby="featured-audio-title" className="mb-10 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
-      <p className="mb-4 text-sm font-medium text-primary">{t("featuredAudioHeading")}</p>
-      <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary font-medium text-primary">MB</span>
-        <div className="min-w-0 flex-1">
-          <p className="font-medium">Meli bsafon</p>
-        </div>
-      </div>
-      <h2 id="featured-audio-title" className="mt-5 text-2xl font-medium">The Lie I Still Carry</h2>
-      <audio aria-label="The Lie I Still Carry" controls preload="none" className="mt-5 w-full" src={featuredAudio.url} />
+    <section aria-labelledby="featured-audio-title" className="mb-10">
+      <h2 id="featured-audio-title" className="mb-4 text-sm font-medium text-primary">{t("featuredAudioHeading")}</h2>
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {FEATURED_STORIES.map((story) => (
+          <li key={story.id} className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary font-medium text-primary">{story.initials}</span>
+              <p className="min-w-0 flex-1 truncate font-medium">{story.name}</p>
+            </div>
+            <h3 className="mt-5 text-2xl font-medium">{story.title}</h3>
+            <audio aria-label={story.title} controls preload="none" className="mt-5 w-full" src={story.src} />
+          </li>
+        ))}
+      </ul>
       <Link to="/signup" className="mt-5 inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
     </section>
   );
