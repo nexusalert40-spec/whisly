@@ -49,3 +49,8 @@
 
 - [ ] Check domains, clarify Whisly’s idea and enable opt-in public member pages and search discovery.
 - [x] Dec 15 final verification: 57 tests and typecheck passed; simulated unread notifications cleared independently, opening a conversation cleared its navigation/inbox counts and stayed cleared after Back. Checked community links and Coming soon gifts at 360px and 1280px; microphone recording, advancing timer, stop, playback and pause passed without publishing a story. Real two-user delivery and live deployment remain separate checks.
+
+# Phone app (Dec 18)
+- [x] iPhone/Android app created with Whisly's colours, typeface, icon and a Listen screen playing the four shared stories (play, pause, switch, move within a story checked in Quick view only, not on a phone).
+- [ ] Phone app next: connect the shared accounts (sign-in with email and Google), country feed, recording and publishing, messages and notifications, profile and in-app account deletion and privacy screen. Waits on the phone's account connection file, which is created at the start of the next request.
+- [ ] Store release: needs paid Apple and Google developer accounts, store listing and a publish of the website first.

@@ -41,3 +41,5 @@
 - Public member cards, /members/$handle and sitemap entries use web_profiles only; web_public is explicit web consent separate from in-country suggestions. Sign only avatar paths filtered by that RPC to protect private uploads.
 
 - BottomNav owns the single social realtime subscription; other badges observe the same user-scoped query so opening a thread updates both navigation and inbox counts.
+
+- The phone app lives in `expo/` and shares the website's Lovable Cloud accounts and data through typed operations under `src/routes/api/public/`, never direct table calls, because installed builds keep calling what they shipped with. `capacitor.config.json` is legacy.
