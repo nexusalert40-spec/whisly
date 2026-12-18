@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/public/links")({
         public: true,
         output: z.object({ site: z.url(), legal: z.url(), signup: z.url() }),
         handler: async () => {
-          const site = (process.env.LOVABLE_SITE_URL || SITE_URL).replace(/\/$/, "");
+          const site = (process.env["LOVABLE_SITE_URL"] || SITE_URL).replace(/\/$/, "");
           return { site, legal: `${site}/legal`, signup: `${site}/signup` };
         },
       }),
