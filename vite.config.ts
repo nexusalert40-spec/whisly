@@ -9,6 +9,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { imagetools } from "vite-imagetools";
 import { loadEnv, type ConfigEnv } from "vite";
 import path from "node:path";
+import { apiContractPlugin } from "./scripts/api-contract";
 
 export default (env: ConfigEnv) => {
   // Server secrets stay in process.env; the shared config injects only VITE_* into the client.
@@ -28,6 +29,7 @@ export default (env: ConfigEnv) => {
       ],
     },
     plugins: [
+      apiContractPlugin(),
       imagetools(),
       VitePWA({
         // Registration happens only in src/lib/pwa.ts (guarded against preview/dev).

@@ -34,6 +34,16 @@ import { Route as StoriesCategoryRouteImport } from './routes/stories.$category'
 import { Route as StoryIdRouteImport } from './routes/story.$id'
 import { Route as AuthenticatedAccountPersonalRouteImport } from './routes/_authenticated/account_.personal'
 import { Route as AuthenticatedAccountSecurityRouteImport } from './routes/_authenticated/account_.security'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
+import { Route as ApiPublicConversationReadRouteImport } from './routes/api/public/conversation-read'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
+import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
+import { Route as ApiPublicUnreadRouteImport } from './routes/api/public/unread'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicConversationsPeerIdRouteImport } from './routes/api/public/conversations.$peerId'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -163,6 +173,58 @@ const AuthenticatedAccountSecurityRoute =
     path: '/account/security',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConversationReadRoute =
+  ApiPublicConversationReadRouteImport.update({
+    id: '/api/public/conversation-read',
+    path: '/api/public/conversation-read',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotificationsRoute = ApiPublicNotificationsRouteImport.update({
+  id: '/api/public/notifications',
+  path: '/api/public/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
+  id: '/api/public/reports',
+  path: '/api/public/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicUnreadRoute = ApiPublicUnreadRouteImport.update({
+  id: '/api/public/unread',
+  path: '/api/public/unread',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConversationsPeerIdRoute =
+  ApiPublicConversationsPeerIdRouteImport.update({
+    id: '/$peerId',
+    path: '/$peerId',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -195,6 +257,16 @@ export interface FileRoutesByFullPath {
   '/stories/': typeof StoriesIndexRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRoute
+  '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/unread': typeof ApiPublicUnreadRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$peerId': typeof ApiPublicConversationsPeerIdRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -222,6 +294,16 @@ export interface FileRoutesByTo {
   '/stories': typeof StoriesIndexRoute
   '/account/personal': typeof AuthenticatedAccountPersonalRoute
   '/account/security': typeof AuthenticatedAccountSecurityRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRoute
+  '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/unread': typeof ApiPublicUnreadRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$peerId': typeof ApiPublicConversationsPeerIdRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -251,6 +333,16 @@ export interface FileRoutesById {
   '/stories/': typeof StoriesIndexRoute
   '/_authenticated/account_/personal': typeof AuthenticatedAccountPersonalRoute
   '/_authenticated/account_/security': typeof AuthenticatedAccountSecurityRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRoute
+  '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/unread': typeof ApiPublicUnreadRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/conversations/$peerId': typeof ApiPublicConversationsPeerIdRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -280,6 +372,16 @@ export interface FileRouteTypes {
     | '/stories/'
     | '/account/personal'
     | '/account/security'
+    | '/api/public/blocks'
+    | '/api/public/conversation-read'
+    | '/api/public/conversations'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/unread'
+    | '/api/public/version'
+    | '/api/public/conversations/$peerId'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -307,6 +409,16 @@ export interface FileRouteTypes {
     | '/stories'
     | '/account/personal'
     | '/account/security'
+    | '/api/public/blocks'
+    | '/api/public/conversation-read'
+    | '/api/public/conversations'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/unread'
+    | '/api/public/version'
+    | '/api/public/conversations/$peerId'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -335,6 +447,16 @@ export interface FileRouteTypes {
     | '/stories/'
     | '/_authenticated/account_/personal'
     | '/_authenticated/account_/security'
+    | '/api/public/blocks'
+    | '/api/public/conversation-read'
+    | '/api/public/conversations'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/unread'
+    | '/api/public/version'
+    | '/api/public/conversations/$peerId'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -351,6 +473,15 @@ export interface RootRouteChildren {
   StoriesCategoryRoute: typeof StoriesCategoryRoute
   StoryIdRoute: typeof StoryIdRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRoute
+  ApiPublicConversationReadRoute: typeof ApiPublicConversationReadRoute
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRoute
+  ApiPublicReportsRoute: typeof ApiPublicReportsRoute
+  ApiPublicUnreadRoute: typeof ApiPublicUnreadRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -531,6 +662,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountSecurityRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversation-read': {
+      id: '/api/public/conversation-read'
+      path: '/api/public/conversation-read'
+      fullPath: '/api/public/conversation-read'
+      preLoaderRoute: typeof ApiPublicConversationReadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notifications': {
+      id: '/api/public/notifications'
+      path: '/api/public/notifications'
+      fullPath: '/api/public/notifications'
+      preLoaderRoute: typeof ApiPublicNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reports': {
+      id: '/api/public/reports'
+      path: '/api/public/reports'
+      fullPath: '/api/public/reports'
+      preLoaderRoute: typeof ApiPublicReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/unread': {
+      id: '/api/public/unread'
+      path: '/api/public/unread'
+      fullPath: '/api/public/unread'
+      preLoaderRoute: typeof ApiPublicUnreadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations/$peerId': {
+      id: '/api/public/conversations/$peerId'
+      path: '/$peerId'
+      fullPath: '/api/public/conversations/$peerId'
+      preLoaderRoute: typeof ApiPublicConversationsPeerIdRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -576,6 +777,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsPeerIdRoute: typeof ApiPublicConversationsPeerIdRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsPeerIdRoute: ApiPublicConversationsPeerIdRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -589,6 +804,15 @@ const rootRouteChildren: RootRouteChildren = {
   StoriesCategoryRoute: StoriesCategoryRoute,
   StoryIdRoute: StoryIdRoute,
   StoriesIndexRoute: StoriesIndexRoute,
+  ApiPublicBlocksRoute: ApiPublicBlocksRoute,
+  ApiPublicConversationReadRoute: ApiPublicConversationReadRoute,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicNotificationsRoute: ApiPublicNotificationsRoute,
+  ApiPublicReportsRoute: ApiPublicReportsRoute,
+  ApiPublicUnreadRoute: ApiPublicUnreadRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
