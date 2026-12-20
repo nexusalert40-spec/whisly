@@ -3,6 +3,7 @@ import { Heart, MessageCircle, Play, UsersRound } from "lucide-react";
 import type { CreatorSuggestion, RealCreator } from "@/lib/creator-suggestions";
 import { useI18n } from "@/lib/i18n";
 import { AvatarImage } from "@/components/whisly/EditProfile";
+import { FollowButton } from "@/components/whisly/FollowButton";
 
 export function CreatorSuggestions({ suggestions }: { suggestions: CreatorSuggestion[] }) {
   const { t } = useI18n();
@@ -84,6 +85,7 @@ function RealCreatorCard({ creator }: { creator: RealCreator }) {
         <span className="flex items-center gap-1"><Heart className="size-3.5 text-primary" aria-hidden="true" /> <span translate="no">{creator.likes}</span><span className="sr-only">{t("likesReceived")}</span></span>
         <span className="flex items-center gap-1"><Play className="size-3.5 text-primary" aria-hidden="true" /> <span translate="no">{creator.plays}</span><span className="sr-only">{t("plays")}</span></span>
       </div>
+      <FollowButton userId={creator.id} className="mt-3 w-full" />
     </article>
   );
 }

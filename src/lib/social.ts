@@ -118,3 +118,48 @@ export function useSocialUpdates(me: string | undefined) {
 export function useUnread(me: string | undefined) {
   return useQuery({ queryKey: ["unread", me], enabled: !!me, queryFn: () => me ? unreadCounts(me) : Promise.resolve({ notifications: 0, messages: 0 }) }).data ?? { notifications: 0, messages: 0 };
 }
+
+/** Ids of the members this user follows. */
+export function useFollowing(me: string | undefined) {
+  return useQuery({
+    queryKey: ["following", me],
+    enabled: !!me,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("follows").select("followed_id").eq("follower_id", me!).limit(1000);
+      if (error) throw error;
+      return data.map((r) => r.followed_id);
+    },
+  });
+}
+
+export async function setFollow(me: string, target: string, on: boolean) {
+  const r = on
+    ? await supabase.from("follows").insert({ follower_id: me, followed_id: target })
+    : await supabase.from("follows").delete().eq("follower_id", me).eq("followed_id", target);
+  if (r.error && r.error.code !== "23505") throw r.error;
+}
+
+export async function followCounts(me: string) {
+  const [followers, following] = await Promise.all([
+    supabase.from("follows").select("followed_id", { count: "exact", head: true }).eq("followed_id", me),
+    supabase.from("follows").select("follower_id", { count: "exact", head: true }).eq("follower_id", me),
+  ]);
+  if (followers.error) throw followers.error;
+  if (following.error) throw following.error;
+  return { followers: followers.count ?? 0, following: following.count ?? 0 };
+}
+
+export async function loadFollowList(me: string, kind: "followers" | "following") {
+  const mine = kind === "followers" ? "followed_id" : "follower_id";
+  const { data, error } = await supabase.from("follows").select("follower_id, followed_id").eq(mine, me).order("created_at", { ascending: false }).limit(200);
+  if (error) throw error;
+  const ids = data.map((r) => (kind === "followers" ? r.follower_id : r.followed_id));
+  const names = await displayNames(ids);
+  return ids.map((id) => ({ id, name: names.get(id) || "Whisly user" }));
+}
+
+export async function searchMembers(q: string) {
+  const { data, error } = await supabase.rpc("search_members", { _q: q });
+  if (error) throw error;
+  return (data ?? []).map((m) => ({ id: m.id, name: m.display_name || (m.username ? `@${m.username}` : "Whisly user"), username: m.username, avatarUrl: m.avatar_url }));
+}

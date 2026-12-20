@@ -201,6 +201,40 @@ export type Database = {
           },
         ]
       }
+      follows: {
+        Row: {
+          created_at: string
+          followed_id: string
+          follower_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          followed_id: string
+          follower_id: string
+        }
+        Update: {
+          created_at?: string
+          followed_id?: string
+          follower_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "follows_followed_id_fkey"
+            columns: ["followed_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follows_follower_id_fkey"
+            columns: ["follower_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       likes: {
         Row: {
           created_at: string
@@ -619,6 +653,46 @@ export type Database = {
           },
         ]
       }
+      story_comments: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          story_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          story_id: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          story_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "story_comments_story_id_fkey"
+            columns: ["story_id"]
+            isOneToOne: false
+            referencedRelation: "stories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "story_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       story_reports: {
         Row: {
           created_at: string
@@ -834,11 +908,13 @@ export type Database = {
         Args: { _accept: boolean; _id: string }
         Returns: undefined
       }
+      can_follow: { Args: { _target: string }; Returns: boolean }
       can_message: { Args: { _recipient: string }; Returns: boolean }
       can_view_discoverable_creator: {
         Args: { _folder: string }
         Returns: boolean
       }
+      comment_author_visible: { Args: { _author: string }; Returns: boolean }
       current_user_country: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -929,6 +1005,15 @@ export type Database = {
         Args: { _approve: boolean; _fee: number; _id: string }
         Returns: undefined
       }
+      search_members: {
+        Args: { _q: string }
+        Returns: {
+          avatar_url: string
+          display_name: string
+          id: string
+          username: string
+        }[]
+      }
       set_app_controls: {
         Args: { _credits: boolean; _gifts: boolean; _upgrades: boolean }
         Returns: undefined
@@ -936,6 +1021,13 @@ export type Database = {
       set_story_public: {
         Args: { _id: string; _public: boolean }
         Returns: undefined
+      }
+      story_comment_counts: {
+        Args: { _ids: string[] }
+        Returns: {
+          comments: number
+          story_id: string
+        }[]
       }
       suggested_creators: {
         Args: { _category?: string }

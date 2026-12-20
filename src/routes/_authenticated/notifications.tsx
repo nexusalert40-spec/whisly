@@ -5,7 +5,7 @@ import { HelpButton } from "@/components/whisly/HelpButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Coins, Gift, Heart, Loader2, MessageCircle } from "lucide-react";
+import { ArrowLeft, Coins, Gift, Heart, Loader2, MessageCircle, MessageSquareText, UserPlus } from "lucide-react";
 import { BottomNav } from "@/components/whisly/BottomNav";
 import { useProfile } from "@/hooks/use-profile";
 import { useI18n } from "@/lib/i18n";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_authenticated/notifications")({
   component: Notifications,
 });
 
-const ICON = { like: Heart, message: MessageCircle, gift: Gift, credits: Coins } as const;
+const ICON = { like: Heart, message: MessageCircle, gift: Gift, credits: Coins, comment: MessageSquareText, follow: UserPlus } as const;
 
 function Notifications() {
   const { t } = useI18n();
@@ -81,6 +81,8 @@ function Notifications() {
           const text =
             n.kind === "like" ? `${who} ${t("notifLike")}` :
             n.kind === "message" ? `${who} ${t("notifMessage")}` :
+            n.kind === "comment" ? `${who} ${t("notifComment")}` :
+            n.kind === "follow" ? `${who} ${t("notifFollow")}` :
             n.kind === "gift" ? `${who} ${t("notifGift")} (+${n.amount})` :
             `${t("notifCredits")} (+${n.amount})`;
           const body = (

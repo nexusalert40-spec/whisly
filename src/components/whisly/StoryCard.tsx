@@ -4,6 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { AudioPlayer } from "./AudioPlayer";
 import { SupportDialog } from "./SupportDialog";
+import { StoryComments } from "./StoryComments";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useI18n } from "@/lib/i18n";
@@ -23,6 +24,7 @@ export type FeedStory = {
   signedUrl?: string;
   liked: boolean;
   saved: boolean;
+  comments_count: number;
 };
 
 function ago(iso: string, lang: string) {
@@ -58,6 +60,8 @@ export function StoryCard({
   const [support, setSupport] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [commentCount, setCommentCount] = useState(story.comments_count);
   const navigate = useNavigate();
 
   async function share() {
@@ -88,10 +92,10 @@ export function StoryCard({
     }
   }
 
-  const action = "flex items-center justify-center gap-2 rounded-2xl px-1 py-1.5 transition hover:bg-secondary active:scale-95";
+  const action = "flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-xs transition hover:bg-secondary active:scale-95";
 
   return (
-    <article className="rounded-3xl bg-card p-4 shadow-soft transition hover:-translate-y-0.5 sm:p-5">
+    <article id={`story-${story.id}`} className="scroll-mt-24 rounded-3xl bg-card p-4 shadow-soft transition hover:-translate-y-0.5 sm:p-5">
       <header className="flex items-center gap-3">
         <div className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-secondary-foreground">
           {avatarSrc ? (
@@ -119,28 +123,32 @@ export function StoryCard({
       <div className="mt-3">
         <AudioPlayer src={story.signedUrl} seed={story.id} duration={story.duration_seconds} onFirstPlay={() => void recordPlay(story.id)} />
       </div>
-      <footer className="mt-3 grid grid-cols-4 text-sm">
-        <button onClick={onLike} className={action}>
+      <footer className="mt-3 grid grid-cols-5 text-sm">
+        <button onClick={onLike} aria-pressed={story.liked} aria-label={t("like")} className={action}>
           <Heart className={cn("size-6 transition", story.liked ? "scale-110 fill-brand-pink text-brand-pink" : "text-primary")} strokeWidth={1.75} />
-          <span className="text-start leading-tight">
-            {t("like")}
-            <br />
-            <span className="text-muted-foreground">{story.likes_count}</span>
-          </span>
+          <span className="text-muted-foreground" translate="no">{story.likes_count}</span>
         </button>
-        <button onClick={() => (isOwner ? toast(t("you")) : setSupport(true))} className={action}>
+        <button onClick={() => setCommentsOpen((open) => !open)} aria-expanded={commentsOpen} aria-label={t("featuredComment")} className={action}>
+          <MessageCircle className="size-6 text-primary" strokeWidth={1.75} />
+          <span className="text-muted-foreground" translate="no">{commentCount}</span>
+        </button>
+        <button onClick={() => (isOwner ? toast(t("you")) : setSupport(true))} aria-label={t("featuredGift")} className={action}>
           <Gift className="size-6 text-primary" strokeWidth={1.75} />
-          {t("soon")}
+          <span className="max-w-full truncate">{t("soon")}</span>
         </button>
-        <button onClick={onSave} className={action}>
-          <Bookmark className={cn("size-6 text-primary", story.saved && "fill-primary")} strokeWidth={1.75} />
-          {story.saved ? t("saved") : t("save")}
+        <button onClick={share} className={action}>
+          <Share2 className="size-6 text-primary" strokeWidth={1.75} />
+          <span className="max-w-full truncate">{t("share")}</span>
         </button>
         <DropdownMenu>
           <DropdownMenuTrigger className={action}>
-            <MoreHorizontal className="size-6 text-primary" strokeWidth={1.75} /> {t("more")}
+            <MoreHorizontal className="size-6 text-primary" strokeWidth={1.75} />
+            <span className="max-w-full truncate">{t("more")}</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="rounded-2xl">
+            <DropdownMenuItem onClick={onSave}>
+              <Bookmark className={cn("me-2 size-4", story.saved && "fill-primary text-primary")} /> {story.saved ? t("saved") : t("save")}
+            </DropdownMenuItem>
             {!isOwner && (
               <DropdownMenuItem onClick={() => navigate({ to: "/messages", search: { with: story.user_id } })}>
                 <MessageCircle className="me-2 size-4" /> {t("messageCreator")}
@@ -151,12 +159,10 @@ export function StoryCard({
                 <Flag className="me-2 size-4" /> {t("report")}
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem onClick={share}>
-              <Share2 className="me-2 size-4" /> {t("share")}
-            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </footer>
+      {commentsOpen && <StoryComments storyId={story.id} viewerId={viewerId} onCount={setCommentCount} />}
       <SupportDialog storyId={story.id} title={story.title} open={support} onOpenChange={setSupport} />
       <Dialog open={reporting} onOpenChange={setReporting}>
         <DialogContent className="rounded-4xl">

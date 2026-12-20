@@ -9,6 +9,7 @@ import { LanguageSwitcher } from "@/components/whisly/LanguageSwitcher";
 import { StoryCard } from "@/components/whisly/StoryCard";
 import { AvatarImage, EditProfile } from "@/components/whisly/EditProfile";
 import { useAvatarUrl } from "@/lib/avatar";
+import { FollowStats } from "@/components/whisly/FollowStats";
 import { useProfile } from "@/hooks/use-profile";
 import { countryLabel } from "@/lib/countries";
 import { useI18n } from "@/lib/i18n";
@@ -116,6 +117,7 @@ function Profile() {
               </div>
             ))}
           </div>
+          {profile && <FollowStats me={profile.id} />}
         </section>
 
         <section className="flex min-w-0 flex-col justify-between gap-4 rounded-3xl bg-card p-4 shadow-soft sm:p-5">
