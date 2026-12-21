@@ -131,9 +131,10 @@ export function FloatingTabBar({
                   accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
                   onPress={onPress}
                   style={{
-                    minWidth: 76,
+                    minWidth: 56,
+                    flexShrink: 1,
                     minHeight: 44,
-                    paddingHorizontal: 14,
+                    paddingHorizontal: 8,
                     borderRadius: (BAR_HEIGHT - 8) / 2,
                     alignItems: "center",
                     justifyContent: "center",

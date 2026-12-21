@@ -1,4 +1,6 @@
 # Whisly Phase 2
+- [x] Dec 21 phone app: five tabs, real story feed with trending and creators, discovery with search/category/language, recorder (pause, resume, review, publish), likes, comments, saves, share, follow, member profiles, messages, alerts, balance, language, country, settings, about, report. Checked in Quick view only; publish the project so installed phones reach the new services.
+- [ ] Phone app, still open: app screens in the nine languages and Arabic RTL; threaded comment replies; profile photos; Sign in with Apple before an App Store release; check on a real Android phone.
 - [x] Dec 16: credited supplied audio to Meli bsafon without inventing a member account; added the uploaded 10-second video with a poster and manual playback. Video/audio play and pause, signup link and no overflow verified at 360px and 1280px. Publish required for the live site.
 - [ ] Email setup for whisly.online: managed sender scaffolded; publish and complete DNS verification before testing delivery or adding specific email triggers.
 - [ ] Nov 28 final verification: check signed-in crypto checkout, wallet switching/copying, invalid-hash feedback, public/social/SEO routes and phone/desktop layouts; correct any regressions and save the changes.

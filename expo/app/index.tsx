@@ -22,7 +22,7 @@ export default function OpeningScreen() {
   useEffect(() => {
     if (loading) return;
     let live = true;
-    const held = new Promise((resolve) => setTimeout(resolve, HOLD));
+    const held = new Promise((resolve) => setTimeout(() => resolve(null), HOLD));
     void Promise.all([readAgreement(), held]).then(([agreement]) => {
       if (!live) return;
       const next = firstScreen(agreement, signedIn);

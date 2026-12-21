@@ -1,0 +1,2 @@
+ALTER TABLE public.stories ADD COLUMN IF NOT EXISTS language text;
+ALTER TABLE public.stories ADD CONSTRAINT stories_language_values CHECK (language IS NULL OR language = ANY (ARRAY['en','fr','it','ru','ms','ja','ar','es','pt']));

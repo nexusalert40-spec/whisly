@@ -43,3 +43,5 @@
 - BottomNav owns the single social realtime subscription; other badges observe the same user-scoped query so opening a thread updates both navigation and inbox counts.
 
 - The phone app lives in `expo/` and shares the website's Lovable Cloud accounts and data through typed operations under `src/routes/api/public/`, never direct table calls, because installed builds keep calling what they shipped with. `capacitor.config.json` is legacy.
+
+- Phone stories play through the one `PlayerProvider` (`expo/lib/player.tsx`) with an on-demand signed URL per story (`getStoryAudio`), so two recordings never play together and list loads sign nothing. Phone recordings publish through `publishStory` (base64 body), which uploads under the caller's own folder.

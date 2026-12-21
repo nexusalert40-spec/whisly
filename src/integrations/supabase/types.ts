@@ -606,6 +606,7 @@ export type Database = {
           duration_seconds: number
           id: string
           is_public: boolean
+          language: string | null
           likes_count: number
           plays_count: number
           support_amount: number
@@ -622,6 +623,7 @@ export type Database = {
           duration_seconds?: number
           id?: string
           is_public?: boolean
+          language?: string | null
           likes_count?: number
           plays_count?: number
           support_amount?: number
@@ -637,6 +639,7 @@ export type Database = {
           duration_seconds?: number
           id?: string
           is_public?: boolean
+          language?: string | null
           likes_count?: number
           plays_count?: number
           support_amount?: number

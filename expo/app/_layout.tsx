@@ -20,6 +20,8 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { PlayerProvider } from "../lib/player";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -88,6 +90,8 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
+                <PlayerProvider>
+                <LovableApiGate>
                 <ExpandHost>
                   <Stack
                     screenOptions={{
@@ -96,6 +100,8 @@ export default function RootLayout() {
                     }}
                   />
                 </ExpandHost>
+                </LovableApiGate>
+                </PlayerProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>
