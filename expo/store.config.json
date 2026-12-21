@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Whisly: Voice Stories",
+        "subtitle": "Share, discover and connect",
+        "description": "Every voice has a story. Whisly is a place to share yours and hear others.\n\nCreate a story in your own voice, then post it for the community to hear. Browse the Discover tab to find new members and stories from around the world.\n\nStay connected. Follow members you like, join the conversation in comments, and send messages in private threads. The Activity tab keeps you up to date on what is happening around your stories.\n\nYou stay in control. Choose your language and country, edit your profile, block members you do not want to hear from, report content that does not belong, and delete your account and data whenever you like.\n\nSign in with Google to use the same account you have on whisly.online, and pick up right where you left off.\n\nDownload Whisly and let your voice be heard.",
+        "keywords": [
+          "audio",
+          "podcast",
+          "social",
+          "community",
+          "chat",
+          "messages",
+          "record",
+          "speak",
+          "follow",
+          "friends",
+          "listen",
+          "people"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Whisly: Voice Stories",
+        "shortDescription": "Share your voice, discover audio stories and connect with people worldwide.",
+        "fullDescription": "Every voice has a story. Whisly is a social space where you can record your own stories, listen to others and build real connections through sound.\n\nCreate and share\nRecord an audio story in your own voice and publish it for the community. Edit your profile with your name and a short note about you, so listeners know who is behind the voice.\n\nDiscover new voices\nThe Discover tab helps you find members and stories from many countries. Follow the people you enjoy and keep up with them from your home feed.\n\nTalk with the community\nLeave comments on stories you like and continue the conversation in private message threads. The Activity tab gathers new replies and updates in one place, and notifications let you know when something happens.\n\nYour space, your rules\nChoose your preferred language and country. Members can limit new followers by region. You can block people, report content that breaks the rules, and permanently delete your account, stories and messages from Settings.\n\nSimple sign in\nContinue with Google and use the same account you have on whisly.online. Your credits are available in the wallet screen.\n\nInstall the app, record your first story and let people hear what you have to say."
+      }
+    }
+  }
+}
