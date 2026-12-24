@@ -143,6 +143,15 @@ export interface GetMyProfileOutput {
   stories: number;
   followers: number;
   following: number;
+  firstName: string;
+  lastName: string;
+  city: string | null;
+  gender: string | null;
+  birthDate: string | null;
+  showGender: boolean;
+  showBirthDate: boolean;
+  avatarPreset: string | null;
+  avatarUrl: string | null;
 }
 export function getMyProfile(): Promise<GetMyProfileOutput> {
   return api.get<GetMyProfileOutput>(`/api/public/profile`);
@@ -500,6 +509,14 @@ export interface UpdateMyProfileInput {
   name?: string;
   bio?: string;
   country?: string;
+  firstName?: string;
+  lastName?: string;
+  city?: string | null;
+  gender?: ("female" | "male" | "other" | "prefer_not") | null;
+  birthDate?: string | null;
+  showGender?: boolean;
+  showBirthDate?: boolean;
+  avatarPreset?: string | null;
 }
 export interface UpdateMyProfileOutput {
   id: string;
@@ -512,7 +529,45 @@ export interface UpdateMyProfileOutput {
   stories: number;
   followers: number;
   following: number;
+  firstName: string;
+  lastName: string;
+  city: string | null;
+  gender: string | null;
+  birthDate: string | null;
+  showGender: boolean;
+  showBirthDate: boolean;
+  avatarPreset: string | null;
+  avatarUrl: string | null;
 }
 export function updateMyProfile(input: UpdateMyProfileInput = {}): Promise<UpdateMyProfileOutput> {
   return api.patch<UpdateMyProfileOutput>(`/api/public/profile`, input);
+}
+
+export interface UploadMyAvatarInput {
+  mime: string;
+  imageBase64: string;
+}
+export interface UploadMyAvatarOutput {
+  id: string;
+  name: string;
+  username: string | null;
+  bio: string;
+  country: string | null;
+  countryName: string;
+  preferredLanguage: string | null;
+  stories: number;
+  followers: number;
+  following: number;
+  firstName: string;
+  lastName: string;
+  city: string | null;
+  gender: string | null;
+  birthDate: string | null;
+  showGender: boolean;
+  showBirthDate: boolean;
+  avatarPreset: string | null;
+  avatarUrl: string | null;
+}
+export function uploadMyAvatar(input: UploadMyAvatarInput): Promise<UploadMyAvatarOutput> {
+  return api.post<UploadMyAvatarOutput>(`/api/public/profile`, input);
 }

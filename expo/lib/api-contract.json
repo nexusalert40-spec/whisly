@@ -551,6 +551,68 @@
           },
           "following": {
             "type": "number"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "birthDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "showGender": {
+            "type": "boolean"
+          },
+          "showBirthDate": {
+            "type": "boolean"
+          },
+          "avatarPreset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -563,7 +625,16 @@
           "preferredLanguage",
           "stories",
           "followers",
-          "following"
+          "following",
+          "firstName",
+          "lastName",
+          "city",
+          "gender",
+          "birthDate",
+          "showGender",
+          "showBirthDate",
+          "avatarPreset",
+          "avatarUrl"
         ],
         "additionalProperties": false
       }
@@ -1966,6 +2037,71 @@
             "type": "string",
             "minLength": 2,
             "maxLength": 2
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male",
+                  "other",
+                  "prefer_not"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "birthDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "showGender": {
+            "type": "boolean"
+          },
+          "showBirthDate": {
+            "type": "boolean"
+          },
+          "avatarPreset": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^a[1-8]$"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -2025,6 +2161,68 @@
           },
           "following": {
             "type": "number"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "birthDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "showGender": {
+            "type": "boolean"
+          },
+          "showBirthDate": {
+            "type": "boolean"
+          },
+          "avatarPreset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -2037,7 +2235,185 @@
           "preferredLanguage",
           "stories",
           "followers",
-          "following"
+          "following",
+          "firstName",
+          "lastName",
+          "city",
+          "gender",
+          "birthDate",
+          "showGender",
+          "showBirthDate",
+          "avatarPreset",
+          "avatarUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "uploadMyAvatar",
+      "method": "POST",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "mime": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "imageBase64": {
+            "type": "string",
+            "minLength": 100,
+            "maxLength": 7000000
+          }
+        },
+        "required": [
+          "mime",
+          "imageBase64"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bio": {
+            "type": "string"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "countryName": {
+            "type": "string"
+          },
+          "preferredLanguage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stories": {
+            "type": "number"
+          },
+          "followers": {
+            "type": "number"
+          },
+          "following": {
+            "type": "number"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "birthDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "showGender": {
+            "type": "boolean"
+          },
+          "showBirthDate": {
+            "type": "boolean"
+          },
+          "avatarPreset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "username",
+          "bio",
+          "country",
+          "countryName",
+          "preferredLanguage",
+          "stories",
+          "followers",
+          "following",
+          "firstName",
+          "lastName",
+          "city",
+          "gender",
+          "birthDate",
+          "showGender",
+          "showBirthDate",
+          "avatarPreset",
+          "avatarUrl"
         ],
         "additionalProperties": false
       }
@@ -2064,7 +2440,7 @@
     "src/routes/api/public/members.$id.ts": "sha256:4158893835c0192031a1af14e8829dbc3132baab9dfe2c4293dc2a392bfa7d47",
     "src/routes/api/public/members.ts": "sha256:29371117498eb192ca951105b81f3267ef421d5331ad565a2b34b170f34be010",
     "src/routes/api/public/notifications.ts": "sha256:3b0011f7649d0fc269a920368c1c98d39c42ef7989d33f1e3e4c1185fbc2e409",
-    "src/routes/api/public/profile.ts": "sha256:3e8469b92d7ee9dfe93b387426e3c262c1f0a0cb3dca49a87994f072d6d3b686",
+    "src/routes/api/public/profile.ts": "sha256:8f083bf187607ef6908edcee1faf843f1fa7f85801241d416aeacd149a5bd736",
     "src/routes/api/public/reports.ts": "sha256:c6409fd290b602854e5f5a80745e87c31aabc01cce5f39dd9d5a5ac58e6a06e3",
     "src/routes/api/public/stories.$id.comments.ts": "sha256:0daafec4e24371769fd38f0c26a1d5f9ebc94a3bc61e646e08cabd4019b6281c",
     "src/routes/api/public/stories.$id.like.ts": "sha256:f47c7dd3b15ba9aa9c3ddf0669cfad28545cad621625dd7ddcb6ffa4cc5849da",

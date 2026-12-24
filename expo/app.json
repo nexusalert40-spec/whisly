@@ -37,10 +37,21 @@
           "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Whisly opens your photo library so you can choose a profile picture.",
+          "cameraPermission": false,
+          "microphonePermission": "Whisly uses the microphone to record the voice stories you choose to publish."
+        }
       ]
     ],
     "android": {
-      "package": "app.whisly.qx652c"
+      "package": "app.whisly.qx652c",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     }
   }
 }
