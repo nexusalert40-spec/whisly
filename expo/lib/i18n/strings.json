@@ -1,0 +1,2324 @@
+{
+"Home": [
+"Accueil",
+"Home",
+"Start",
+"ホーム",
+"Inicio",
+"Início",
+"الرئيسية"
+],
+"Discover": [
+"Découvrir",
+"Scopri",
+"Entdecken",
+"見つける",
+"Descubrir",
+"Descobrir",
+"استكشاف"
+],
+"Create": [
+"Créer",
+"Crea",
+"Erstellen",
+"作成",
+"Crear",
+"Criar",
+"إنشاء"
+],
+"Activity": [
+"Activité",
+"Attività",
+"Aktivität",
+"アクティビティ",
+"Actividad",
+"Atividade",
+"النشاط"
+],
+"Profile": [
+"Profil",
+"Profilo",
+"Profil",
+"プロフィール",
+"Perfil",
+"Perfil",
+"الملف الشخصي"
+],
+"{what} couldn't be loaded. Check your connection and try again.": [
+"Impossible de charger : {what}. Vérifiez votre connexion et réessayez.",
+"Impossibile caricare: {what}. Controlla la connessione e riprova.",
+"Konnte nicht geladen werden: {what}. Prüfe deine Verbindung und versuche es erneut.",
+"{what}を読み込めませんでした。接続を確認して、もう一度お試しください。",
+"No se pudo cargar: {what}. Revisa tu conexión e inténtalo de nuevo.",
+"Não foi possível carregar: {what}. Verifique a conexão e tente novamente.",
+"تعذّر تحميل: {what}. تحقّق من اتصالك وحاول مجددًا."
+],
+"Try again": [
+"Réessayer",
+"Riprova",
+"Erneut versuchen",
+"もう一度試す",
+"Reintentar",
+"Tentar novamente",
+"حاول مجددًا"
+],
+"Now": [
+"À l'instant",
+"Ora",
+"Jetzt",
+"たった今",
+"Ahora",
+"Agora",
+"الآن"
+],
+"{n} min ago": [
+"il y a {n} min",
+"{n} min fa",
+"vor {n} Min.",
+"{n}分前",
+"hace {n} min",
+"há {n} min",
+"منذ {n} د"
+],
+"{n} h ago": [
+"il y a {n} h",
+"{n} h fa",
+"vor {n} Std.",
+"{n}時間前",
+"hace {n} h",
+"há {n} h",
+"منذ {n} س"
+],
+"Yesterday": [
+"Hier",
+"Ieri",
+"Gestern",
+"昨日",
+"Ayer",
+"Ontem",
+"أمس"
+],
+"{n} days ago": [
+"il y a {n} jours",
+"{n} giorni fa",
+"vor {n} Tagen",
+"{n}日前",
+"hace {n} días",
+"há {n} dias",
+"منذ {n} أيام"
+],
+"Stories": [
+"Histoires",
+"Storie",
+"Geschichten",
+"ストーリー",
+"Historias",
+"Histórias",
+"القصص"
+],
+"Your profile": [
+"Votre profil",
+"Il tuo profilo",
+"Dein Profil",
+"あなたのプロフィール",
+"Tu perfil",
+"Seu perfil",
+"ملفك الشخصي"
+],
+"Notifications": [
+"Notifications",
+"Notifiche",
+"Benachrichtigungen",
+"通知",
+"Notificaciones",
+"Notificações",
+"الإشعارات"
+],
+"Messages": [
+"Messages",
+"Messaggi",
+"Nachrichten",
+"メッセージ",
+"Mensajes",
+"Mensagens",
+"الرسائل"
+],
+"Messages ({n})": [
+"Messages ({n})",
+"Messaggi ({n})",
+"Nachrichten ({n})",
+"メッセージ ({n})",
+"Mensajes ({n})",
+"Mensagens ({n})",
+"الرسائل ({n})"
+],
+"Comments": [
+"Commentaires",
+"Commenti",
+"Kommentare",
+"コメント",
+"Comentarios",
+"Comentários",
+"التعليقات"
+],
+"This list": [
+"Cette liste",
+"Questo elenco",
+"Diese Liste",
+"このリスト",
+"Esta lista",
+"Esta lista",
+"هذه القائمة"
+],
+"This profile": [
+"Ce profil",
+"Questo profilo",
+"Dieses Profil",
+"このプロフィール",
+"Este perfil",
+"Este perfil",
+"هذا الملف الشخصي"
+],
+"This conversation": [
+"Cette conversation",
+"Questa conversazione",
+"Diese Unterhaltung",
+"この会話",
+"Esta conversación",
+"Esta conversa",
+"هذه المحادثة"
+],
+"Your balance": [
+"Votre solde",
+"Il tuo saldo",
+"Dein Guthaben",
+"残高",
+"Tu saldo",
+"Seu saldo",
+"رصيدك"
+],
+"Countries": [
+"Pays",
+"Paesi",
+"Länder",
+"国",
+"Países",
+"Países",
+"الدول"
+],
+"Trending": [
+"Tendances",
+"Di tendenza",
+"Im Trend",
+"トレンド",
+"Tendencias",
+"Em alta",
+"الأكثر رواجًا"
+],
+"Recommended creators": [
+"Créateurs recommandés",
+"Creator consigliati",
+"Empfohlene Erzähler",
+"おすすめのクリエイター",
+"Creadores recomendados",
+"Criadores recomendados",
+"مبدعون مقترحون"
+],
+"New voices": [
+"Nouvelles voix",
+"Nuove voci",
+"Neue Stimmen",
+"新しい声",
+"Voces nuevas",
+"Novas vozes",
+"أصوات جديدة"
+],
+"1 like": [
+"1 j'aime",
+"1 mi piace",
+"1 Like",
+"いいね1件",
+"1 me gusta",
+"1 curtida",
+"إعجاب واحد"
+],
+"{n} likes": [
+"{n} j'aime",
+"{n} mi piace",
+"{n} Likes",
+"いいね{n}件",
+"{n} me gusta",
+"{n} curtidas",
+"{n} إعجاب"
+],
+"No stories from your country yet. Yours can be the first voice people hear.": [
+"Pas encore d'histoires de votre pays. La vôtre peut être la première voix que l'on entend.",
+"Ancora nessuna storia dal tuo paese. La tua può essere la prima voce che si ascolta.",
+"Noch keine Geschichten aus deinem Land. Deine kann die erste Stimme sein, die man hört.",
+"あなたの国のストーリーはまだありません。あなたの声が最初の一つになれます。",
+"Aún no hay historias de tu país. La tuya puede ser la primera voz que se escuche.",
+"Ainda não há histórias do seu país. A sua pode ser a primeira voz que as pessoas ouvem.",
+"لا توجد قصص من بلدك بعد. يمكن أن يكون صوتك أول ما يسمعه الناس."
+],
+"Record a story": [
+"Enregistrer une histoire",
+"Registra una storia",
+"Geschichte aufnehmen",
+"ストーリーを録音",
+"Grabar una historia",
+"Gravar uma história",
+"سجّل قصة"
+],
+"Search people and stories": [
+"Rechercher des personnes et des histoires",
+"Cerca persone e storie",
+"Personen und Geschichten suchen",
+"人とストーリーを検索",
+"Buscar personas e historias",
+"Buscar pessoas e histórias",
+"ابحث عن أشخاص وقصص"
+],
+"Showing people and stories from {country}.": [
+"Personnes et histoires de : {country}.",
+"Persone e storie da: {country}.",
+"Personen und Geschichten aus: {country}.",
+"{country}の人とストーリーを表示中。",
+"Personas e historias de: {country}.",
+"Pessoas e histórias de: {country}.",
+"عرض أشخاص وقصص من: {country}."
+],
+"Change country": [
+"Changer de pays",
+"Cambia paese",
+"Land ändern",
+"国を変更",
+"Cambiar país",
+"Mudar país",
+"تغيير البلد"
+],
+"People": [
+"Personnes",
+"Persone",
+"Personen",
+"人",
+"Personas",
+"Pessoas",
+"الأشخاص"
+],
+"Searching…": [
+"Recherche…",
+"Ricerca…",
+"Suche…",
+"検索中…",
+"Buscando…",
+"Buscando…",
+"جارٍ البحث…"
+],
+"No one found for \"{q}\".": [
+"Personne trouvé pour « {q} ».",
+"Nessuno trovato per \"{q}\".",
+"Niemand gefunden für „{q}“.",
+"「{q}」に一致する人はいません。",
+"No se encontró a nadie para \"{q}\".",
+"Ninguém encontrado para \"{q}\".",
+"لم يُعثر على أحد لـ \"{q}\"."
+],
+"Creators to follow": [
+"Créateurs à suivre",
+"Creator da seguire",
+"Erzähler zum Folgen",
+"フォローしたいクリエイター",
+"Creadores para seguir",
+"Criadores para seguir",
+"مبدعون للمتابعة"
+],
+"Categories": [
+"Catégories",
+"Categorie",
+"Kategorien",
+"カテゴリー",
+"Categorías",
+"Categorias",
+"الفئات"
+],
+"All": [
+"Tout",
+"Tutte",
+"Alle",
+"すべて",
+"Todas",
+"Todas",
+"الكل"
+],
+"Life": [
+"Vie",
+"Vita",
+"Leben",
+"人生",
+"Vida",
+"Vida",
+"الحياة"
+],
+"Love": [
+"Amour",
+"Amore",
+"Liebe",
+"恋愛",
+"Amor",
+"Amor",
+"الحب"
+],
+"Family": [
+"Famille",
+"Famiglia",
+"Familie",
+"家族",
+"Familia",
+"Família",
+"العائلة"
+],
+"Friendship": [
+"Amitié",
+"Amicizia",
+"Freundschaft",
+"友情",
+"Amistad",
+"Amizade",
+"الصداقة"
+],
+"Freedom": [
+"Liberté",
+"Libertà",
+"Freiheit",
+"自由",
+"Libertad",
+"Liberdade",
+"الحرية"
+],
+"Hard lessons": [
+"Leçons difficiles",
+"Lezioni dure",
+"Harte Lektionen",
+"つらい教訓",
+"Lecciones duras",
+"Lições difíceis",
+"دروس قاسية"
+],
+"Other": [
+"Autre",
+"Altro",
+"Sonstiges",
+"その他",
+"Otro",
+"Outro",
+"أخرى"
+],
+"Language": [
+"Langue",
+"Lingua",
+"Sprache",
+"言語",
+"Idioma",
+"Idioma",
+"اللغة"
+],
+"Any": [
+"Toutes",
+"Qualsiasi",
+"Alle Sprachen",
+"すべての言語",
+"Cualquiera",
+"Qualquer",
+"أي لغة"
+],
+"Recently published": [
+"Récentes",
+"Recenti",
+"Neu veröffentlicht",
+"新着",
+"Recientes",
+"Recentes",
+"الأحدث"
+],
+"No stories titled \"{q}\" here.": [
+"Aucune histoire intitulée « {q} » ici.",
+"Nessuna storia intitolata \"{q}\" qui.",
+"Keine Geschichte mit dem Titel „{q}“ hier.",
+"「{q}」というタイトルのストーリーはありません。",
+"No hay historias tituladas \"{q}\" aquí.",
+"Nenhuma história com o título \"{q}\" aqui.",
+"لا توجد قصص بعنوان \"{q}\" هنا."
+],
+"Nothing is trending here yet. Stories appear once people listen and like.": [
+"Rien n'est encore en tendance ici. Les histoires apparaissent quand les gens écoutent et aiment.",
+"Ancora niente di tendenza qui. Le storie compaiono quando le persone ascoltano e mettono mi piace.",
+"Hier ist noch nichts im Trend. Geschichten erscheinen, sobald Menschen zuhören und liken.",
+"まだトレンドはありません。再生やいいねが集まると表示されます。",
+"Aún no hay tendencias aquí. Las historias aparecen cuando la gente escucha y da me gusta.",
+"Ainda não há nada em alta aqui. As histórias aparecem quando as pessoas ouvem e curtem.",
+"لا يوجد رائج هنا بعد. تظهر القصص عندما يستمع الناس ويُعجبون بها."
+],
+"No stories match these filters yet.": [
+"Aucune histoire ne correspond encore à ces filtres.",
+"Nessuna storia corrisponde ancora a questi filtri.",
+"Noch keine Geschichten für diese Filter.",
+"この条件に合うストーリーはまだありません。",
+"Aún no hay historias con estos filtros.",
+"Ainda não há histórias com esses filtros.",
+"لا توجد قصص تطابق هذه الفلاتر بعد."
+],
+"liked your story": [
+"a aimé votre histoire",
+"ha messo mi piace alla tua storia",
+"gefällt deine Geschichte",
+"があなたのストーリーにいいねしました",
+"le gustó tu historia",
+"curtiu sua história",
+"أُعجب بقصتك"
+],
+"commented on your story": [
+"a commenté votre histoire",
+"ha commentato la tua storia",
+"hat deine Geschichte kommentiert",
+"があなたのストーリーにコメントしました",
+"comentó tu historia",
+"comentou sua história",
+"علّق على قصتك"
+],
+"started following you": [
+"a commencé à vous suivre",
+"ha iniziato a seguirti",
+"folgt dir jetzt",
+"があなたをフォローしました",
+"empezó a seguirte",
+"começou a seguir você",
+"بدأ بمتابعتك"
+],
+"sent you {n} credits": [
+"vous a envoyé {n} crédits",
+"ti ha inviato {n} crediti",
+"hat dir {n} Credits geschickt",
+"が{n}クレジットを送りました",
+"te envió {n} créditos",
+"enviou {n} créditos para você",
+"أرسل لك {n} رصيدًا"
+],
+"sent you a gift": [
+"vous a envoyé un cadeau",
+"ti ha inviato un regalo",
+"hat dir ein Geschenk geschickt",
+"がギフトを送りました",
+"te envió un regalo",
+"enviou um presente para você",
+"أرسل لك هدية"
+],
+"sent you a message": [
+"vous a envoyé un message",
+"ti ha inviato un messaggio",
+"hat dir eine Nachricht geschickt",
+"がメッセージを送りました",
+"te envió un mensaje",
+"enviou uma mensagem para você",
+"أرسل لك رسالة"
+],
+"has news for you": [
+"a du nouveau pour vous",
+"ha novità per te",
+"hat Neuigkeiten für dich",
+"からお知らせがあります",
+"tiene novedades para ti",
+"tem novidades para você",
+"لديه جديد لك"
+],
+"Someone": [
+"Quelqu'un",
+"Qualcuno",
+"Jemand",
+"誰か",
+"Alguien",
+"Alguém",
+"شخص ما"
+],
+"Likes, comments, new followers and gifts will show up here.": [
+"Les j'aime, commentaires, nouveaux abonnés et cadeaux apparaîtront ici.",
+"Mi piace, commenti, nuovi follower e regali appariranno qui.",
+"Likes, Kommentare, neue Follower und Geschenke erscheinen hier.",
+"いいね、コメント、新しいフォロワー、ギフトがここに表示されます。",
+"Los me gusta, comentarios, nuevos seguidores y regalos aparecerán aquí.",
+"Curtidas, comentários, novos seguidores e presentes aparecerão aqui.",
+"ستظهر هنا الإعجابات والتعليقات والمتابعون الجدد والهدايا."
+],
+"No conversations yet. Open a member's profile to send the first message.": [
+"Pas encore de conversations. Ouvrez le profil d'un membre pour envoyer le premier message.",
+"Ancora nessuna conversazione. Apri il profilo di un membro per inviare il primo messaggio.",
+"Noch keine Unterhaltungen. Öffne das Profil eines Mitglieds, um die erste Nachricht zu senden.",
+"会話はまだありません。メンバーのプロフィールを開いて最初のメッセージを送りましょう。",
+"Aún no hay conversaciones. Abre el perfil de un miembro para enviar el primer mensaje.",
+"Ainda não há conversas. Abra o perfil de um membro para enviar a primeira mensagem.",
+"لا توجد محادثات بعد. افتح ملف أحد الأعضاء لإرسال أول رسالة."
+],
+"Find people": [
+"Trouver des personnes",
+"Trova persone",
+"Personen finden",
+"人を探す",
+"Buscar personas",
+"Encontrar pessoas",
+"ابحث عن أشخاص"
+],
+"You: ": [
+"Vous : ",
+"Tu: ",
+"Du: ",
+"あなた: ",
+"Tú: ",
+"Você: ",
+"أنت: "
+],
+"Up to 3 minutes": [
+"Jusqu'à 3 minutes",
+"Fino a 3 minuti",
+"Bis zu 3 Minuten",
+"最大3分",
+"Hasta 3 minutos",
+"Até 3 minutos",
+"حتى 3 دقائق"
+],
+"Recording": [
+"Enregistrement",
+"Registrazione",
+"Aufnahme läuft",
+"録音中",
+"Grabando",
+"Gravando",
+"جارٍ التسجيل"
+],
+"Paused": [
+"En pause",
+"In pausa",
+"Pausiert",
+"一時停止中",
+"En pausa",
+"Pausado",
+"متوقف مؤقتًا"
+],
+"Listen back before you publish": [
+"Réécoutez avant de publier",
+"Riascolta prima di pubblicare",
+"Vor dem Veröffentlichen anhören",
+"公開する前に聞き直しましょう",
+"Escucha antes de publicar",
+"Ouça antes de publicar",
+"استمع قبل النشر"
+],
+"Start recording": [
+"Commencer l'enregistrement",
+"Inizia a registrare",
+"Aufnahme starten",
+"録音を開始",
+"Empezar a grabar",
+"Começar a gravar",
+"ابدأ التسجيل"
+],
+"Pause recording": [
+"Mettre l'enregistrement en pause",
+"Metti in pausa la registrazione",
+"Aufnahme pausieren",
+"録音を一時停止",
+"Pausar grabación",
+"Pausar gravação",
+"إيقاف التسجيل مؤقتًا"
+],
+"Resume recording": [
+"Reprendre l'enregistrement",
+"Riprendi la registrazione",
+"Aufnahme fortsetzen",
+"録音を再開",
+"Reanudar grabación",
+"Retomar gravação",
+"متابعة التسجيل"
+],
+"Pause preview": [
+"Mettre l'écoute en pause",
+"Metti in pausa l'anteprima",
+"Vorschau pausieren",
+"プレビューを一時停止",
+"Pausar vista previa",
+"Pausar prévia",
+"إيقاف المعاينة مؤقتًا"
+],
+"Play preview": [
+"Écouter l'aperçu",
+"Ascolta l'anteprima",
+"Vorschau abspielen",
+"プレビューを再生",
+"Reproducir vista previa",
+"Ouvir prévia",
+"تشغيل المعاينة"
+],
+"Stop and review": [
+"Arrêter et réécouter",
+"Ferma e riascolta",
+"Stoppen und anhören",
+"停止して確認",
+"Detener y revisar",
+"Parar e revisar",
+"إيقاف ومراجعة"
+],
+"Delete and record again": [
+"Supprimer et réenregistrer",
+"Elimina e registra di nuovo",
+"Löschen und neu aufnehmen",
+"削除して録音し直す",
+"Eliminar y grabar de nuevo",
+"Excluir e gravar de novo",
+"حذف وإعادة التسجيل"
+],
+"That was too short to keep. Record at least a second.": [
+"C'était trop court. Enregistrez au moins une seconde.",
+"Era troppo breve. Registra almeno un secondo.",
+"Das war zu kurz. Nimm mindestens eine Sekunde auf.",
+"短すぎて保存できません。1秒以上録音してください。",
+"Fue demasiado corto. Graba al menos un segundo.",
+"Ficou curto demais. Grave pelo menos um segundo.",
+"كان التسجيل قصيرًا جدًا. سجّل ثانية واحدة على الأقل."
+],
+"Whisly needs the microphone to record. Allow it in your phone's settings, then try again.": [
+"Whisly a besoin du micro pour enregistrer. Autorisez-le dans les réglages du téléphone, puis réessayez.",
+"Whisly ha bisogno del microfono per registrare. Consentilo nelle impostazioni del telefono e riprova.",
+"Whisly braucht das Mikrofon zum Aufnehmen. Erlaube es in den Einstellungen deines Telefons und versuche es erneut.",
+"録音にはマイクが必要です。端末の設定で許可してから、もう一度お試しください。",
+"Whisly necesita el micrófono para grabar. Permítelo en los ajustes del teléfono e inténtalo de nuevo.",
+"O Whisly precisa do microfone para gravar. Permita nos ajustes do telefone e tente novamente.",
+"يحتاج Whisly إلى الميكروفون للتسجيل. اسمح به من إعدادات هاتفك ثم حاول مجددًا."
+],
+"The microphone couldn't be started. Close other apps using it and try again.": [
+"Le micro n'a pas pu démarrer. Fermez les autres applis qui l'utilisent et réessayez.",
+"Impossibile avviare il microfono. Chiudi le altre app che lo usano e riprova.",
+"Das Mikrofon konnte nicht gestartet werden. Schließe andere Apps, die es nutzen, und versuche es erneut.",
+"マイクを起動できませんでした。マイクを使用中の他のアプリを閉じて、もう一度お試しください。",
+"No se pudo iniciar el micrófono. Cierra otras apps que lo usen e inténtalo de nuevo.",
+"Não foi possível iniciar o microfone. Feche outros apps que o usam e tente novamente.",
+"تعذّر تشغيل الميكروفون. أغلق التطبيقات الأخرى التي تستخدمه وحاول مجددًا."
+],
+"Give your story a title so listeners know what it's about.": [
+"Donnez un titre à votre histoire pour que l'on sache de quoi elle parle.",
+"Dai un titolo alla tua storia così chi ascolta sa di cosa parla.",
+"Gib deiner Geschichte einen Titel, damit Zuhörer wissen, worum es geht.",
+"内容が伝わるよう、ストーリーにタイトルを付けてください。",
+"Ponle un título a tu historia para que sepan de qué trata.",
+"Dê um título à sua história para que saibam do que se trata.",
+"أضف عنوانًا لقصتك ليعرف المستمعون موضوعها."
+],
+"Preparing your recording…": [
+"Préparation de votre enregistrement…",
+"Preparazione della registrazione…",
+"Aufnahme wird vorbereitet…",
+"録音を準備中…",
+"Preparando tu grabación…",
+"Preparando sua gravação…",
+"جارٍ تجهيز تسجيلك…"
+],
+"Uploading…": [
+"Envoi…",
+"Caricamento…",
+"Wird hochgeladen…",
+"アップロード中…",
+"Subiendo…",
+"Enviando…",
+"جارٍ الرفع…"
+],
+"Story published": [
+"Histoire publiée",
+"Storia pubblicata",
+"Geschichte veröffentlicht",
+"ストーリーを公開しました",
+"Historia publicada",
+"História publicada",
+"تم نشر القصة"
+],
+"Your story couldn't be published. Check your connection and try again — the recording is still here.": [
+"Votre histoire n'a pas pu être publiée. Vérifiez votre connexion et réessayez — l'enregistrement est toujours là.",
+"Impossibile pubblicare la storia. Controlla la connessione e riprova — la registrazione è ancora qui.",
+"Deine Geschichte konnte nicht veröffentlicht werden. Prüfe deine Verbindung und versuche es erneut — die Aufnahme ist noch da.",
+"ストーリーを公開できませんでした。接続を確認して、もう一度お試しください。録音は残っています。",
+"No se pudo publicar tu historia. Revisa tu conexión e inténtalo de nuevo — la grabación sigue aquí.",
+"Não foi possível publicar sua história. Verifique a conexão e tente novamente — a gravação continua aqui.",
+"تعذّر نشر قصتك. تحقّق من اتصالك وحاول مجددًا — التسجيل ما زال هنا."
+],
+"Title": [
+"Titre",
+"Titolo",
+"Titel",
+"タイトル",
+"Título",
+"Título",
+"العنوان"
+],
+"What is this story about?": [
+"De quoi parle cette histoire ?",
+"Di cosa parla questa storia?",
+"Worum geht es in dieser Geschichte?",
+"どんなストーリーですか？",
+"¿De qué trata esta historia?",
+"Sobre o que é esta história?",
+"عمّ تتحدث هذه القصة؟"
+],
+"Description (optional)": [
+"Description (facultatif)",
+"Descrizione (facoltativa)",
+"Beschreibung (optional)",
+"説明（任意）",
+"Descripción (opcional)",
+"Descrição (opcional)",
+"الوصف (اختياري)"
+],
+"Description": [
+"Description",
+"Descrizione",
+"Beschreibung",
+"説明",
+"Descripción",
+"Descrição",
+"الوصف"
+],
+"A line or two for listeners": [
+"Une ligne ou deux pour les auditeurs",
+"Una riga o due per chi ascolta",
+"Ein, zwei Zeilen für Zuhörer",
+"リスナーへのひとこと",
+"Una o dos líneas para quienes escuchan",
+"Uma ou duas linhas para quem ouve",
+"سطر أو سطران للمستمعين"
+],
+"Category": [
+"Catégorie",
+"Categoria",
+"Kategorie",
+"カテゴリー",
+"Categoría",
+"Categoria",
+"الفئة"
+],
+"Language spoken": [
+"Langue parlée",
+"Lingua parlata",
+"Gesprochene Sprache",
+"話している言語",
+"Idioma hablado",
+"Idioma falado",
+"لغة التسجيل"
+],
+"Publish story": [
+"Publier l'histoire",
+"Pubblica la storia",
+"Geschichte veröffentlichen",
+"ストーリーを公開",
+"Publicar historia",
+"Publicar história",
+"نشر القصة"
+],
+"Tell one true moment in your own voice. You can pause, listen back and record again before anything is published.": [
+"Racontez un moment vrai avec votre propre voix. Vous pouvez mettre en pause, réécouter et réenregistrer avant toute publication.",
+"Racconta un momento vero con la tua voce. Puoi mettere in pausa, riascoltare e registrare di nuovo prima di pubblicare.",
+"Erzähle einen wahren Moment mit deiner eigenen Stimme. Du kannst pausieren, anhören und neu aufnehmen, bevor etwas veröffentlicht wird.",
+"あなた自身の声で、本当にあった瞬間を語ってください。公開前に一時停止、聞き直し、録り直しができます。",
+"Cuenta un momento real con tu propia voz. Puedes pausar, escuchar y volver a grabar antes de publicar.",
+"Conte um momento verdadeiro com a sua própria voz. Você pode pausar, ouvir e gravar de novo antes de publicar.",
+"احكِ لحظة حقيقية بصوتك. يمكنك الإيقاف المؤقت والاستماع وإعادة التسجيل قبل نشر أي شيء."
+],
+"Recording was just added to Whisly. Close the app and open it again in a few minutes to record your story.": [
+"L'enregistrement vient d'être ajouté à Whisly. Fermez l'appli et rouvrez-la dans quelques minutes pour enregistrer votre histoire.",
+"La registrazione è stata appena aggiunta a Whisly. Chiudi l'app e riaprila tra qualche minuto per registrare la tua storia.",
+"Die Aufnahme wurde gerade zu Whisly hinzugefügt. Schließe die App und öffne sie in ein paar Minuten erneut, um deine Geschichte aufzunehmen.",
+"録音機能がWhislyに追加されました。アプリを閉じて、数分後にもう一度開いてください。",
+"La grabación se acaba de añadir a Whisly. Cierra la app y ábrela de nuevo en unos minutos para grabar tu historia.",
+"A gravação acabou de ser adicionada ao Whisly. Feche o app e abra de novo em alguns minutos para gravar sua história.",
+"أُضيف التسجيل إلى Whisly للتو. أغلق التطبيق وافتحه مجددًا بعد دقائق لتسجيل قصتك."
+],
+"Whisly member": [
+"Membre Whisly",
+"Membro Whisly",
+"Whisly-Mitglied",
+"Whislyメンバー",
+"Miembro de Whisly",
+"Membro do Whisly",
+"عضو في Whisly"
+],
+"Followers": [
+"Abonnés",
+"Follower",
+"Follower",
+"フォロワー",
+"Seguidores",
+"Seguidores",
+"المتابِعون"
+],
+"Following": [
+"Abonnements",
+"Seguiti",
+"Folge ich",
+"フォロー中",
+"Siguiendo",
+"Seguindo",
+"أتابعهم"
+],
+"Follow": [
+"Suivre",
+"Segui",
+"Folgen",
+"フォロー",
+"Seguir",
+"Seguir",
+"متابعة"
+],
+"Edit profile": [
+"Modifier le profil",
+"Modifica profilo",
+"Profil bearbeiten",
+"プロフィールを編集",
+"Editar perfil",
+"Editar perfil",
+"تعديل الملف الشخصي"
+],
+"My stories": [
+"Mes histoires",
+"Le mie storie",
+"Meine Geschichten",
+"自分のストーリー",
+"Mis historias",
+"Minhas histórias",
+"قصصي"
+],
+"Saved": [
+"Enregistrées",
+"Salvate",
+"Gespeichert",
+"保存済み",
+"Guardadas",
+"Salvas",
+"المحفوظة"
+],
+"You haven't published a story yet.": [
+"Vous n'avez pas encore publié d'histoire.",
+"Non hai ancora pubblicato una storia.",
+"Du hast noch keine Geschichte veröffentlicht.",
+"まだストーリーを公開していません。",
+"Aún no has publicado ninguna historia.",
+"Você ainda não publicou nenhuma história.",
+"لم تنشر أي قصة بعد."
+],
+"Stories you save appear here.": [
+"Les histoires que vous enregistrez apparaissent ici.",
+"Le storie che salvi appaiono qui.",
+"Gespeicherte Geschichten erscheinen hier.",
+"保存したストーリーがここに表示されます。",
+"Las historias que guardes aparecen aquí.",
+"As histórias que você salvar aparecem aqui.",
+"تظهر هنا القصص التي تحفظها."
+],
+"Browse stories": [
+"Parcourir les histoires",
+"Sfoglia le storie",
+"Geschichten durchstöbern",
+"ストーリーを見る",
+"Explorar historias",
+"Explorar histórias",
+"تصفّح القصص"
+],
+"You": [
+"Vous",
+"Tu",
+"Du",
+"あなた",
+"Tú",
+"Você",
+"أنت"
+],
+"That didn't go through. Try again.": [
+"Cela n'a pas abouti. Réessayez.",
+"Non è andato a buon fine. Riprova.",
+"Das hat nicht geklappt. Versuche es erneut.",
+"うまくいきませんでした。もう一度お試しください。",
+"No se pudo completar. Inténtalo de nuevo.",
+"Não deu certo. Tente novamente.",
+"لم تتم العملية. حاول مجددًا."
+],
+"Sharing isn't available on this device": [
+"Le partage n'est pas disponible sur cet appareil",
+"La condivisione non è disponibile su questo dispositivo",
+"Teilen ist auf diesem Gerät nicht verfügbar",
+"この端末では共有できません",
+"Compartir no está disponible en este dispositivo",
+"O compartilhamento não está disponível neste aparelho",
+"المشاركة غير متاحة على هذا الجهاز"
+],
+"Story deleted": [
+"Histoire supprimée",
+"Storia eliminata",
+"Geschichte gelöscht",
+"ストーリーを削除しました",
+"Historia eliminada",
+"História excluída",
+"تم حذف القصة"
+],
+"Couldn't delete the story. Try again.": [
+"Impossible de supprimer l'histoire. Réessayez.",
+"Impossibile eliminare la storia. Riprova.",
+"Die Geschichte konnte nicht gelöscht werden. Versuche es erneut.",
+"ストーリーを削除できませんでした。もう一度お試しください。",
+"No se pudo eliminar la historia. Inténtalo de nuevo.",
+"Não foi possível excluir a história. Tente novamente.",
+"تعذّر حذف القصة. حاول مجددًا."
+],
+"Delete story": [
+"Supprimer l'histoire",
+"Elimina storia",
+"Geschichte löschen",
+"ストーリーを削除",
+"Eliminar historia",
+"Excluir história",
+"حذف القصة"
+],
+"View {name}'s profile": [
+"Voir le profil de {name}",
+"Vedi il profilo di {name}",
+"Profil von {name} ansehen",
+"{name}のプロフィールを見る",
+"Ver el perfil de {name}",
+"Ver o perfil de {name}",
+"عرض ملف {name}"
+],
+"Report story": [
+"Signaler l'histoire",
+"Segnala la storia",
+"Geschichte melden",
+"ストーリーを報告",
+"Denunciar historia",
+"Denunciar história",
+"الإبلاغ عن القصة"
+],
+"This story couldn't be played. Check your connection and try again.": [
+"Impossible de lire cette histoire. Vérifiez votre connexion et réessayez.",
+"Impossibile riprodurre questa storia. Controlla la connessione e riprova.",
+"Diese Geschichte konnte nicht abgespielt werden. Prüfe deine Verbindung und versuche es erneut.",
+"このストーリーを再生できませんでした。接続を確認して、もう一度お試しください。",
+"No se pudo reproducir esta historia. Revisa tu conexión e inténtalo de nuevo.",
+"Não foi possível reproduzir esta história. Verifique a conexão e tente novamente.",
+"تعذّر تشغيل هذه القصة. تحقّق من اتصالك وحاول مجددًا."
+],
+"Delete this story for everyone? This can't be undone.": [
+"Supprimer cette histoire pour tout le monde ? Cette action est irréversible.",
+"Eliminare questa storia per tutti? Non si può annullare.",
+"Diese Geschichte für alle löschen? Das kann nicht rückgängig gemacht werden.",
+"このストーリーを全員から削除しますか？元に戻せません。",
+"¿Eliminar esta historia para todos? No se puede deshacer.",
+"Excluir esta história para todos? Isso não pode ser desfeito.",
+"حذف هذه القصة لدى الجميع؟ لا يمكن التراجع عن ذلك."
+],
+"Keep story": [
+"Garder l'histoire",
+"Mantieni la storia",
+"Geschichte behalten",
+"ストーリーを残す",
+"Conservar historia",
+"Manter história",
+"الإبقاء على القصة"
+],
+"\"{title}\" by {name} on Whisly": [
+"« {title} » par {name} sur Whisly",
+"\"{title}\" di {name} su Whisly",
+"„{title}“ von {name} auf Whisly",
+"「{title}」— {name}（Whisly）",
+"\"{title}\" de {name} en Whisly",
+"\"{title}\" de {name} no Whisly",
+"\"{title}\" بصوت {name} على Whisly"
+],
+"This member can't be followed": [
+"Ce membre ne peut pas être suivi",
+"Non è possibile seguire questo membro",
+"Diesem Mitglied kann nicht gefolgt werden",
+"このメンバーはフォローできません",
+"No se puede seguir a este miembro",
+"Não é possível seguir este membro",
+"لا يمكن متابعة هذا العضو"
+],
+"Couldn't unfollow. Try again.": [
+"Impossible de se désabonner. Réessayez.",
+"Impossibile smettere di seguire. Riprova.",
+"Entfolgen fehlgeschlagen. Versuche es erneut.",
+"フォローを解除できませんでした。もう一度お試しください。",
+"No se pudo dejar de seguir. Inténtalo de nuevo.",
+"Não foi possível deixar de seguir. Tente novamente.",
+"تعذّر إلغاء المتابعة. حاول مجددًا."
+],
+"Continue with Google": [
+"Continuer avec Google",
+"Continua con Google",
+"Mit Google fortfahren",
+"Googleで続行",
+"Continuar con Google",
+"Continuar com o Google",
+"المتابعة باستخدام Google"
+],
+"Enter your email address.": [
+"Saisissez votre adresse e-mail.",
+"Inserisci il tuo indirizzo email.",
+"Gib deine E-Mail-Adresse ein.",
+"メールアドレスを入力してください。",
+"Introduce tu correo electrónico.",
+"Digite seu e-mail.",
+"أدخل بريدك الإلكتروني."
+],
+"Your password needs at least 6 characters.": [
+"Votre mot de passe doit contenir au moins 6 caractères.",
+"La password deve avere almeno 6 caratteri.",
+"Dein Passwort braucht mindestens 6 Zeichen.",
+"パスワードは6文字以上にしてください。",
+"Tu contraseña necesita al menos 6 caracteres.",
+"Sua senha precisa de pelo menos 6 caracteres.",
+"يجب أن تتكوّن كلمة المرور من 6 أحرف على الأقل."
+],
+"Enter the name you want to appear on Whisly.": [
+"Saisissez le nom que vous voulez afficher sur Whisly.",
+"Inserisci il nome che vuoi mostrare su Whisly.",
+"Gib den Namen ein, der auf Whisly erscheinen soll.",
+"Whislyで表示する名前を入力してください。",
+"Introduce el nombre que quieres mostrar en Whisly.",
+"Digite o nome que você quer mostrar no Whisly.",
+"أدخل الاسم الذي تريد ظهوره على Whisly."
+],
+"Check your email to confirm your account, then sign in here.": [
+"Consultez vos e-mails pour confirmer votre compte, puis connectez-vous ici.",
+"Controlla l'email per confermare l'account, poi accedi qui.",
+"Bestätige dein Konto per E-Mail und melde dich dann hier an.",
+"メールでアカウントを確認してから、ここでログインしてください。",
+"Revisa tu correo para confirmar tu cuenta y luego inicia sesión aquí.",
+"Confira seu e-mail para confirmar a conta e depois entre aqui.",
+"تحقّق من بريدك لتأكيد حسابك ثم سجّل الدخول هنا."
+],
+"That email and password don't match a Whisly account.": [
+"Cet e-mail et ce mot de passe ne correspondent à aucun compte Whisly.",
+"Email e password non corrispondono a un account Whisly.",
+"E-Mail und Passwort passen zu keinem Whisly-Konto.",
+"メールアドレスとパスワードがWhislyアカウントと一致しません。",
+"Ese correo y contraseña no coinciden con una cuenta de Whisly.",
+"Esse e-mail e senha não correspondem a uma conta do Whisly.",
+"البريد وكلمة المرور لا يطابقان أي حساب على Whisly."
+],
+"This account couldn't be created. If you already have one, sign in instead.": [
+"Ce compte n'a pas pu être créé. Si vous en avez déjà un, connectez-vous.",
+"Impossibile creare l'account. Se ne hai già uno, accedi.",
+"Das Konto konnte nicht erstellt werden. Wenn du schon eins hast, melde dich an.",
+"アカウントを作成できませんでした。すでにお持ちの場合はログインしてください。",
+"No se pudo crear la cuenta. Si ya tienes una, inicia sesión.",
+"Não foi possível criar a conta. Se você já tem uma, entre.",
+"تعذّر إنشاء الحساب. إن كان لديك حساب، سجّل الدخول."
+],
+"Google sign-in didn't finish. Try again.": [
+"La connexion Google n'a pas abouti. Réessayez.",
+"L'accesso con Google non è riuscito. Riprova.",
+"Die Google-Anmeldung wurde nicht abgeschlossen. Versuche es erneut.",
+"Googleログインが完了しませんでした。もう一度お試しください。",
+"El inicio con Google no terminó. Inténtalo de nuevo.",
+"O login com o Google não foi concluído. Tente novamente.",
+"لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا."
+],
+"The same account as on whisly.online.": [
+"Le même compte que sur whisly.online.",
+"Lo stesso account di whisly.online.",
+"Dasselbe Konto wie auf whisly.online.",
+"whisly.onlineと同じアカウントです。",
+"La misma cuenta que en whisly.online.",
+"A mesma conta de whisly.online.",
+"الحساب نفسه المستخدم على whisly.online."
+],
+"Sign in": [
+"Se connecter",
+"Accedi",
+"Anmelden",
+"ログイン",
+"Iniciar sesión",
+"Entrar",
+"تسجيل الدخول"
+],
+"Create account": [
+"Créer un compte",
+"Crea account",
+"Konto erstellen",
+"アカウント作成",
+"Crear cuenta",
+"Criar conta",
+"إنشاء حساب"
+],
+"Name": [
+"Nom",
+"Nome",
+"Name",
+"名前",
+"Nombre",
+"Nome",
+"الاسم"
+],
+"Email": [
+"E-mail",
+"Email",
+"E-Mail",
+"メール",
+"Correo",
+"E-mail",
+"البريد الإلكتروني"
+],
+"Password": [
+"Mot de passe",
+"Password",
+"Passwort",
+"パスワード",
+"Contraseña",
+"Senha",
+"كلمة المرور"
+],
+"or": [
+"ou",
+"oppure",
+"oder",
+"または",
+"o",
+"ou",
+"أو"
+],
+"Terms and privacy": [
+"Conditions et confidentialité",
+"Termini e privacy",
+"Bedingungen und Datenschutz",
+"利用規約とプライバシー",
+"Términos y privacidad",
+"Termos e privacidade",
+"الشروط والخصوصية"
+],
+"Whisly's Terms of Service and Privacy Policy say how your account, your recordings and your data are handled. They are the same ones as on whisly.online.": [
+"Les Conditions d'utilisation et la Politique de confidentialité de Whisly expliquent comment votre compte, vos enregistrements et vos données sont traités. Ce sont les mêmes que sur whisly.online.",
+"I Termini di servizio e l'Informativa sulla privacy di Whisly spiegano come vengono gestiti il tuo account, le tue registrazioni e i tuoi dati. Sono gli stessi di whisly.online.",
+"Die Nutzungsbedingungen und die Datenschutzerklärung von Whisly regeln, wie mit deinem Konto, deinen Aufnahmen und deinen Daten umgegangen wird. Es sind dieselben wie auf whisly.online.",
+"Whislyの利用規約とプライバシーポリシーには、アカウント、録音、データの取り扱いが記載されています。whisly.onlineと同じ内容です。",
+"Los Términos del servicio y la Política de privacidad de Whisly explican cómo se tratan tu cuenta, tus grabaciones y tus datos. Son los mismos que en whisly.online.",
+"Os Termos de Serviço e a Política de Privacidade do Whisly explicam como sua conta, suas gravações e seus dados são tratados. São os mesmos de whisly.online.",
+"توضّح شروط الخدمة وسياسة الخصوصية في Whisly كيفية التعامل مع حسابك وتسجيلاتك وبياناتك. وهي نفسها الموجودة على whisly.online."
+],
+"Reporting": [
+"Signalement",
+"Segnalazioni",
+"Melden",
+"報告",
+"Denuncias",
+"Denúncias",
+"الإبلاغ"
+],
+"You can report a member or a problem at any time from the menu, or from a conversation. Every report goes to Whisly's owner for review.": [
+"Vous pouvez signaler un membre ou un problème à tout moment depuis le menu ou une conversation. Chaque signalement est examiné par le propriétaire de Whisly.",
+"Puoi segnalare un membro o un problema in qualsiasi momento dal menu o da una conversazione. Ogni segnalazione viene esaminata dal proprietario di Whisly.",
+"Du kannst jederzeit ein Mitglied oder ein Problem über das Menü oder aus einer Unterhaltung melden. Jede Meldung wird vom Inhaber von Whisly geprüft.",
+"メニューまたは会話から、いつでもメンバーや問題を報告できます。すべての報告はWhislyのオーナーが確認します。",
+"Puedes denunciar a un miembro o un problema en cualquier momento desde el menú o una conversación. Cada denuncia la revisa el propietario de Whisly.",
+"Você pode denunciar um membro ou um problema a qualquer momento pelo menu ou por uma conversa. Cada denúncia é analisada pelo proprietário do Whisly.",
+"يمكنك الإبلاغ عن عضو أو مشكلة في أي وقت من القائمة أو من محادثة. كل بلاغ يراجعه مالك Whisly."
+],
+"Blocking": [
+"Blocage",
+"Blocco",
+"Blockieren",
+"ブロック",
+"Bloqueo",
+"Bloqueio",
+"الحظر"
+],
+"You can block a member from a conversation. Once blocked, you and that member can no longer message each other.": [
+"Vous pouvez bloquer un membre depuis une conversation. Une fois bloqué, vous ne pouvez plus vous écrire.",
+"Puoi bloccare un membro da una conversazione. Una volta bloccato, non potrete più scrivervi.",
+"Du kannst ein Mitglied aus einer Unterhaltung heraus blockieren. Danach könnt ihr euch nicht mehr schreiben.",
+"会話からメンバーをブロックできます。ブロックすると、お互いにメッセージを送れなくなります。",
+"Puedes bloquear a un miembro desde una conversación. Una vez bloqueado, ya no podrán escribirse.",
+"Você pode bloquear um membro em uma conversa. Depois disso, vocês não poderão mais trocar mensagens.",
+"يمكنك حظر عضو من داخل محادثة. بعد الحظر لن تتمكّنا من مراسلة بعضكما."
+],
+"The terms couldn't be opened. Try again.": [
+"Impossible d'ouvrir les conditions. Réessayez.",
+"Impossibile aprire i termini. Riprova.",
+"Die Bedingungen konnten nicht geöffnet werden. Versuche es erneut.",
+"利用規約を開けませんでした。もう一度お試しください。",
+"No se pudieron abrir los términos. Inténtalo de nuevo.",
+"Não foi possível abrir os termos. Tente novamente.",
+"تعذّر فتح الشروط. حاول مجددًا."
+],
+"Your choice couldn't be saved. Try again.": [
+"Votre choix n'a pas pu être enregistré. Réessayez.",
+"Impossibile salvare la tua scelta. Riprova.",
+"Deine Auswahl konnte nicht gespeichert werden. Versuche es erneut.",
+"選択を保存できませんでした。もう一度お試しください。",
+"No se pudo guardar tu elección. Inténtalo de nuevo.",
+"Não foi possível salvar sua escolha. Tente novamente.",
+"تعذّر حفظ اختيارك. حاول مجددًا."
+],
+"Whisly needs your agreement to continue.": [
+"Whisly a besoin de votre accord pour continuer.",
+"Whisly ha bisogno del tuo consenso per continuare.",
+"Whisly braucht deine Zustimmung, um fortzufahren.",
+"続行するには同意が必要です。",
+"Whisly necesita tu aceptación para continuar.",
+"O Whisly precisa do seu aceite para continuar.",
+"يحتاج Whisly إلى موافقتك للمتابعة."
+],
+"Before you start": [
+"Avant de commencer",
+"Prima di iniziare",
+"Bevor du loslegst",
+"はじめる前に",
+"Antes de empezar",
+"Antes de começar",
+"قبل أن تبدأ"
+],
+"Whisly is a place for real voices. Here is what you agree to, and how to speak up when something is wrong.": [
+"Whisly est un lieu pour de vraies voix. Voici ce que vous acceptez et comment réagir quand quelque chose ne va pas.",
+"Whisly è un luogo per voci vere. Ecco cosa accetti e come farti sentire quando qualcosa non va.",
+"Whisly ist ein Ort für echte Stimmen. Hier steht, womit du einverstanden bist und wie du dich meldest, wenn etwas nicht stimmt.",
+"Whislyは本物の声のための場所です。同意いただく内容と、問題があるときの伝え方をご案内します。",
+"Whisly es un lugar para voces reales. Esto es lo que aceptas y cómo avisar cuando algo va mal.",
+"O Whisly é um lugar para vozes reais. Veja com o que você concorda e como avisar quando algo estiver errado.",
+"Whisly مكان للأصوات الحقيقية. إليك ما توافق عليه وكيف تُبلّغ عند وجود خطأ."
+],
+"Read the full terms and privacy policy": [
+"Lire les conditions et la politique de confidentialité",
+"Leggi i termini completi e l'informativa sulla privacy",
+"Vollständige Bedingungen und Datenschutzerklärung lesen",
+"利用規約とプライバシーポリシーの全文を読む",
+"Leer los términos y la política de privacidad completos",
+"Ler os termos e a política de privacidade completos",
+"اقرأ الشروط وسياسة الخصوصية كاملة"
+],
+"Agree and continue": [
+"Accepter et continuer",
+"Accetta e continua",
+"Zustimmen und fortfahren",
+"同意して続行",
+"Aceptar y continuar",
+"Concordar e continuar",
+"أوافق وأتابع"
+],
+"Decline": [
+"Refuser",
+"Rifiuta",
+"Ablehnen",
+"同意しない",
+"Rechazar",
+"Recusar",
+"أرفض"
+],
+"Your comment wasn't posted. Try again.": [
+"Votre commentaire n'a pas été publié. Réessayez.",
+"Il commento non è stato pubblicato. Riprova.",
+"Dein Kommentar wurde nicht gepostet. Versuche es erneut.",
+"コメントを投稿できませんでした。もう一度お試しください。",
+"Tu comentario no se publicó. Inténtalo de nuevo.",
+"Seu comentário não foi publicado. Tente novamente.",
+"لم يُنشر تعليقك. حاول مجددًا."
+],
+"Couldn't delete the comment. Try again.": [
+"Impossible de supprimer le commentaire. Réessayez.",
+"Impossibile eliminare il commento. Riprova.",
+"Der Kommentar konnte nicht gelöscht werden. Versuche es erneut.",
+"コメントを削除できませんでした。もう一度お試しください。",
+"No se pudo eliminar el comentario. Inténtalo de nuevo.",
+"Não foi possível excluir o comentário. Tente novamente.",
+"تعذّر حذف التعليق. حاول مجددًا."
+],
+"No comments yet. Be the first to say what this story meant to you.": [
+"Pas encore de commentaires. Soyez le premier à dire ce que cette histoire vous a apporté.",
+"Ancora nessun commento. Sii il primo a dire cosa ti ha lasciato questa storia.",
+"Noch keine Kommentare. Sag als Erster, was dir diese Geschichte bedeutet hat.",
+"コメントはまだありません。このストーリーの感想を最初に伝えましょう。",
+"Aún no hay comentarios. Sé el primero en decir qué significó esta historia para ti.",
+"Ainda não há comentários. Seja o primeiro a dizer o que esta história significou para você.",
+"لا توجد تعليقات بعد. كن أول من يقول ماذا عنت له هذه القصة."
+],
+"Delete": [
+"Supprimer",
+"Elimina",
+"Löschen",
+"削除",
+"Eliminar",
+"Excluir",
+"حذف"
+],
+"Reply": [
+"Répondre",
+"Rispondi",
+"Antworten",
+"返信",
+"Responder",
+"Responder",
+"رد"
+],
+"Add a comment": [
+"Ajouter un commentaire",
+"Aggiungi un commento",
+"Kommentar hinzufügen",
+"コメントを追加",
+"Añadir un comentario",
+"Adicionar um comentário",
+"أضف تعليقًا"
+],
+"Post": [
+"Publier",
+"Pubblica",
+"Posten",
+"投稿",
+"Publicar",
+"Publicar",
+"نشر"
+],
+"You aren't following anyone yet.": [
+"Vous ne suivez encore personne.",
+"Non segui ancora nessuno.",
+"Du folgst noch niemandem.",
+"まだ誰もフォローしていません。",
+"Aún no sigues a nadie.",
+"Você ainda não segue ninguém.",
+"لا تتابع أحدًا بعد."
+],
+"No followers yet. Publishing a story is the best way to be found.": [
+"Pas encore d'abonnés. Publier une histoire est le meilleur moyen de se faire connaître.",
+"Ancora nessun follower. Pubblicare una storia è il modo migliore per farsi trovare.",
+"Noch keine Follower. Eine Geschichte zu veröffentlichen ist der beste Weg, gefunden zu werden.",
+"フォロワーはまだいません。ストーリーを公開するのが見つけてもらう一番の方法です。",
+"Aún no tienes seguidores. Publicar una historia es la mejor forma de que te encuentren.",
+"Ainda sem seguidores. Publicar uma história é a melhor forma de ser encontrado.",
+"لا يوجد متابعون بعد. نشر قصة هو أفضل طريقة ليعثر عليك الناس."
+],
+"Getting things ready…": [
+"Préparation…",
+"Preparazione…",
+"Wird vorbereitet…",
+"準備中…",
+"Preparando todo…",
+"Preparando tudo…",
+"جارٍ التجهيز…"
+],
+"Member blocked": [
+"Membre bloqué",
+"Membro bloccato",
+"Mitglied blockiert",
+"メンバーをブロックしました",
+"Miembro bloqueado",
+"Membro bloqueado",
+"تم حظر العضو"
+],
+"Member unblocked": [
+"Membre débloqué",
+"Membro sbloccato",
+"Blockierung aufgehoben",
+"ブロックを解除しました",
+"Miembro desbloqueado",
+"Membro desbloqueado",
+"تم إلغاء حظر العضو"
+],
+"Open my profile": [
+"Ouvrir mon profil",
+"Apri il mio profilo",
+"Mein Profil öffnen",
+"自分のプロフィールを開く",
+"Abrir mi perfil",
+"Abrir meu perfil",
+"افتح ملفي الشخصي"
+],
+"Unblock": [
+"Débloquer",
+"Sblocca",
+"Blockierung aufheben",
+"ブロック解除",
+"Desbloquear",
+"Desbloquear",
+"إلغاء الحظر"
+],
+"Message": [
+"Message",
+"Messaggio",
+"Nachricht",
+"メッセージ",
+"Mensaje",
+"Mensagem",
+"رسالة"
+],
+"More": [
+"Plus",
+"Altro",
+"Mehr",
+"その他",
+"Más",
+"Mais",
+"المزيد"
+],
+"This member isn't open to new followers from your country.": [
+"Ce membre n'accepte pas de nouveaux abonnés de votre pays.",
+"Questo membro non accetta nuovi follower dal tuo paese.",
+"Dieses Mitglied nimmt keine neuen Follower aus deinem Land an.",
+"このメンバーはあなたの国からの新しいフォロワーを受け付けていません。",
+"Este miembro no acepta nuevos seguidores de tu país.",
+"Este membro não aceita novos seguidores do seu país.",
+"هذا العضو لا يقبل متابعين جددًا من بلدك."
+],
+"You blocked this member, so their stories and messages are hidden.": [
+"Vous avez bloqué ce membre : ses histoires et messages sont masqués.",
+"Hai bloccato questo membro, quindi le sue storie e i suoi messaggi sono nascosti.",
+"Du hast dieses Mitglied blockiert, daher sind seine Geschichten und Nachrichten ausgeblendet.",
+"このメンバーをブロックしたため、ストーリーとメッセージは非表示です。",
+"Bloqueaste a este miembro, así que sus historias y mensajes están ocultos.",
+"Você bloqueou este membro, então as histórias e mensagens dele estão ocultas.",
+"لقد حظرت هذا العضو، لذا قصصه ورسائله مخفية."
+],
+"No stories you can hear from this member yet.": [
+"Aucune histoire de ce membre à écouter pour l'instant.",
+"Ancora nessuna storia da ascoltare di questo membro.",
+"Noch keine Geschichten von diesem Mitglied, die du hören kannst.",
+"このメンバーの聞けるストーリーはまだありません。",
+"Aún no hay historias de este miembro que puedas escuchar.",
+"Ainda não há histórias deste membro que você possa ouvir.",
+"لا توجد قصص يمكنك سماعها من هذا العضو بعد."
+],
+"Report member": [
+"Signaler le membre",
+"Segnala il membro",
+"Mitglied melden",
+"メンバーを報告",
+"Denunciar miembro",
+"Denunciar membro",
+"الإبلاغ عن العضو"
+],
+"Block member": [
+"Bloquer le membre",
+"Blocca il membro",
+"Mitglied blockieren",
+"メンバーをブロック",
+"Bloquear miembro",
+"Bloquear membro",
+"حظر العضو"
+],
+"the story \"{title}\"": [
+"l'histoire « {title} »",
+"la storia \"{title}\"",
+"die Geschichte „{title}“",
+"ストーリー「{title}」",
+"la historia \"{title}\"",
+"a história \"{title}\"",
+"القصة \"{title}\""
+],
+"this member": [
+"ce membre",
+"questo membro",
+"dieses Mitglied",
+"このメンバー",
+"este miembro",
+"este membro",
+"هذا العضو"
+],
+"Say what happened so it can be reviewed.": [
+"Décrivez ce qui s'est passé pour que ce soit examiné.",
+"Racconta cos'è successo così può essere esaminato.",
+"Beschreibe, was passiert ist, damit es geprüft werden kann.",
+"確認できるよう、何があったかを書いてください。",
+"Cuenta qué pasó para que pueda revisarse.",
+"Conte o que aconteceu para que possa ser analisado.",
+"اكتب ما حدث ليتم مراجعته."
+],
+"Report sent. Thank you.": [
+"Signalement envoyé. Merci.",
+"Segnalazione inviata. Grazie.",
+"Meldung gesendet. Danke.",
+"報告を送信しました。ありがとうございます。",
+"Denuncia enviada. Gracias.",
+"Denúncia enviada. Obrigado.",
+"تم إرسال البلاغ. شكرًا لك."
+],
+"Your report wasn't sent. Check your connection and try again.": [
+"Votre signalement n'a pas été envoyé. Vérifiez votre connexion et réessayez.",
+"La segnalazione non è stata inviata. Controlla la connessione e riprova.",
+"Deine Meldung wurde nicht gesendet. Prüfe deine Verbindung und versuche es erneut.",
+"報告を送信できませんでした。接続を確認して、もう一度お試しください。",
+"Tu denuncia no se envió. Revisa tu conexión e inténtalo de nuevo.",
+"Sua denúncia não foi enviada. Verifique a conexão e tente novamente.",
+"لم يُرسل بلاغك. تحقّق من اتصالك وحاول مجددًا."
+],
+"Report": [
+"Signaler",
+"Segnala",
+"Melden",
+"報告",
+"Denunciar",
+"Denunciar",
+"إبلاغ"
+],
+"Report a problem": [
+"Signaler un problème",
+"Segnala un problema",
+"Problem melden",
+"問題を報告",
+"Informar de un problema",
+"Relatar um problema",
+"الإبلاغ عن مشكلة"
+],
+"You're reporting {about}. ": [
+"Vous signalez {about}. ",
+"Stai segnalando {about}. ",
+"Du meldest {about}. ",
+"{about}を報告します。",
+"Estás denunciando {about}. ",
+"Você está denunciando {about}. ",
+"أنت تُبلّغ عن {about}. "
+],
+"Every report goes to Whisly's owner for review. The person you report isn't told who sent it.": [
+"Chaque signalement est examiné par le propriétaire de Whisly. La personne signalée ne sait pas qui l'a envoyé.",
+"Ogni segnalazione viene esaminata dal proprietario di Whisly. La persona segnalata non sa chi l'ha inviata.",
+"Jede Meldung wird vom Inhaber von Whisly geprüft. Die gemeldete Person erfährt nicht, wer sie gesendet hat.",
+"すべての報告はWhislyのオーナーが確認します。報告された相手に送信者は知らされません。",
+"Cada denuncia la revisa el propietario de Whisly. La persona denunciada no sabe quién la envió.",
+"Cada denúncia é analisada pelo proprietário do Whisly. A pessoa denunciada não fica sabendo quem enviou.",
+"كل بلاغ يراجعه مالك Whisly. لا يُخبَر الشخص المُبلَّغ عنه بمن أرسل البلاغ."
+],
+"What is wrong with it?": [
+"Quel est le problème ?",
+"Cosa c'è che non va?",
+"Was stimmt damit nicht?",
+"どこに問題がありますか？",
+"¿Qué tiene de malo?",
+"O que há de errado?",
+"ما المشكلة؟"
+],
+"What went wrong?": [
+"Que s'est-il passé ?",
+"Cosa è andato storto?",
+"Was ist schiefgelaufen?",
+"何が起きましたか？",
+"¿Qué salió mal?",
+"O que deu errado?",
+"ما الذي حدث؟"
+],
+"Details": [
+"Détails",
+"Dettagli",
+"Details",
+"詳細",
+"Detalles",
+"Detalhes",
+"التفاصيل"
+],
+"Sending…": [
+"Envoi…",
+"Invio…",
+"Wird gesendet…",
+"送信中…",
+"Enviando…",
+"Enviando…",
+"جارٍ الإرسال…"
+],
+"Send report": [
+"Envoyer le signalement",
+"Invia segnalazione",
+"Meldung senden",
+"報告を送信",
+"Enviar denuncia",
+"Enviar denúncia",
+"إرسال البلاغ"
+],
+"Your message wasn't sent. Try again.": [
+"Votre message n'a pas été envoyé. Réessayez.",
+"Il messaggio non è stato inviato. Riprova.",
+"Deine Nachricht wurde nicht gesendet. Versuche es erneut.",
+"メッセージを送信できませんでした。もう一度お試しください。",
+"Tu mensaje no se envió. Inténtalo de nuevo.",
+"Sua mensagem não foi enviada. Tente novamente.",
+"لم تُرسل رسالتك. حاول مجددًا."
+],
+"Conversation": [
+"Conversation",
+"Conversazione",
+"Unterhaltung",
+"会話",
+"Conversación",
+"Conversa",
+"محادثة"
+],
+"Say hello — your messages stay between the two of you.": [
+"Dites bonjour — vos messages restent entre vous deux.",
+"Saluta — i vostri messaggi restano tra voi due.",
+"Sag Hallo — eure Nachrichten bleiben unter euch.",
+"あいさつしてみましょう。メッセージは二人だけのものです。",
+"Saluda — sus mensajes quedan entre ustedes dos.",
+"Diga olá — as mensagens ficam só entre vocês dois.",
+"قل مرحبًا — رسائلكما تبقى بينكما فقط."
+],
+"You blocked this member. Unblock them in Settings to write again.": [
+"Vous avez bloqué ce membre. Débloquez-le dans les réglages pour lui écrire.",
+"Hai bloccato questo membro. Sbloccalo nelle impostazioni per scrivergli di nuovo.",
+"Du hast dieses Mitglied blockiert. Hebe die Blockierung in den Einstellungen auf, um wieder zu schreiben.",
+"このメンバーをブロックしています。設定でブロックを解除すると再び送信できます。",
+"Bloqueaste a este miembro. Desbloquéalo en Ajustes para volver a escribirle.",
+"Você bloqueou este membro. Desbloqueie nos Ajustes para escrever de novo.",
+"لقد حظرت هذا العضو. ألغِ الحظر من الإعدادات لتراسله مجددًا."
+],
+"Send": [
+"Envoyer",
+"Invia",
+"Senden",
+"送信",
+"Enviar",
+"Enviar",
+"إرسال"
+],
+"Balance": [
+"Solde",
+"Saldo",
+"Guthaben",
+"残高",
+"Saldo",
+"Saldo",
+"الرصيد"
+],
+"Whisly credits": [
+"Crédits Whisly",
+"Crediti Whisly",
+"Whisly-Credits",
+"Whislyクレジット",
+"Créditos Whisly",
+"Créditos Whisly",
+"رصيد Whisly"
+],
+"{n} received as gifts · 1 credit = US$1": [
+"{n} reçus en cadeau · 1 crédit = 1 $ US",
+"{n} ricevuti in regalo · 1 credito = 1 US$",
+"{n} als Geschenk erhalten · 1 Credit = 1 US$",
+"ギフト受取 {n} · 1クレジット = US$1",
+"{n} recibidos como regalo · 1 crédito = US$1",
+"{n} recebidos como presente · 1 crédito = US$1",
+"{n} مستلمة كهدايا · 1 رصيد = 1 دولار أمريكي"
+],
+"Membership: {level}, until {date}. ": [
+"Abonnement : {level}, jusqu'au {date}. ",
+"Abbonamento: {level}, fino al {date}. ",
+"Mitgliedschaft: {level}, bis {date}. ",
+"メンバーシップ: {level}（{date}まで）。",
+"Membresía: {level}, hasta el {date}. ",
+"Assinatura: {level}, até {date}. ",
+"العضوية: {level}، حتى {date}. "
+],
+"Buying credits, memberships and sending gifts are coming soon. Your balance and history are kept and are the same as on whisly.online.": [
+"L'achat de crédits, les abonnements et l'envoi de cadeaux arrivent bientôt. Votre solde et votre historique sont conservés et sont les mêmes que sur whisly.online.",
+"L'acquisto di crediti, gli abbonamenti e l'invio di regali arriveranno presto. Saldo e cronologia sono conservati e sono gli stessi di whisly.online.",
+"Credits kaufen, Mitgliedschaften und Geschenke senden kommen bald. Dein Guthaben und dein Verlauf bleiben erhalten und sind dieselben wie auf whisly.online.",
+"クレジットの購入、メンバーシップ、ギフトの送信は近日公開です。残高と履歴は保持され、whisly.onlineと同じです。",
+"La compra de créditos, las membresías y el envío de regalos llegarán pronto. Tu saldo e historial se conservan y son los mismos que en whisly.online.",
+"A compra de créditos, as assinaturas e o envio de presentes chegam em breve. Seu saldo e histórico são mantidos e são os mesmos de whisly.online.",
+"شراء الرصيد والعضويات وإرسال الهدايا قريبًا. رصيدك وسجلّك محفوظان وهما نفسهما على whisly.online."
+],
+"History": [
+"Historique",
+"Cronologia",
+"Verlauf",
+"履歴",
+"Historial",
+"Histórico",
+"السجل"
+],
+"No credits sent or received yet.": [
+"Aucun crédit envoyé ou reçu pour l'instant.",
+"Ancora nessun credito inviato o ricevuto.",
+"Noch keine Credits gesendet oder erhalten.",
+"送受信したクレジットはまだありません。",
+"Aún no hay créditos enviados ni recibidos.",
+"Ainda não há créditos enviados ou recebidos.",
+"لم يُرسل أو يُستلم أي رصيد بعد."
+],
+"From {name}": [
+"De {name}",
+"Da {name}",
+"Von {name}",
+"{name}から",
+"De {name}",
+"De {name}",
+"من {name}"
+],
+"To {name}": [
+"À {name}",
+"A {name}",
+"An {name}",
+"{name}へ",
+"Para {name}",
+"Para {name}",
+"إلى {name}"
+],
+"Oops!": [
+"Oups !",
+"Ops!",
+"Hoppla!",
+"おっと！",
+"¡Ups!",
+"Ops!",
+"عذرًا!"
+],
+"Screen not found": [
+"Écran introuvable",
+"Schermata non trovata",
+"Bildschirm nicht gefunden",
+"画面が見つかりません",
+"Pantalla no encontrada",
+"Tela não encontrada",
+"الشاشة غير موجودة"
+],
+"Go to home screen": [
+"Aller à l'accueil",
+"Vai alla home",
+"Zur Startseite",
+"ホームへ移動",
+"Ir al inicio",
+"Ir para o início",
+"الذهاب إلى الرئيسية"
+],
+"Your account couldn't be deleted. Try again.": [
+"Votre compte n'a pas pu être supprimé. Réessayez.",
+"Impossibile eliminare l'account. Riprova.",
+"Dein Konto konnte nicht gelöscht werden. Versuche es erneut.",
+"アカウントを削除できませんでした。もう一度お試しください。",
+"No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+"Não foi possível excluir sua conta. Tente novamente.",
+"تعذّر حذف حسابك. حاول مجددًا."
+],
+"The page couldn't be opened. Check your connection.": [
+"Impossible d'ouvrir la page. Vérifiez votre connexion.",
+"Impossibile aprire la pagina. Controlla la connessione.",
+"Die Seite konnte nicht geöffnet werden. Prüfe deine Verbindung.",
+"ページを開けませんでした。接続を確認してください。",
+"No se pudo abrir la página. Revisa tu conexión.",
+"Não foi possível abrir a página. Verifique a conexão.",
+"تعذّر فتح الصفحة. تحقّق من اتصالك."
+],
+"Couldn't unblock. Try again.": [
+"Impossible de débloquer. Réessayez.",
+"Impossibile sbloccare. Riprova.",
+"Blockierung konnte nicht aufgehoben werden. Versuche es erneut.",
+"ブロックを解除できませんでした。もう一度お試しください。",
+"No se pudo desbloquear. Inténtalo de nuevo.",
+"Não foi possível desbloquear. Tente novamente.",
+"تعذّر إلغاء الحظر. حاول مجددًا."
+],
+"Menu and settings": [
+"Menu et réglages",
+"Menu e impostazioni",
+"Menü und Einstellungen",
+"メニューと設定",
+"Menú y ajustes",
+"Menu e ajustes",
+"القائمة والإعدادات"
+],
+"Account": [
+"Compte",
+"Account",
+"Konto",
+"アカウント",
+"Cuenta",
+"Conta",
+"الحساب"
+],
+"Signed in as": [
+"Connecté en tant que",
+"Accesso come",
+"Angemeldet als",
+"ログイン中",
+"Sesión iniciada como",
+"Conectado como",
+"مسجّل الدخول باسم"
+],
+"Preferences": [
+"Préférences",
+"Preferenze",
+"Einstellungen",
+"環境設定",
+"Preferencias",
+"Preferências",
+"التفضيلات"
+],
+"Country": [
+"Pays",
+"Paese",
+"Land",
+"国",
+"País",
+"País",
+"البلد"
+],
+"Safety": [
+"Sécurité",
+"Sicurezza",
+"Sicherheit",
+"安全",
+"Seguridad",
+"Segurança",
+"الأمان"
+],
+"Blocked": [
+"Bloqué",
+"Bloccato",
+"Blockiert",
+"ブロック中",
+"Bloqueado",
+"Bloqueado",
+"محظور"
+],
+"About Whisly": [
+"À propos de Whisly",
+"Informazioni su Whisly",
+"Über Whisly",
+"Whislyについて",
+"Acerca de Whisly",
+"Sobre o Whisly",
+"حول Whisly"
+],
+"Sign out": [
+"Se déconnecter",
+"Esci",
+"Abmelden",
+"ログアウト",
+"Cerrar sesión",
+"Sair",
+"تسجيل الخروج"
+],
+"Delete account": [
+"Supprimer le compte",
+"Elimina account",
+"Konto löschen",
+"アカウントを削除",
+"Eliminar cuenta",
+"Excluir conta",
+"حذف الحساب"
+],
+"Delete your account, stories and messages for good? This can't be undone.": [
+"Supprimer définitivement votre compte, vos histoires et vos messages ? Cette action est irréversible.",
+"Eliminare definitivamente account, storie e messaggi? Non si può annullare.",
+"Konto, Geschichten und Nachrichten endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+"アカウント、ストーリー、メッセージを完全に削除しますか？元に戻せません。",
+"¿Eliminar tu cuenta, historias y mensajes para siempre? No se puede deshacer.",
+"Excluir sua conta, histórias e mensagens para sempre? Isso não pode ser desfeito.",
+"حذف حسابك وقصصك ورسائلك نهائيًا؟ لا يمكن التراجع عن ذلك."
+],
+"Delete my account": [
+"Supprimer mon compte",
+"Elimina il mio account",
+"Mein Konto löschen",
+"アカウントを削除する",
+"Eliminar mi cuenta",
+"Excluir minha conta",
+"احذف حسابي"
+],
+"Keep my account": [
+"Garder mon compte",
+"Mantieni il mio account",
+"Mein Konto behalten",
+"アカウントを残す",
+"Conservar mi cuenta",
+"Manter minha conta",
+"الإبقاء على حسابي"
+],
+"Every Voice Has a Story.": [
+"Chaque voix a une histoire.",
+"Ogni voce ha una storia.",
+"Jede Stimme hat eine Geschichte.",
+"すべての声に物語がある。",
+"Cada voz tiene una historia.",
+"Toda voz tem uma história.",
+"لكل صوت قصة."
+],
+"Whisly is a place to tell a true story in your own voice, in up to three minutes, and to hear real stories from people in your country. Listen. Share. Connect.": [
+"Whisly est un lieu pour raconter une histoire vraie avec votre propre voix, en trois minutes maximum, et écouter de vraies histoires de personnes de votre pays. Écoutez. Partagez. Connectez-vous.",
+"Whisly è un luogo dove raccontare una storia vera con la tua voce, in tre minuti al massimo, e ascoltare storie vere di persone del tuo paese. Ascolta. Condividi. Connettiti.",
+"Whisly ist ein Ort, um eine wahre Geschichte mit deiner eigenen Stimme in bis zu drei Minuten zu erzählen und echte Geschichten von Menschen aus deinem Land zu hören. Zuhören. Teilen. Verbinden.",
+"Whislyは、あなた自身の声で本当の物語を最大3分で語り、あなたの国の人々の本当の物語を聞く場所です。聞く。共有する。つながる。",
+"Whisly es un lugar para contar una historia real con tu propia voz, en hasta tres minutos, y escuchar historias reales de personas de tu país. Escucha. Comparte. Conecta.",
+"O Whisly é um lugar para contar uma história verdadeira com a sua própria voz, em até três minutos, e ouvir histórias reais de pessoas do seu país. Ouça. Compartilhe. Conecte-se.",
+"Whisly مكان تحكي فيه قصة حقيقية بصوتك في ثلاث دقائق كحد أقصى، وتستمع إلى قصص حقيقية من أشخاص في بلدك. استمع. شارك. تواصل."
+],
+"Whisly was founded by Bensaha S. A. (BSA), its sole owner. Your account, stories and messages here are the same as on whisly.online.": [
+"Whisly a été fondé par Bensaha S. A. (BSA), son unique propriétaire. Votre compte, vos histoires et vos messages ici sont les mêmes que sur whisly.online.",
+"Whisly è stato fondato da Bensaha S. A. (BSA), suo unico proprietario. Il tuo account, le tue storie e i tuoi messaggi qui sono gli stessi di whisly.online.",
+"Whisly wurde von Bensaha S. A. (BSA), dem alleinigen Inhaber, gegründet. Dein Konto, deine Geschichten und Nachrichten hier sind dieselben wie auf whisly.online.",
+"WhislyはBensaha S. A.（BSA）が創設し、単独で所有しています。ここでのアカウント、ストーリー、メッセージはwhisly.onlineと同じです。",
+"Whisly fue fundado por Bensaha S. A. (BSA), su único propietario. Tu cuenta, historias y mensajes aquí son los mismos que en whisly.online.",
+"O Whisly foi fundado por Bensaha S. A. (BSA), seu único proprietário. Sua conta, histórias e mensagens aqui são as mesmas de whisly.online.",
+"أسّس Whisly بن ساحة س. أ. (BSA)، مالكه الوحيد. حسابك وقصصك ورسائلك هنا هي نفسها على whisly.online."
+],
+"Visit website": [
+"Visiter le site",
+"Visita il sito",
+"Website besuchen",
+"ウェブサイトを開く",
+"Visitar el sitio web",
+"Visitar o site",
+"زيارة الموقع"
+],
+"Contact": [
+"Contact",
+"Contatto",
+"Kontakt",
+"お問い合わせ",
+"Contacto",
+"Contato",
+"تواصل معنا"
+],
+"Write to {email}": [
+"Écrivez à {email}",
+"Scrivi a {email}",
+"Schreibe an {email}",
+"{email} までご連絡ください",
+"Escribe a {email}",
+"Escreva para {email}",
+"راسلنا على {email}"
+],
+"Country set to {name}": [
+"Pays défini : {name}",
+"Paese impostato: {name}",
+"Land festgelegt: {name}",
+"国を{name}に設定しました",
+"País establecido: {name}",
+"País definido: {name}",
+"تم تعيين البلد: {name}"
+],
+"Your country couldn't be saved. Try again.": [
+"Votre pays n'a pas pu être enregistré. Réessayez.",
+"Impossibile salvare il paese. Riprova.",
+"Dein Land konnte nicht gespeichert werden. Versuche es erneut.",
+"国を保存できませんでした。もう一度お試しください。",
+"No se pudo guardar tu país. Inténtalo de nuevo.",
+"Não foi possível salvar seu país. Tente novamente.",
+"تعذّر حفظ بلدك. حاول مجددًا."
+],
+"Your feed, search and suggestions show people and stories from this country. New stories you publish are filed under it.": [
+"Votre fil, la recherche et les suggestions montrent les personnes et histoires de ce pays. Vos nouvelles histoires y sont classées.",
+"Il feed, la ricerca e i suggerimenti mostrano persone e storie di questo paese. Le nuove storie che pubblichi vi vengono archiviate.",
+"Dein Feed, die Suche und Vorschläge zeigen Personen und Geschichten aus diesem Land. Neue Geschichten von dir werden dort eingeordnet.",
+"フィード、検索、おすすめにはこの国の人とストーリーが表示されます。新しく公開するストーリーもこの国に分類されます。",
+"Tu feed, la búsqueda y las sugerencias muestran personas e historias de este país. Las nuevas historias que publiques se guardan en él.",
+"Seu feed, a busca e as sugestões mostram pessoas e histórias deste país. As novas histórias que você publicar ficam nele.",
+"تعرض صفحتك والبحث والاقتراحات أشخاصًا وقصصًا من هذا البلد. وتُصنَّف قصصك الجديدة ضمنه."
+],
+"Search countries": [
+"Rechercher un pays",
+"Cerca paesi",
+"Länder suchen",
+"国を検索",
+"Buscar países",
+"Buscar países",
+"ابحث عن بلد"
+],
+"Current": [
+"Actuel",
+"Attuale",
+"Aktuell",
+"現在",
+"Actual",
+"Atual",
+"الحالي"
+],
+"No country matches \"{q}\".": [
+"Aucun pays ne correspond à « {q} ».",
+"Nessun paese corrisponde a \"{q}\".",
+"Kein Land passt zu „{q}“.",
+"「{q}」に一致する国はありません。",
+"Ningún país coincide con \"{q}\".",
+"Nenhum país corresponde a \"{q}\".",
+"لا يوجد بلد يطابق \"{q}\"."
+],
+"Whisly remembers your choice on this phone.": [
+"Whisly mémorise votre choix sur ce téléphone.",
+"Whisly ricorda la tua scelta su questo telefono.",
+"Whisly merkt sich deine Auswahl auf diesem Telefon.",
+"選択した言語はこの端末に保存されます。",
+"Whisly recuerda tu elección en este teléfono.",
+"O Whisly lembra sua escolha neste telefone.",
+"يتذكّر Whisly اختيارك على هذا الهاتف."
+],
+"Profile picture": [
+"Photo de profil",
+"Foto del profilo",
+"Profilbild",
+"プロフィール写真",
+"Foto de perfil",
+"Foto do perfil",
+"صورة الملف الشخصي"
+],
+"Upload a photo": [
+"Importer une photo",
+"Carica una foto",
+"Foto hochladen",
+"写真をアップロード",
+"Subir una foto",
+"Enviar uma foto",
+"رفع صورة"
+],
+"Or choose an avatar": [
+"Ou choisissez un avatar",
+"Oppure scegli un avatar",
+"Oder wähle einen Avatar",
+"またはアバターを選ぶ",
+"O elige un avatar",
+"Ou escolha um avatar",
+"أو اختر صورة رمزية"
+],
+"Remove picture": [
+"Supprimer la photo",
+"Rimuovi foto",
+"Bild entfernen",
+"写真を削除",
+"Quitar foto",
+"Remover foto",
+"إزالة الصورة"
+],
+"First name": [
+"Prénom",
+"Nome",
+"Vorname",
+"名",
+"Nombre",
+"Nome",
+"الاسم الأول"
+],
+"Last name": [
+"Nom de famille",
+"Cognome",
+"Nachname",
+"姓",
+"Apellido",
+"Sobrenome",
+"اسم العائلة"
+],
+"About me": [
+"À propos de moi",
+"Su di me",
+"Über mich",
+"自己紹介",
+"Sobre mí",
+"Sobre mim",
+"نبذة عني"
+],
+"A few words listeners will see": [
+"Quelques mots que les auditeurs verront",
+"Qualche parola che vedrà chi ascolta",
+"Ein paar Worte, die Zuhörer sehen",
+"リスナーに表示されるひとこと",
+"Unas palabras que verán quienes te escuchan",
+"Algumas palavras que os ouvintes verão",
+"كلمات قليلة يراها المستمعون"
+],
+"City": [
+"Ville",
+"Città",
+"Stadt",
+"都市",
+"Ciudad",
+"Cidade",
+"المدينة"
+],
+"Gender": [
+"Genre",
+"Genere",
+"Geschlecht",
+"性別",
+"Género",
+"Gênero",
+"الجنس"
+],
+"Not set": [
+"Non défini",
+"Non impostato",
+"Nicht angegeben",
+"未設定",
+"Sin indicar",
+"Não informado",
+"غير محدد"
+],
+"Female": [
+"Femme",
+"Donna",
+"Weiblich",
+"女性",
+"Mujer",
+"Feminino",
+"أنثى"
+],
+"Male": [
+"Homme",
+"Uomo",
+"Männlich",
+"男性",
+"Hombre",
+"Masculino",
+"ذكر"
+],
+"Prefer not to say": [
+"Je préfère ne pas le dire",
+"Preferisco non dirlo",
+"Keine Angabe",
+"回答しない",
+"Prefiero no decirlo",
+"Prefiro não dizer",
+"أفضّل عدم الإفصاح"
+],
+"Show my gender on my profile": [
+"Afficher mon genre sur mon profil",
+"Mostra il mio genere sul profilo",
+"Mein Geschlecht im Profil zeigen",
+"プロフィールに性別を表示",
+"Mostrar mi género en mi perfil",
+"Mostrar meu gênero no perfil",
+"إظهار جنسي في ملفي الشخصي"
+],
+"Date of birth": [
+"Date de naissance",
+"Data di nascita",
+"Geburtsdatum",
+"生年月日",
+"Fecha de nacimiento",
+"Data de nascimento",
+"تاريخ الميلاد"
+],
+"Add date of birth": [
+"Ajouter la date de naissance",
+"Aggiungi data di nascita",
+"Geburtsdatum hinzufügen",
+"生年月日を追加",
+"Añadir fecha de nacimiento",
+"Adicionar data de nascimento",
+"إضافة تاريخ الميلاد"
+],
+"Remove date of birth": [
+"Supprimer la date de naissance",
+"Rimuovi data di nascita",
+"Geburtsdatum entfernen",
+"生年月日を削除",
+"Quitar fecha de nacimiento",
+"Remover data de nascimento",
+"إزالة تاريخ الميلاد"
+],
+"Age: {n}": [
+"Âge : {n}",
+"Età: {n}",
+"Alter: {n}",
+"年齢: {n}",
+"Edad: {n}",
+"Idade: {n}",
+"العمر: {n}"
+],
+"Show my age on my profile": [
+"Afficher mon âge sur mon profil",
+"Mostra la mia età sul profilo",
+"Mein Alter im Profil zeigen",
+"プロフィールに年齢を表示",
+"Mostrar mi edad en mi perfil",
+"Mostrar minha idade no perfil",
+"إظهار عمري في ملفي الشخصي"
+],
+"Gender and age are optional and stay private unless you switch them on.": [
+"Le genre et l'âge sont facultatifs et restent privés tant que vous ne les activez pas.",
+"Genere ed età sono facoltativi e restano privati finché non li attivi.",
+"Geschlecht und Alter sind freiwillig und bleiben privat, bis du sie einschaltest.",
+"性別と年齢は任意で、オンにしない限り非公開です。",
+"El género y la edad son opcionales y siguen siendo privados hasta que los actives.",
+"Gênero e idade são opcionais e ficam privados até você ativá-los.",
+"الجنس والعمر اختياريان ويبقيان خاصَّين ما لم تفعّل إظهارهما."
+],
+"Your first name can't be empty.": [
+"Votre prénom ne peut pas être vide.",
+"Il nome non può essere vuoto.",
+"Dein Vorname darf nicht leer sein.",
+"名を入力してください。",
+"Tu nombre no puede estar vacío.",
+"Seu nome não pode ficar vazio.",
+"لا يمكن ترك الاسم الأول فارغًا."
+],
+"Profile saved": [
+"Profil enregistré",
+"Profilo salvato",
+"Profil gespeichert",
+"プロフィールを保存しました",
+"Perfil guardado",
+"Perfil salvo",
+"تم حفظ الملف الشخصي"
+],
+"Your profile couldn't be saved. Check your connection and try again.": [
+"Votre profil n'a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
+"Impossibile salvare il profilo. Controlla la connessione e riprova.",
+"Dein Profil konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+"プロフィールを保存できませんでした。接続を確認して、もう一度お試しください。",
+"No se pudo guardar tu perfil. Revisa tu conexión e inténtalo de nuevo.",
+"Não foi possível salvar seu perfil. Verifique a conexão e tente novamente.",
+"تعذّر حفظ ملفك الشخصي. تحقّق من اتصالك وحاول مجددًا."
+],
+"Saving…": [
+"Enregistrement…",
+"Salvataggio…",
+"Wird gespeichert…",
+"保存中…",
+"Guardando…",
+"Salvando…",
+"جارٍ الحفظ…"
+],
+"Save": [
+"Enregistrer",
+"Salva",
+"Speichern",
+"保存",
+"Guardar",
+"Salvar",
+"حفظ"
+],
+"Your picture couldn't be changed. Try again.": [
+"Votre photo n'a pas pu être modifiée. Réessayez.",
+"Impossibile cambiare la foto. Riprova.",
+"Dein Bild konnte nicht geändert werden. Versuche es erneut.",
+"写真を変更できませんでした。もう一度お試しください。",
+"No se pudo cambiar tu foto. Inténtalo de nuevo.",
+"Não foi possível alterar sua foto. Tente novamente.",
+"تعذّر تغيير صورتك. حاول مجددًا."
+],
+"Picture updated": [
+"Photo mise à jour",
+"Foto aggiornata",
+"Bild aktualisiert",
+"写真を更新しました",
+"Foto actualizada",
+"Foto atualizada",
+"تم تحديث الصورة"
+],
+"Choosing a photo was just added to Whisly. Close the app and open it again in a few minutes.": [
+"Le choix d'une photo vient d'être ajouté à Whisly. Fermez l'appli et rouvrez-la dans quelques minutes.",
+"La scelta della foto è stata appena aggiunta a Whisly. Chiudi l'app e riaprila tra qualche minuto.",
+"Die Fotoauswahl wurde gerade zu Whisly hinzugefügt. Schließe die App und öffne sie in ein paar Minuten erneut.",
+"写真の選択機能がWhislyに追加されました。アプリを閉じて、数分後にもう一度開いてください。",
+"Elegir una foto se acaba de añadir a Whisly. Cierra la app y ábrela de nuevo en unos minutos.",
+"A escolha de foto acabou de ser adicionada ao Whisly. Feche o app e abra de novo em alguns minutos.",
+"أُضيف اختيار الصور إلى Whisly للتو. أغلق التطبيق وافتحه مجددًا بعد دقائق."
+],
+"You must be at least 13 years old": [
+"Vous devez avoir au moins 13 ans",
+"Devi avere almeno 13 anni",
+"Du musst mindestens 13 Jahre alt sein",
+"13歳以上である必要があります",
+"Debes tener al menos 13 años",
+"Você precisa ter pelo menos 13 anos",
+"يجب ألا يقل عمرك عن 13 عامًا"
+],
+"Your username @{username} is managed on whisly.online.": [
+"Votre nom d'utilisateur @{username} se gère sur whisly.online.",
+"Il tuo nome utente @{username} si gestisce su whisly.online.",
+"Dein Benutzername @{username} wird auf whisly.online verwaltet.",
+"ユーザー名 @{username} はwhisly.onlineで管理します。",
+"Tu nombre de usuario @{username} se gestiona en whisly.online.",
+"Seu nome de usuário @{username} é gerenciado em whisly.online.",
+"اسم المستخدم @{username} يُدار من whisly.online."
+]
+}
