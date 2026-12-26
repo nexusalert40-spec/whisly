@@ -2,71 +2,41 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { HERO_LAST_SLIDE_KEY, nextHeroSlide } from "@/lib/hero-rotation";
-import s1 from "@/assets/lifestyle/friends-1-1200.webp.asset.json";
-import s1Small from "@/assets/lifestyle/friends-1-480.webp.asset.json";
-import s1Medium from "@/assets/lifestyle/friends-1-960.webp.asset.json";
-import s2 from "@/assets/lifestyle/friends-2-1200.webp.asset.json";
-import s2Small from "@/assets/lifestyle/friends-2-480.webp.asset.json";
-import s2Medium from "@/assets/lifestyle/friends-2-960.webp.asset.json";
-import s3 from "@/assets/lifestyle/friends-3-1200.webp.asset.json";
-import s3Small from "@/assets/lifestyle/friends-3-480.webp.asset.json";
-import s3Medium from "@/assets/lifestyle/friends-3-960.webp.asset.json";
-import s4 from "@/assets/lifestyle/friends-sunset-1200.webp.asset.json";
-import s4Small from "@/assets/lifestyle/friends-sunset-480.webp.asset.json";
-import s4Medium from "@/assets/lifestyle/friends-sunset-960.webp.asset.json";
-
-import m1 from "@/assets/lifestyle/moment-1-1200.webp.asset.json";
-import m1Small from "@/assets/lifestyle/moment-1-480.webp.asset.json";
-import m1Medium from "@/assets/lifestyle/moment-1-960.webp.asset.json";
-import m2 from "@/assets/lifestyle/moment-2-1200.webp.asset.json";
-import m2Small from "@/assets/lifestyle/moment-2-480.webp.asset.json";
-import m2Medium from "@/assets/lifestyle/moment-2-960.webp.asset.json";
-import m3 from "@/assets/lifestyle/moment-3-1200.webp.asset.json";
-import m3Small from "@/assets/lifestyle/moment-3-480.webp.asset.json";
-import m3Medium from "@/assets/lifestyle/moment-3-960.webp.asset.json";
-import m4 from "@/assets/lifestyle/moment-4-1200.webp.asset.json";
-import m4Small from "@/assets/lifestyle/moment-4-480.webp.asset.json";
-import m4Medium from "@/assets/lifestyle/moment-4-960.webp.asset.json";
-import m5 from "@/assets/lifestyle/moment-5-1200.webp.asset.json";
-import m5Small from "@/assets/lifestyle/moment-5-480.webp.asset.json";
-import m5Medium from "@/assets/lifestyle/moment-5-960.webp.asset.json";
-import m6 from "@/assets/lifestyle/moment-6-1200.webp.asset.json";
-import m6Small from "@/assets/lifestyle/moment-6-480.webp.asset.json";
-import m6Medium from "@/assets/lifestyle/moment-6-960.webp.asset.json";
-import m7 from "@/assets/lifestyle/moment-7-1200.webp.asset.json";
-import m7Small from "@/assets/lifestyle/moment-7-480.webp.asset.json";
-import m7Medium from "@/assets/lifestyle/moment-7-960.webp.asset.json";
-import m8 from "@/assets/lifestyle/moment-8-1200.webp.asset.json";
-import m8Small from "@/assets/lifestyle/moment-8-480.webp.asset.json";
-import m8Medium from "@/assets/lifestyle/moment-8-960.webp.asset.json";
-import m9 from "@/assets/lifestyle/moment-9-1200.webp.asset.json";
-import m9Small from "@/assets/lifestyle/moment-9-480.webp.asset.json";
-import m9Medium from "@/assets/lifestyle/moment-9-960.webp.asset.json";
-import m10 from "@/assets/lifestyle/moment-10-1200.webp.asset.json";
-import m10Small from "@/assets/lifestyle/moment-10-480.webp.asset.json";
-import m10Medium from "@/assets/lifestyle/moment-10-960.webp.asset.json";
+import p1 from "@/assets/lifestyle/park-friends-1200.webp.asset.json";
+import p1Small from "@/assets/lifestyle/park-friends-480.webp.asset.json";
+import p1Medium from "@/assets/lifestyle/park-friends-960.webp.asset.json";
+import p2 from "@/assets/lifestyle/grass-friends-1200.webp.asset.json";
+import p2Small from "@/assets/lifestyle/grass-friends-480.webp.asset.json";
+import p2Medium from "@/assets/lifestyle/grass-friends-960.webp.asset.json";
+import p3 from "@/assets/lifestyle/umbrella-couple-1200.webp.asset.json";
+import p3Small from "@/assets/lifestyle/umbrella-couple-480.webp.asset.json";
+import p3Medium from "@/assets/lifestyle/umbrella-couple-960.webp.asset.json";
+import p4 from "@/assets/lifestyle/green-eyes-1200.webp.asset.json";
+import p4Small from "@/assets/lifestyle/green-eyes-480.webp.asset.json";
+import p4Medium from "@/assets/lifestyle/green-eyes-960.webp.asset.json";
+import p5 from "@/assets/lifestyle/window-light-1200.webp.asset.json";
+import p5Small from "@/assets/lifestyle/window-light-480.webp.asset.json";
+import p5Medium from "@/assets/lifestyle/window-light-960.webp.asset.json";
+import p6 from "@/assets/lifestyle/lakeside-calm-1200.webp.asset.json";
+import p6Small from "@/assets/lifestyle/lakeside-calm-480.webp.asset.json";
+import p6Medium from "@/assets/lifestyle/lakeside-calm-960.webp.asset.json";
+import p7 from "@/assets/lifestyle/paddle-child-1200.webp.asset.json";
+import p7Small from "@/assets/lifestyle/paddle-child-480.webp.asset.json";
+import p7Medium from "@/assets/lifestyle/paddle-child-960.webp.asset.json";
 
 const srcset = (small: string, medium: string, large: string) => `${small} 480w, ${medium} 960w, ${large} 1200w`;
-const s1Srcset = srcset(s1Small.url, s1Medium.url, s1.url);
 
-export const FIRST_HERO_IMAGE = s1.url;
-export const FIRST_HERO_SRCSET = s1Srcset;
+export const FIRST_HERO_IMAGE = p1.url;
+export const FIRST_HERO_SRCSET = srcset(p1Small.url, p1Medium.url, p1.url);
 
 export const SLIDES = [
-  { src: s1.url, srcSet: s1Srcset, alt: "naturalFriendsAlt" },
-  { src: s2.url, srcSet: srcset(s2Small.url, s2Medium.url, s2.url), alt: "naturalLaughAlt" },
-  { src: s3.url, srcSet: srcset(s3Small.url, s3Medium.url, s3.url), alt: "naturalOutdoorAlt" },
-  { src: s4.url, srcSet: srcset(s4Small.url, s4Medium.url, s4.url), alt: "naturalTogetherAlt" },
-  { src: m1.url, srcSet: srcset(m1Small.url, m1Medium.url, m1.url), alt: "moment1Alt" },
-  { src: m2.url, srcSet: srcset(m2Small.url, m2Medium.url, m2.url), alt: "moment2Alt" },
-  { src: m3.url, srcSet: srcset(m3Small.url, m3Medium.url, m3.url), alt: "moment3Alt" },
-  { src: m4.url, srcSet: srcset(m4Small.url, m4Medium.url, m4.url), alt: "moment4Alt" },
-  { src: m5.url, srcSet: srcset(m5Small.url, m5Medium.url, m5.url), alt: "moment5Alt" },
-  { src: m6.url, srcSet: srcset(m6Small.url, m6Medium.url, m6.url), alt: "moment6Alt" },
-  { src: m7.url, srcSet: srcset(m7Small.url, m7Medium.url, m7.url), alt: "moment7Alt" },
-  { src: m8.url, srcSet: srcset(m8Small.url, m8Medium.url, m8.url), alt: "moment8Alt" },
-  { src: m9.url, srcSet: srcset(m9Small.url, m9Medium.url, m9.url), alt: "moment9Alt" },
-  { src: m10.url, srcSet: srcset(m10Small.url, m10Medium.url, m10.url), alt: "moment10Alt" },
+  { src: p1.url, srcSet: srcset(p1Small.url, p1Medium.url, p1.url), alt: "photoParkAlt" },
+  { src: p2.url, srcSet: srcset(p2Small.url, p2Medium.url, p2.url), alt: "photoGrassAlt" },
+  { src: p3.url, srcSet: srcset(p3Small.url, p3Medium.url, p3.url), alt: "photoUmbrellaAlt" },
+  { src: p4.url, srcSet: srcset(p4Small.url, p4Medium.url, p4.url), alt: "photoEyesAlt" },
+  { src: p5.url, srcSet: srcset(p5Small.url, p5Medium.url, p5.url), alt: "photoWindowAlt" },
+  { src: p6.url, srcSet: srcset(p6Small.url, p6Medium.url, p6.url), alt: "photoLakeAlt" },
+  { src: p7.url, srcSet: srcset(p7Small.url, p7Medium.url, p7.url), alt: "photoPaddleAlt" },
 ] as const;
 
 export function HeroSlides() {

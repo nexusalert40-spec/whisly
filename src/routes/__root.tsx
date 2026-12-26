@@ -128,6 +128,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         {/* Second ownership tag (whisly.lovable.app property): head() keeps one meta per name, so it is rendered here. */}
         <meta name="google-site-verification" content="C5NIXmexTgdzFBnqZy9Q_3kU6JG6MvYebZdVjGihAt4" />
+        <meta name="google-site-verification" content="tgIsYTlcCK7xMRdRWNmexp-Fah_j94ypvfWmAL2lRTc" />
       </head>
       <body>
         {children}

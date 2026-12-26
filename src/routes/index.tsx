@@ -27,6 +27,8 @@ import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 const listeningImg = listeningAsset.url;
 import cafeAsset from "@/assets/lifestyle/cafe-moment.webp.asset.json";
 const cafeImg = cafeAsset.url;
+import grassFriendsAsset from "@/assets/lifestyle/grass-friends-960.webp.asset.json";
+import lakesideAsset from "@/assets/lifestyle/lakeside-calm-960.webp.asset.json";
 
 const TITLE = "Whisly — Every Voice Has a Story | Voice Storytelling";
 const OG_IMAGE = `${SITE_URL}${shareAsset.url}`;
@@ -197,8 +199,8 @@ function Landing() {
         {/* Community */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-3">
-            <img src={cafeImg} alt={t("naturalCafeAlt")} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover brightness-110 saturate-110" />
-            <img src={listeningImg} alt={t("naturalOutdoorAlt")} loading="lazy" decoding="async" width={640} height={800} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover brightness-110 saturate-110" />
+            <img src={grassFriendsAsset.url} alt={t("photoGrassAlt")} loading="lazy" decoding="async" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover brightness-110 saturate-110" />
+            <img src={lakesideAsset.url} alt={t("photoLakeAlt")} loading="lazy" decoding="async" width={640} height={800} className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover brightness-110 saturate-110" />
           </div>
           <div>
             <p className="text-sm font-medium text-primary">{t("lpRealPeople")}</p>
