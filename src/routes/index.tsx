@@ -304,7 +304,7 @@ function Landing() {
             <p className="mx-auto mt-3 max-w-md opacity-90">{t("lpFree")}</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link to="/signup" className="inline-flex h-12 items-center justify-center rounded-full bg-card px-7 font-medium text-foreground">{t("lpJoinWhisly")}</Link>
-              <Link to="/stories" className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 font-medium">{t("lpLogin")}</Link>
+              <Link to="/auth" className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 font-medium">{t("lpLogin")}</Link>
             </div>
           </div>
           <div className="mx-auto mt-12 max-w-md"><DownloadApp /></div>
@@ -370,6 +370,7 @@ function FeaturedAudio() {
             <div className="flex items-center gap-3">
               <img src={presetAvatarUrl(story.avatar) ?? undefined} alt="" loading="lazy" width={96} height={96} className="size-12 shrink-0 rounded-full object-cover" />
               <p className="min-w-0 flex-1 truncate font-medium">{story.name}</p>
+              <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground">{t("discoverSample")}</span>
             </div>
             <h3 className="mt-5 text-2xl font-medium">{story.title}</h3>
             <audio aria-label={story.title} controls preload="none" className="mt-5 w-full" src={story.src} />

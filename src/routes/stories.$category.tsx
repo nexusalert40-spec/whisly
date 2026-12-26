@@ -9,7 +9,7 @@ export const CATEGORY_SEO: Record<StoryCategory, { name: string; blurb: string }
   love: { name: "Love", blurb: "romance, heartbreak and the people we care about" },
   life: { name: "Life", blurb: "everyday moments, lessons and turning points" },
   friendship: { name: "Friendship", blurb: "friends, loyalty and the bonds that shape us" },
-  negative: { name: "Hard Times", blurb: "struggles, loss and getting through difficult days" },
+  negative: { name: "Hard Lessons", blurb: "struggles, loss and getting through difficult days" },
   freedom: { name: "Freedom", blurb: "independence, courage and new beginnings" },
   family: { name: "Family", blurb: "parents, children, home and family memories" },
   other: { name: "Other", blurb: "every kind of personal experience" },
