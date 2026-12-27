@@ -169,6 +169,13 @@
       "when": 1797850995380,
       "tag": "0023_story_language",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798332174661,
+      "tag": "0024_featured_story_keys_add_anonymous",
+      "breakpoints": true
     }
   ]
 }

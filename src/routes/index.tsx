@@ -22,6 +22,9 @@ import betrayalAudio from "@/assets/betrayal.mp3.asset.json";
 import joelAvatar from "@/assets/avatars/joel-humbersson.webp.asset.json";
 import greedAudio from "@/assets/greed-leads-to-fraud-in-my-wallet.mp3.asset.json";
 import armyAudio from "@/assets/a-tragedy-in-the-army.mp3.asset.json";
+import uberAudio from "@/assets/the-uber-driver-and-greed.mp3.asset.json";
+import sandyAudio from "@/assets/sandy-and-the-inheritance-injustice.mp3.asset.json";
+import nightAudio from "@/assets/the-night-i-slept-home-alone.mp3.asset.json";
 import introductionVideo from "@/assets/whisly-story-introduction.mp4.asset.json";
 import introductionPoster from "@/assets/whisly-story-introduction-poster.jpg.asset.json";
 import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
@@ -360,6 +363,9 @@ const FEATURED_STORIES = [
   { id: "betrayal", name: "Joel Humbersson", avatar: joelAvatar.url, title: "Betrayal", src: betrayalAudio.url },
   { id: "greed", name: "Gabriel Lanchos", avatar: "preset:a4", title: "Greed Leads to Fraud in My Wallet", src: greedAudio.url },
   { id: "army", name: "Peter Hampffman", avatar: "preset:a6", title: "A Tragedy in the Army", src: armyAudio.url },
+  { id: "uber-driver", name: "Anonymous", avatar: "preset:a1", title: "The Uber Driver and Greed", src: uberAudio.url },
+  { id: "sandy-inheritance", name: "Anonymous", avatar: "preset:a2", title: "Sandy and the Inheritance Injustice", src: sandyAudio.url },
+  { id: "night-alone", name: "Anonymous", avatar: "preset:a5", title: "The Night I Slept Home Alone", src: nightAudio.url },
 ] as const;
 
 function FeaturedAudio() {
