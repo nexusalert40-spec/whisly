@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getCommunity } from "@/lib/public-stories.functions";
 import { presetAvatarUrl } from "@/lib/avatar";
-import { FeaturedStoryActions } from "@/components/whisly/FeaturedStoryActions";
+import { FeaturedStories } from "@/components/whisly/FeaturedStories";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Bookmark, Gift, Globe, Headphones, Heart, Lock, Mail, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
@@ -17,14 +17,6 @@ import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
 import { mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import listeningAsset from "@/assets/lifestyle/sunlit-walk.webp.asset.json";
 import shareAsset from "@/assets/lifestyle/shared-friends.webp.asset.json";
-import featuredAudio from "@/assets/the-lie-i-still-carry.mp3.asset.json";
-import betrayalAudio from "@/assets/betrayal.mp3.asset.json";
-import joelAvatar from "@/assets/avatars/joel-humbersson.webp.asset.json";
-import greedAudio from "@/assets/greed-leads-to-fraud-in-my-wallet.mp3.asset.json";
-import armyAudio from "@/assets/a-tragedy-in-the-army.mp3.asset.json";
-import uberAudio from "@/assets/the-uber-driver-and-greed.mp3.asset.json";
-import sandyAudio from "@/assets/sandy-and-the-inheritance-injustice.mp3.asset.json";
-import nightAudio from "@/assets/the-night-i-slept-home-alone.mp3.asset.json";
 import introductionVideo from "@/assets/whisly-story-introduction.mp4.asset.json";
 import introductionPoster from "@/assets/whisly-story-introduction-poster.jpg.asset.json";
 import { INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
@@ -195,7 +187,7 @@ function Landing() {
 
         <div className="mx-auto max-w-6xl px-5 py-10">
           <FeaturedVideo />
-          <FeaturedAudio />
+          <FeaturedStories><Link to="/signup" className="mt-5 inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link></FeaturedStories>
           <CreatorSuggestions suggestions={mergeCreatorSuggestions([], "", "life")} />
           <Community />
         </div>
@@ -354,40 +346,6 @@ function FeaturedVideo() {
       <div className="p-5 sm:p-7">
         <Link to="/signup" className="inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
       </div>
-    </section>
-  );
-}
-
-const FEATURED_STORIES = [
-  { id: "the-lie-i-still-carry", name: "Meli bsafon", avatar: "preset:a3", title: "The Lie I Still Carry", src: featuredAudio.url },
-  { id: "betrayal", name: "Joel Humbersson", avatar: joelAvatar.url, title: "Betrayal", src: betrayalAudio.url },
-  { id: "greed", name: "Gabriel Lanchos", avatar: "preset:a4", title: "Greed Leads to Fraud in My Wallet", src: greedAudio.url },
-  { id: "army", name: "Peter Hampffman", avatar: "preset:a6", title: "A Tragedy in the Army", src: armyAudio.url },
-  { id: "uber-driver", name: "Anonymous", avatar: "preset:a1", title: "The Uber Driver and Greed", src: uberAudio.url },
-  { id: "sandy-inheritance", name: "Anonymous", avatar: "preset:a3", title: "Sandy and the Inheritance Injustice", src: sandyAudio.url },
-  { id: "night-alone", name: "Anonymous", avatar: "preset:a5", title: "The Night I Slept Home Alone", src: nightAudio.url },
-] as const;
-
-function FeaturedAudio() {
-  const { t } = useI18n();
-  return (
-    <section aria-labelledby="featured-audio-title" className="mb-10">
-      <h2 id="featured-audio-title" className="mb-4 text-sm font-medium text-primary">{t("featuredAudioHeading")}</h2>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {FEATURED_STORIES.map((story) => (
-          <li key={story.id} className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-7">
-            <div className="flex items-center gap-3">
-              <img src={story.avatar.startsWith("preset:") ? (presetAvatarUrl(story.avatar) ?? undefined) : story.avatar} alt="" loading="lazy" width={96} height={96} className="size-12 shrink-0 rounded-full object-cover" />
-              <p className="min-w-0 flex-1 truncate font-medium">{story.name}</p>
-              <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground">{t("discoverSample")}</span>
-            </div>
-            <h3 className="mt-5 text-2xl font-medium">{story.title}</h3>
-            <audio aria-label={story.title} controls preload="none" className="mt-5 w-full" src={story.src} />
-            <FeaturedStoryActions storyKey={story.id} title={story.title} />
-          </li>
-        ))}
-      </ul>
-      <Link to="/signup" className="mt-5 inline-flex items-center gap-2 font-medium text-primary">{t("featuredAudioJoin")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
     </section>
   );
 }

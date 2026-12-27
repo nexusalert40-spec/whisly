@@ -20,6 +20,7 @@ import { useI18n } from "@/lib/i18n";
 import { useAvatarUrl, useOnlineUsers } from "@/lib/avatar";
 import { LiveActivity } from "@/components/whisly/LiveActivity";
 import { TeaserCard } from "@/components/whisly/TeaserCard";
+import { FeaturedStories } from "@/components/whisly/FeaturedStories";
 import { CreatorSuggestions } from "@/components/whisly/CreatorSuggestions";
 import { loadSuggestedCreators, mergeCreatorSuggestions } from "@/lib/creator-suggestions";
 import { deleteStory, loadStories, toggleLike, toggleSave, type Category } from "@/lib/stories";
@@ -179,6 +180,8 @@ function Feed() {
         )}
 
         <CreatorSuggestions suggestions={suggestions} />
+
+        <div className="mt-6"><FeaturedStories /></div>
 
         <section className="mt-3 space-y-4">
           {isLoading && (
