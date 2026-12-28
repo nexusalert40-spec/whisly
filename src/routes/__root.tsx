@@ -1,3 +1,4 @@
+import { NewYearLights } from "@/components/whisly/NewYear";
 import { I18nProvider } from "@/lib/i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -169,6 +170,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
+        <NewYearLights />
         <Outlet />
         <ContactButton />
       </I18nProvider>

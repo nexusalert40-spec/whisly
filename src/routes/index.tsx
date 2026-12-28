@@ -1,6 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getCommunity } from "@/lib/public-stories.functions";
 import { presetAvatarUrl } from "@/lib/avatar";
+import { NewYearBanner } from "@/components/whisly/NewYear";
 import { FeaturedStories } from "@/components/whisly/FeaturedStories";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Bookmark, Gift, Globe, Headphones, Heart, Lock, Mail, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
@@ -166,6 +167,7 @@ function Landing() {
       </header>
 
       <main>
+        <NewYearBanner />
         {/* Panoramic hero */}
         <section className="relative h-[62vh] min-h-[420px]">
           <HeroSlides />
@@ -327,7 +329,7 @@ function Landing() {
             <Link to="/signup" className="text-muted-foreground hover:text-foreground">{t("lpJoin")}</Link>
           </nav>
         </div>
-        <p className="mx-auto mt-8 max-w-6xl px-5 text-xs text-muted-foreground">© {new Date().getFullYear()} Whisly</p>
+        <p className="mx-auto mt-8 max-w-6xl px-5 text-xs text-muted-foreground">© {Math.max(2027, new Date().getFullYear())} Whisly. {t("nyRights")}</p>
       </footer>
     </div>
   );
