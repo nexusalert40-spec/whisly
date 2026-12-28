@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 /** Keys must match the story_key checks on featured_story_likes/comments and featured_story_stats(). */
-export const FEATURED_STORY_KEYS = ["the-lie-i-still-carry", "betrayal", "greed", "army", "uber-driver", "sandy-inheritance", "night-alone"] as const;
+export const FEATURED_STORY_KEYS = ["the-lie-i-still-carry", "betrayal", "greed", "army", "uber-driver", "sandy-inheritance", "night-alone", "hiroo-onoda", "eighty-years-love", "brian-miller"] as const;
 export type FeaturedStoryKey = (typeof FEATURED_STORY_KEYS)[number];
 export const COMMENT_MAX = 500;
 

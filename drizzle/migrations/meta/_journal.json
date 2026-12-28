@@ -176,6 +176,13 @@
       "when": 1798332174661,
       "tag": "0024_featured_story_keys_add_anonymous",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798416143554,
+      "tag": "0025_featured_story_keys_add_onoda_love",
+      "breakpoints": true
     }
   ]
 }
