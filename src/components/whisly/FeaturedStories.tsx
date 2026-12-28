@@ -10,6 +10,7 @@ import armyAudio from "@/assets/a-tragedy-in-the-army.mp3.asset.json";
 import uberAudio from "@/assets/the-uber-driver-and-greed.mp3.asset.json";
 import sandyAudio from "@/assets/sandy-and-the-inheritance-injustice.mp3.asset.json";
 import nightAudio from "@/assets/the-night-i-slept-home-alone.mp3.asset.json";
+import brianAudio from "@/assets/brian-miller.mp3.asset.json";
 import onodaAudio from "@/assets/hiroo-onoda.mp3.asset.json";
 import loveAudio from "@/assets/eighty-years-of-love.mp3.asset.json";
 
@@ -21,6 +22,7 @@ const FEATURED_STORIES = [
   { id: "uber-driver", name: "Anonymous", avatar: "preset:a1", title: "The Uber Driver and Greed", src: uberAudio.url },
   { id: "sandy-inheritance", name: "Anonymous", avatar: "preset:a3", title: "Sandy and the Inheritance Injustice", src: sandyAudio.url },
   { id: "night-alone", name: "Anonymous", avatar: "preset:a5", title: "The Night I Slept Home Alone", src: nightAudio.url },
+  { id: "brian-miller", name: "Anonymous", avatar: "preset:a2", title: "😂 Brian Miller: The Tenant Who Sold the Neighbors a $2 Million Dream!", src: brianAudio.url },
   { id: "hiroo-onoda", name: "Anonymous", avatar: "preset:a7", title: "😱 HIROO ONODA: THE SOLDIER WHO FOUGHT A WAR FOR 29 YEARS AFTER IT ENDED!", src: onodaAudio.url },
   { id: "eighty-years-love", name: "Anonymous", avatar: "preset:a8", title: "❤️ 80 YEARS OF LOVE: THE COUPLE WHO PROVED THAT TRUE LOVE CAN LAST A LIFETIME!", src: loveAudio.url },
 ] as const;
