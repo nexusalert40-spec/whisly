@@ -51,7 +51,8 @@
       "package": "app.whisly.qx652c",
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
-      ]
+      ],
+      "versionCode": 2
     }
   }
 }
