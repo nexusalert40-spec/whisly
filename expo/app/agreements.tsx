@@ -55,7 +55,7 @@ export default function AgreementsScreen() {
     setBusy(true);
     try {
       await saveAgreement();
-      router.replace("/sign-in");
+      router.replace("/home");
     } catch {
       setBusy(false);
       toast.show({ message: "Your choice couldn't be saved. Try again." });

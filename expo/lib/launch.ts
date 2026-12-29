@@ -4,10 +4,10 @@ export const LEGAL_VERSION = "2026-11-08";
 export type Agreement = { version: string; at: string };
 export type FirstScreen = "/agreements" | "/sign-in" | "/home";
 
-/** Where the app goes after its opening screen: agreements first, then sign-in, then home. */
-export function firstScreen(agreement: Agreement | null, signedIn: boolean): FirstScreen {
+/** Where the app goes after its opening screen: agreements first, then Home, which is open to everyone. */
+export function firstScreen(agreement: Agreement | null, _signedIn: boolean): FirstScreen {
   if (!agreement || agreement.version !== LEGAL_VERSION) return "/agreements";
-  return signedIn ? "/home" : "/sign-in";
+  return "/home";
 }
 
 /** Reads a stored agreement; anything unreadable counts as not agreed. */

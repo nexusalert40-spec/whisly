@@ -26,7 +26,7 @@ export default function OpeningScreen() {
     void Promise.all([readAgreement(), held]).then(([agreement]) => {
       if (!live) return;
       const next = firstScreen(agreement, signedIn);
-      if (next === "/home") void recordAgreement().catch(() => {});
+      if (next === "/home" && signedIn) void recordAgreement().catch(() => {});
       router.replace(next);
     });
     return () => {

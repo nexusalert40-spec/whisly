@@ -4,10 +4,10 @@ import { firstScreen, LEGAL_VERSION, parseAgreement } from "./launch";
 
 const agreed = { version: LEGAL_VERSION, at: "2026-12-19T00:00:00.000Z" };
 
-test("agreements come before sign-in, and sign-in before home", () => {
+test("agreements come first, then the app opens on Home whether or not signed in", () => {
   expect(firstScreen(null, false)).toBe("/agreements");
   expect(firstScreen(null, true)).toBe("/agreements");
-  expect(firstScreen(agreed, false)).toBe("/sign-in");
+  expect(firstScreen(agreed, false)).toBe("/home");
   expect(firstScreen(agreed, true)).toBe("/home");
 });
 
