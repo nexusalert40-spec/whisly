@@ -7,7 +7,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Bookmark, Gift, Globe, Headphones, Heart, Lock, Mail, MessageCircle, Mic, MoreHorizontal, Pause, Send } from "lucide-react";
 import { Logo } from "@/components/whisly/Logo";
 import { LanguageSwitcher } from "@/components/whisly/LanguageSwitcher";
-import { DownloadApp } from "@/components/whisly/DownloadApp";
+import { DownloadApp, DownloadAppButton } from "@/components/whisly/DownloadApp";
 import { PrivacyFAQ } from "@/components/whisly/PrivacyFAQ";
 import { FIRST_HERO_IMAGE, FIRST_HERO_SRCSET, HeroSlides } from "@/components/whisly/HeroSlides";
 import { StoryReel } from "@/components/whisly/StoryReel";
@@ -159,6 +159,7 @@ function Landing() {
           <Link to="/" aria-label="Whisly home"><Logo size="sm" /></Link>
           <nav className="flex items-center gap-1 text-sm">
             <LanguageSwitcher />
+            <DownloadAppButton />
             <Link to="/stories" className="hidden rounded-full px-4 sm:block py-2 font-medium text-foreground hover:bg-secondary">{t("psBrowse")}</Link>
             <Link to="/auth" className="rounded-full px-4 py-2 font-medium text-foreground hover:bg-secondary">{t("lpLogin")}</Link>
             <Link to="/signup" className="rounded-full bg-foreground px-4 py-2 font-medium text-background">{t("lpJoin")}</Link>
