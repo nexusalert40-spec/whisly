@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { canPromptInstall, isIOS, isStandalone, onInstallChange, promptInstall } from "@/lib/pwa";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
-import { DOWNLOAD_SECTION_ID, GOOGLE_PLAY_URL } from "@/lib/store-links";
+import { ANDROID_APK, DOWNLOAD_SECTION_ID, GOOGLE_PLAY_URL } from "@/lib/store-links";
 
 /** True inside the Whisly phone app, which shows this website in its Home tab. */
 function useInsideApp() {
@@ -71,7 +71,15 @@ export function DownloadApp() {
             <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" /><span>{t("appOnPlay")}</span></a>
           </Button>
         ) : null}
-        <Button asChild variant={live ? "outline" : "default"} className="mt-5 min-h-12 h-auto w-full whitespace-normal py-3">
+        {!live && ANDROID_APK && !ios ? (
+          <>
+            <Button asChild className="mt-5 min-h-12 h-auto w-full whitespace-normal py-3">
+              <a href={ANDROID_APK.url} download="Whisly.apk"><Download aria-hidden="true" /><span>{t("appApk")}</span></a>
+            </Button>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t("appApkNote").replace("{size}", String(Math.round(ANDROID_APK.size / 1_000_000)))}</p>
+          </>
+        ) : null}
+        <Button asChild variant={live || (ANDROID_APK && !ios) ? "outline" : "default"} className="mt-5 min-h-12 h-auto w-full whitespace-normal py-3">
           <Link to="/signup"><Globe aria-hidden="true" /><span>{t("appStartWeb")}</span></Link>
         </Button>
         {live ? null : (

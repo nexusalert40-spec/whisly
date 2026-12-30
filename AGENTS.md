@@ -45,3 +45,5 @@
 - The phone app lives in `expo/` and shares the website's Lovable Cloud accounts and data through typed operations under `src/routes/api/public/`, never direct table calls, because installed builds keep calling what they shipped with. `capacitor.config.json` is legacy.
 
 - Phone stories play through the one `PlayerProvider` (`expo/lib/player.tsx`) with an on-demand signed URL per story (`getStoryAudio`), so two recordings never play together and list loads sign nothing. Phone recordings publish through `publishStory` (base64 body), which uploads under the caller's own folder.
+
+- The website offers the Android APK as a CDN asset named only in `src/lib/store-links.ts` (`ANDROID_APK`), shown until `GOOGLE_PLAY_URL` is set, so one edit swaps or retires the direct download.
