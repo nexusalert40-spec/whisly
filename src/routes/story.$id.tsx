@@ -1,16 +1,20 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getPublicStory } from "@/lib/public-stories.functions";
+import { getPublicStories, getPublicStory } from "@/lib/public-stories.functions";
 import { PreviewPlayer, PublicShell } from "@/components/whisly/PublicStories";
 import { useI18n } from "@/lib/i18n";
-import type { StoryCategory } from "@/lib/stories";
+import { CATEGORIES, type StoryCategory } from "@/lib/stories";
 import { breadcrumbJsonLd, INDEX_PUBLIC, SITE_URL } from "@/lib/seo";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const Route = createFileRoute("/story/$id")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     if (!UUID.test(params.id)) throw notFound();
-    return getPublicStory({ data: { id: params.id } });
+    const story = await getPublicStory({ data: { id: params.id } });
+    const category = CATEGORIES.find((c) => c === story.category);
+    // Internal links to other public stories in the same category; the page still works if this fails.
+    const others = category ? await getPublicStories({ data: { category } }).catch(() => []) : [];
+    return { ...story, related: others.filter((o) => o.id !== story.id).slice(0, 5).map((o) => ({ id: o.id, title: o.title, author_name: o.author_name })) };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Story not found — Whisly" }, { name: "robots", content: "noindex" }] };
@@ -67,6 +71,21 @@ function Page() {
           <Link to="/stories" className="rounded-full bg-secondary px-5 py-2.5 text-sm font-medium">{t("psBrowse")}</Link>
         </div>
       </article>
+      {s.related.length > 0 && (
+        <nav aria-label={t("psMore")} className="mt-8">
+          <h2 className="text-lg font-semibold">{t("psMore")}</h2>
+          <ul className="mt-3 space-y-2">
+            {s.related.map((r) => (
+              <li key={r.id}>
+                <Link to="/story/$id" params={{ id: r.id }} className="block rounded-2xl border border-border bg-card px-4 py-3">
+                  <span className="block font-medium leading-snug">{r.title}</span>
+                  <span className="text-sm text-muted-foreground">{t("psBy")} {r.author_name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </PublicShell>
   );
 }
